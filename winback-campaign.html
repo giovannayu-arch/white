@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職涯健檢喚回留存企劃</title>
+<meta name="claude:search" content="以職涯健檢報告為主軸的會員喚回與留存行銷企劃報告頁。內容包含推廣旅程圖、各管道發送節奏表、三封 EDM 的信件示意、App 推播、簡訊、社群貼文與限時動態文案，以及成效指標與待決事項。橘色品牌調的長條報告頁，文案中的數字為佔位資料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面想法：一份由上往下報告的企劃書。旅程圖是主角（深色底、橫向站點），其餘版塊安靜地陳列素材。 */
+:root{
+  --bg:#F5F4F1;--surface:#FFFFFF;--ink:#1D1A17;--muted:#6B645D;--line:#E2DED8;
+  --accent:#F26A00;--accent-ink:#B84E00;--accent-soft:#FFEEDD;
+  --housing:#1D1A17;--housing-ink:#F5F4F1;
+  --win:#D7372A;--win-soft:#FCE9E6;--keep:#178F52;--keep-soft:#E1F3E9;--buzz:#D99A00;--buzz-soft:#FBF1D6;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-num:"Barlow Condensed","Noto Sans TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --bg:#161412;--surface:#211E1B;--ink:#F2EEE9;--muted:#A69E95;--line:#37322D;
+    --accent:#FF8A2B;--accent-ink:#FFA85C;--accent-soft:#3A2614;--housing:#0C0B0A;--housing-ink:#F2EEE9;
+    --win:#F0604F;--win-soft:#3A1B17;--keep:#3FC07F;--keep-soft:#15301F;--buzz:#F0B92E;--buzz-soft:#3A2E10;}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#161412;--surface:#211E1B;--ink:#F2EEE9;--muted:#A69E95;--line:#37322D;
+  --accent:#FF8A2B;--accent-ink:#FFA85C;--accent-soft:#3A2614;--housing:#0C0B0A;--housing-ink:#F2EEE9;
+  --win:#F0604F;--win-soft:#3A1B17;--keep:#3FC07F;--keep-soft:#15301F;--buzz:#F0B92E;--buzz-soft:#3A2E10;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.25}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+
+/* 封面 */
+.cover{padding:56px 0 36px;display:grid;gap:22px}
+.eyebrow{font-size:14px;color:var(--accent-ink);font-weight:700;letter-spacing:.08em}
+.cover h1{font-size:clamp(32px,5.6vw,54px);font-weight:900}
+.cover h1 em{font-style:normal;color:var(--accent)}
+.cover .lead{max-width:38em;color:var(--muted);font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact span{display:block;font-size:13px;color:var(--muted)}
+.fact b{font-size:16px;font-weight:700;line-height:1.5;display:block}
+.toc{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.toc a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 14px;text-decoration:none;color:var(--ink)}
+.toc a:hover{border-color:var(--accent)}
+
+/* 章節 */
+.sec{padding:44px 0;border-top:1px solid var(--line)}
+.sec>header{margin-bottom:22px;display:grid;gap:6px}
+.sec .no{font-family:var(--font-num);font-weight:700;color:var(--accent-ink);font-size:16px;letter-spacing:.08em}
+.sec h2{font-size:clamp(22px,3.4vw,30px);font-weight:900}
+.sec header p{color:var(--muted);max-width:40em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+h3.sub{font-size:17px;font-weight:900;margin:28px 0 12px}
+
+/* 旅程圖 */
+.journey{background:var(--housing);color:var(--housing-ink);border-radius:24px;padding:26px 22px;overflow-x:auto}
+.track{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:0;min-width:880px}
+.st{position:relative;padding:0 14px 0 0}
+.st .dot{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 18px 1px var(--c);position:relative;z-index:1}
+.st::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.18)}
+.st:last-child::before{right:auto;width:22px}
+.st h3{font-size:18px;font-weight:900;margin:14px 0 2px}
+.st .who{font-size:13px;opacity:.65;margin-bottom:10px}
+.st ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.st li{background:rgba(255,255,255,.07);border-radius:10px;padding:6px 10px}
+.st li b{display:block;font-size:12px;color:var(--c);font-weight:700}
+.st .goal{margin-top:10px;font-size:13px;border-top:1px dashed rgba(255,255,255,.2);padding-top:8px;opacity:.85}
+.c-win{--c:var(--win)}.c-buzz{--c:var(--buzz)}.c-acc{--c:var(--accent)}.c-keep{--c:var(--keep)}
+
+/* 節奏表 */
+.scroll{overflow-x:auto}
+table.plan{border-collapse:separate;border-spacing:4px;width:100%;min-width:860px;font-size:14px}
+.plan th{font-weight:700;text-align:left;padding:6px 8px;white-space:nowrap}
+.plan thead th{font-family:var(--font-num);font-size:16px;border-bottom:2px solid var(--line)}
+.plan thead th small{display:block;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--muted)}
+.plan thead .grp{font-family:var(--font-body);font-size:13px;border:0;border-radius:8px;text-align:center}
+.grp.win{background:var(--win-soft)}.grp.keep{background:var(--keep-soft)}
+.plan td{padding:0;vertical-align:top;height:1px}
+.plan td>div{border-radius:8px;padding:6px 10px;line-height:1.45;height:100%}
+.plan td.win>div{background:var(--win-soft);border-left:3px solid var(--win)}
+.plan td.keep>div{background:var(--keep-soft);border-left:3px solid var(--keep)}
+.plan td.buzz>div{background:var(--buzz-soft);border-left:3px solid var(--buzz)}
+.plan td small{display:block;color:var(--muted);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+
+/* EDM 示意：信件固定為白底，不隨主題變化 */
+.edms{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+.edm{display:grid;gap:10px;min-width:0}
+.edm .when{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:0 10px;background:var(--soft);color:var(--ink)}
+.pill.win{--soft:var(--win-soft)}.pill.keep{--soft:var(--keep-soft)}.pill.buzz{--soft:var(--buzz-soft)}
+.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FFFFFF;color:#1D1A17}
+.mail .meta{background:#F0EEEA;padding:10px 14px;font-size:13px;line-height:1.5;border-bottom:1px solid #E2DED8}
+.mail .meta b{display:block;font-size:15px}
+.mail .meta span{color:#6B645D}
+.mail .body{padding:0 0 20px}
+.mail .brand{padding:12px 18px;font-size:13px;font-weight:700;color:#B84E00;border-bottom:3px solid #F26A00}
+.mail .heroimg{background:#1D1A17;padding:18px;display:flex;justify-content:center;gap:14px}
+.mail .heroimg i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.mail h4{font-size:20px;font-weight:900;line-height:1.35;padding:18px 18px 6px}
+.mail p{padding:6px 18px;font-size:14px;line-height:1.75;color:#3A3530}
+.mail .cta{display:block;margin:14px 18px 0;background:#F26A00;color:#1D1A17;text-align:center;font-weight:700;border-radius:999px;padding:10px}
+.mail .stat{margin:10px 18px;border:1px solid #E2DED8;border-radius:10px;padding:12px;display:flex;gap:18px}
+.mail .stat div{font-size:12px;color:#6B645D}
+.mail .stat b{display:block;font-family:var(--font-num);font-size:30px;line-height:1;color:#1D1A17}
+.mail .prog{margin:10px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;text-align:center}
+.mail .prog span{border-radius:8px;padding:6px 2px;background:#F0EEEA;color:#6B645D}
+.mail .prog span.done{background:#E1F3E9;color:#12683C;font-weight:700}
+.mail .prog span.next{background:#FFEEDD;color:#B84E00;font-weight:700}
+.mail .foot{padding:14px 18px 0;font-size:11px;color:#8A837B}
+.note{font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+
+/* 其他管道 */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:start}
+.msgs{display:grid;gap:10px}
+.push{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:14px;line-height:1.5}
+.push .ic{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-family:var(--font-num);font-weight:700;color:#1D1A17;font-size:13px}
+.push b{display:block}
+.push small{display:block;color:var(--muted);font-size:12px}
+.sms{background:var(--keep-soft);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px;line-height:1.6;max-width:30em}
+.sms small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.post{white-space:pre-line;font-size:14px;line-height:1.75}
+.post-h{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px}
+.story{aspect-ratio:9/16;border-radius:14px;background:var(--housing);color:var(--housing-ink);padding:12px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;font-size:13px;line-height:1.5;font-weight:700}
+.story .n{font-family:var(--font-num);opacity:.6;font-size:12px}
+.story .opt{display:grid;gap:5px}
+.story .opt span,.story .link{background:#FFFFFF;color:#1D1A17;border-radius:999px;padding:3px 6px;font-size:12px}
+.story .link{background:#F26A00}
+.story .lamps{display:flex;justify-content:center;gap:6px}
+.story .lamps i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+
+/* 指標與待決 */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kpi h3{font-size:16px;font-weight:900}
+.kpi p{font-size:14px;color:var(--muted)}
+ol.todo{margin:0;padding-left:1.3em;display:grid;gap:10px}
+ol.todo li b{font-weight:900}
+ol.todo li span{display:block;color:var(--muted);font-size:14px}
+footer{padding:8px 0 48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="cover">
+  <div class="eyebrow">會員喚回與留存行銷企劃</div>
+  <h1>用一份職涯健檢報告，<em>把沉睡會員叫回來，再留下來。</em></h1>
+  <p class="lead">久未登入的會員缺的是一個回來的理由。我們替每個人算好四個燈號，先告訴他報告出爐了，等他看完，再一步步推他完成問前輩、打聽公司、履歷健檢。</p>
+  <div class="facts">
+    <div class="fact"><span>喚回對象</span><b>超過 6 個月未登入的會員</b></div>
+    <div class="fact"><span>檔期</span><b>12 月起，銜接年後 2 到 3 月轉職高峰</b></div>
+    <div class="fact"><span>導流目的地</span><b><a href="https://claude.ai/artifact/MxuHQiZwXEoDLKbWG81Xrp">職涯健檢報告頁</a></b></div>
+    <div class="fact"><span>使用管道</span><b>EDM、App 推播、簡訊、社群貼文、限時動態</b></div>
+  </div>
+  <nav class="toc" aria-label="章節">
+    <a href="#journey">01 推廣旅程</a><a href="#plan">02 發送節奏</a><a href="#edm">03 EDM</a><a href="#channels">04 其他管道</a><a href="#kpi">05 指標與待決事項</a>
+  </nav>
+</header>
+
+<section class="sec" id="journey">
+  <header>
+    <div class="no">01</div>
+    <h2>推廣旅程：從沉睡到持續回訪</h2>
+    <p>會員會經過五個站。前兩站靠我們主動觸及，第三站是報告本身，後兩站靠報告裡的行動步驟與每月更新把人留住。</p>
+  </header>
+  <div class="journey" tabindex="0" role="region" aria-label="推廣旅程圖，可橫向捲動">
+    <div class="track">
+      <div class="st c-win"><div class="dot"></div><h3>1 沉睡</h3><p class="who">6 個月以上沒登入</p>
+        <ul><li><b>EDM・第 0 天</b>你的報告出爐了</li><li><b>App 推播・第 0 天</b>有幾個紅燈</li><li><b>社群與限動</b>鋪陳「職涯也要健檢」</li></ul>
+        <p class="goal">目標：讓他知道有一份屬於他的報告</p></div>
+      <div class="st c-win"><div class="dot"></div><h3>2 被提醒</h3><p class="who">沒開信、沒點擊的人</p>
+        <ul><li><b>簡訊・第 3 天</b>只發給未開信者</li><li><b>EDM・第 7 天</b>換成薪資行情角度</li></ul>
+        <p class="goal">目標：換管道、換訴求，再試一次</p></div>
+      <div class="st c-acc"><div class="dot"></div><h3>3 看報告</h3><p class="who">點進來、登入的人</p>
+        <ul><li><b>報告頁</b>四燈總覽與九個版塊</li><li><b>報告頁</b>三個推薦工作與三步驟</li></ul>
+        <p class="goal">目標：讀完報告，看懂自己的燈號</p></div>
+      <div class="st c-keep"><div class="dot"></div><h3>4 採取行動</h3><p class="who">看完報告後 2 到 7 天</p>
+        <ul><li><b>App 推播・第 2 天</b>有前輩等你發問</li><li><b>EDM・第 7 天</b>三步驟完成進度</li></ul>
+        <p class="goal">目標：完成問前輩、打聽公司、履歷健檢任一步</p></div>
+      <div class="st c-keep"><div class="dot"></div><h3>5 持續回訪</h3><p class="who">每月，以及年後高峰前</p>
+        <ul><li><b>推播與 EDM・每月</b>你的燈號變了</li><li><b>推播與簡訊・1 月下旬</b>高峰倒數提醒</li></ul>
+        <p class="goal">目標：養成每月回來看燈號的習慣</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <header>
+    <div class="no">02</div>
+    <h2>發送節奏：哪一天、哪個管道、說什麼</h2>
+    <p>喚回階段以第一封 EDM 發送日為第 0 天。留存階段以會員看完報告那天起算。</p>
+  </header>
+  <div class="scroll" tabindex="0" role="region" aria-label="發送節奏表，可橫向捲動">
+  <table class="plan">
+    <thead>
+      <tr><th></th><th class="grp win" colspan="3">喚回（以首封 EDM 起算）</th><th class="grp keep" colspan="4">留存（以看完報告起算）</th></tr>
+      <tr><th>管道</th><th>第 0 天</th><th>第 3 天</th><th>第 7 天</th><th>後 2 天</th><th>後 7 天</th><th>每月</th><th>1 月中下旬<small>年後高峰前</small></th></tr>
+    </thead>
+    <tbody>
+      <tr><th>EDM</th><td class="win"><div>報告出爐<small>全體喚回對象</small></div></td><td></td><td class="win"><div>你的薪資位置<small>僅未點擊者</small></div></td><td></td><td class="keep"><div>三步驟完成進度</div></td><td class="keep"><div>燈號更新<small>燈號有變才發</small></div></td><td></td></tr>
+      <tr><th>App 推播</th><td class="win"><div>報告出爐，有幾個紅燈</div></td><td></td><td></td><td class="keep"><div>有前輩等你發問</div></td><td></td><td class="keep"><div>你的燈號變了</div></td><td class="keep"><div>高峰倒數</div></td></tr>
+      <tr><th>簡訊</th><td></td><td class="win"><div>報告已產生<small>僅未開信者</small></div></td><td></td><td></td><td></td><td></td><td class="keep"><div>推薦職務開缺數</div></td></tr>
+      <tr><th>社群貼文</th><td class="buzz"><div>話題型：職涯也要健檢</div></td><td></td><td></td><td></td><td></td><td></td><td class="buzz"><div>時機型：年後換工作現在該動</div></td></tr>
+      <tr><th>限時動態</th><td class="buzz" colspan="3"><div>三則連發：投票、燈號示意、連結<small>第 0 到 14 天內擇日</small></div></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend"><span><i style="--c:var(--win)"></i>喚回：個人化訊息</span><span><i style="--c:var(--keep)"></i>留存：個人化訊息</span><span><i style="--c:var(--buzz)"></i>聲量：面向所有粉絲，不個人化</span></div>
+</section>
+
+<section class="sec" id="edm">
+  <header>
+    <div class="no">03</div>
+    <h2>EDM：三封信，三個時間點</h2>
+    <p>以下為信件示意。大括號內為個人化欄位，由會員資料帶入。</p>
+  </header>
+  <div class="edms">
+
+    <div class="edm">
+      <div class="when"><span class="pill win">喚回</span>第 0 天・全體喚回對象</div>
+      <div class="mail">
+        <div class="meta"><b>{姓名}，你的職涯健檢報告出爐了</b><span>四個燈號，看懂你現在的工作值不值得繼續</span></div>
+        <div class="body">
+          <div class="brand">職涯健檢報告</div>
+          <div class="heroimg"><i style="--c:#D7372A"></i><i style="--c:#E8A400"></i><i style="--c:#E8A400"></i><i style="--c:#D7372A"></i></div>
+          <h4>{姓名}，好久不見。</h4>
+          <p>你離開的這段時間，{職務} 的市場變了不少。我們用最新的大數據，替你把現在的工作重新檢查了一遍，整理成薪資、未來、能力、人脈四個燈號。</p>
+          <p>你的報告裡有 {紅燈數} 個紅燈。花 3 分鐘看看發生了什麼事，以及你可以怎麼走。</p>
+          <span class="cta">看我的四個燈號</span>
+          <div class="foot">你收到這封信是因為你是會員。取消訂閱</div>
+        </div>
+      </div>
+      <p class="note"><b>狀況良好的會員</b>第二段改為：你的報告裡有 {綠燈數} 個綠燈。看看你的優勢在哪，以及還能怎麼更好。</p>
+    </div>
+
+    <div class="edm">
+      <div class="when"><span class="pill win">喚回</span>第 7 天・僅未點擊者</div>
+      <div class="mail">
+        <div class="meta"><b>同資歷的 {職務}，年薪中位數是 {P50} 萬，你呢？</b><span>你的薪資落在市場哪個位置，報告裡有答案</span></div>
+        <div class="body">
+          <div class="brand">職涯健檢報告</div>
+          <h4>你領的薪水，符合行情嗎？</h4>
+          <div class="stat"><div><b>{P50} 萬</b>同資歷年薪中位數</div><div><b>{差距} 萬</b>前後段的薪資差距</div></div>
+          <p>每 10 位和你同資歷的 {職務}，薪資分布差距可以到 {差距} 萬。</p>
+          <p>你的職涯健檢報告已經算好你的位置，也列出三個適合你、正在開缺的工作與年薪。</p>
+          <span class="cta">查看我的薪資位置</span>
+          <div class="foot">你收到這封信是因為你是會員。取消訂閱</div>
+        </div>
+      </div>
+      <p class="note"><b>為什麼換角度</b>第一封講燈號沒打動他，第二封改用最多人在意的薪資行情。</p>
+    </div>
+
+    <div class="edm">
+      <div class="when"><span class="pill keep">留存</span>看完報告後 7 天</div>
+      <div class="mail">
+        <div class="meta"><b>你的轉職三步驟，完成了 {已完成數}/3</b><span>下一步：{未完成步驟}</span></div>
+        <div class="body">
+          <div class="brand">職涯健檢報告</div>
+          <h4>你已經看過報告，接下來只差行動。</h4>
+          <div class="prog"><span class="done">問前輩 ✓</span><span class="next">打聽公司</span><span>履歷健檢</span></div>
+          <p>下一步：{未完成步驟}。{步驟說明}</p>
+          <span class="cta">{步驟按鈕文字}</span>
+          <div class="foot">你收到這封信是因為你是會員。取消訂閱</div>
+        </div>
+      </div>
+      <p class="note"><b>三步都還沒做的會員</b>主旨改為：看完報告之後，從這一步開始最簡單。</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec" id="channels">
+  <header>
+    <div class="no">04</div>
+    <h2>其他管道文案</h2>
+    <p>推播與簡訊是個人化訊息，社群貼文與限時動態面向所有粉絲。</p>
+  </header>
+
+  <div class="grid2">
+    <div>
+      <h3 class="sub" style="margin-top:0">App 推播</h3>
+      <div class="msgs">
+        <div class="push"><div class="ic">健檢</div><div><small>喚回・第 0 天</small><b>你的職涯健檢報告出爐了</b>{姓名}，四個燈號裡有 {紅燈數} 個紅燈，點開看看原因。</div></div>
+        <div class="push"><div class="ic">健檢</div><div><small>留存・看完報告後 2 天</small><b>有 {前輩數} 位前輩等你發問</b>你有興趣的 {推薦職務}，先問問在職的人每天在做什麼。</div></div>
+        <div class="push"><div class="ic">健檢</div><div><small>留存・每月，燈號有變才發</small><b>你的{燈號名}燈號變了</b>{職務} 本月職缺 {變化}，看看對你的影響。</div></div>
+        <div class="push"><div class="ic">健檢</div><div><small>留存・1 月下旬</small><b>年後職缺高峰剩 {天數} 天</b>履歷準備好了嗎？現在預約健檢還來得及。</div></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:0">簡訊（每則 70 字內）</h3>
+      <div class="msgs">
+        <div class="sms">【104】{姓名}您好，您的職涯健檢報告已產生，含薪資行情與三個推薦工作，點此查看：{短網址}<small>喚回・第 3 天・僅未開信者</small></div>
+        <div class="sms">【104】年後職缺最多，{推薦職務}目前開缺{職缺數}個。先更新履歷：{短網址}<small>留存・1 月下旬</small></div>
+      </div>
+      <p class="note" style="margin-top:12px">簡訊不提紅燈，避免在沒有上下文的管道讓人不舒服。</p>
+    </div>
+  </div>
+
+  <h3 class="sub">社群貼文</h3>
+  <div class="grid2">
+    <div class="card"><div class="post-h"><span class="pill buzz">聲量</span>話題型・第 0 天</div>
+      <p class="post">你上一次檢查自己的職涯，是什麼時候？
+
+車子要定期保養，身體要定期健檢，工作卻常常一做好幾年沒回頭看。
+
+職涯健檢報告用四個燈號告訴你：
+🔴🟡🟢 薪資：你領的符合行情嗎
+🔴🟡🟢 未來：有沒有更適合的去處
+🔴🟡🟢 能力：還缺哪一項關鍵能力
+🔴🟡🟢 人脈：想去的地方有沒有人可以問
+
+登入就能看，3 分鐘讀完。
+{連結}</p></div>
+    <div class="card"><div class="post-h"><span class="pill buzz">聲量</span>時機型・1 月中</div>
+      <p class="post">年後想換工作，現在才是該動的時候。
+
+大數據顯示，職缺量在農曆年後 2 到 3 月最多。等到那時才開始準備履歷，已經慢了一步。
+
+先看看你的職涯健檢報告，知道自己缺什麼、該往哪去。
+{連結}</p></div>
+  </div>
+
+  <h3 class="sub">限時動態（三則連發）</h3>
+  <div class="stories">
+    <div class="story"><span class="n">1 / 3・投票</span>你覺得自己的薪水符合行情嗎？<div class="opt"><span>符合</span><span>不知道</span></div></div>
+    <div class="story"><span class="n">2 / 3・示意圖</span><div class="lamps"><i style="--c:#D7372A"></i><i style="--c:#E8A400"></i><i style="--c:#2BB673"></i><i style="--c:#E8A400"></i></div>你的四個燈號是什麼顏色？</div>
+    <div class="story"><span class="n">3 / 3・連結</span>答案在你的報告裡<span class="link">3 分鐘看我的職涯健檢報告</span></div>
+  </div>
+</section>
+
+<section class="sec" id="kpi">
+  <header>
+    <div class="no">05</div>
+    <h2>成效指標與待決事項</h2>
+    <p>指標的目標值尚未設定，需要先取得過去喚回活動的基準數字。</p>
+  </header>
+  <div class="kpis">
+    <div class="card kpi"><h3>喚回：回訪登入率</h3><p>收到喚回訊息的會員中，14 天內登入並開啟報告的比例。</p></div>
+    <div class="card kpi"><h3>留存：行動完成率</h3><p>看完報告的會員中，30 天內完成三步驟任一步的比例。</p></div>
+    <div class="card kpi"><h3>持續：次月回訪率</h3><p>看完報告的會員中，下個月再次登入的比例。</p></div>
+  </div>
+  <h3 class="sub">需要決定的事</h3>
+  <div class="card">
+    <ol class="todo">
+      <li><b>喚回對象的定義</b><span>目前暫定超過 6 個月未登入，需要確認實際門檻與名單規模。</span></li>
+      <li><b>紅燈文案的強度</b><span>直接說「你有紅燈」較能引起注意，但可能讓人不舒服。目前 EDM 與推播會說，簡訊不說。</span></li>
+      <li><b>行銷訊息的同意與退訂</b><span>只發給已同意接收行銷訊息的會員，簡訊的退訂方式請依法遵規定補上。</span></li>
+      <li><b>每月燈號更新的資料來源</b><span>留存階段的每月推播需要燈號能逐月重算，需要確認後端是否支援。</span></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">文案中大括號內的欄位與所有數字皆為佔位，正式發送前由實際會員資料帶入。信件與訊息畫面為示意，非最終切版。</footer>
+</body>
+</html>
