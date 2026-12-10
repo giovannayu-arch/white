@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職涯健檢報告 簡化版</title>
+<meta name="claude:search" content="簡化版：每個版塊預設只顯示標題、燈號與一句結論，圖表與清單摺疊起來，點開才看得到。個人職涯健檢報告的長條 landing page 設計稿，用薪資、未來、能力、人脈四個紅黃綠燈號，依序說明產業現況、薪資水平、成長潛力、三個推薦工作、能力與性格、行動步驟與轉職時機。頁首可切換有危機與狀況良好兩種示範情境，所有數字皆為示意資料。橘色品牌調、亮暗主題皆可閱讀。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面想法：一條由上往下的「路線」，頁首是四燈號誌箱，之後每一站都掛著所屬燈號。大膽只放在號誌箱，其餘安靜。 */
+:root{
+  --bg:#F5F4F1;
+  --surface:#FFFFFF;
+  --ink:#1D1A17;
+  --muted:#6B645D;
+  --line:#E2DED8;
+  --accent:#F26A00;
+  --accent-ink:#B84E00;
+  --accent-soft:#FFEEDD;
+  --housing:#1D1A17;
+  --housing-ink:#F5F4F1;
+  --red:#D7372A;
+  --yellow:#D99A00;
+  --green:#178F52;
+  --red-soft:#FCE9E6;
+  --yellow-soft:#FBF1D6;
+  --green-soft:#E1F3E9;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-num:"Barlow Condensed","Noto Sans TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#161412;--surface:#211E1B;--ink:#F2EEE9;--muted:#A69E95;--line:#37322D;
+    --accent:#FF8A2B;--accent-ink:#FFA85C;--accent-soft:#3A2614;
+    --housing:#0C0B0A;--housing-ink:#F2EEE9;
+    --red:#F0604F;--yellow:#F0B92E;--green:#3FC07F;
+    --red-soft:#3A1B17;--yellow-soft:#3A2E10;--green-soft:#15301F;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#161412;--surface:#211E1B;--ink:#F2EEE9;--muted:#A69E95;--line:#37322D;
+  --accent:#FF8A2B;--accent-ink:#FFA85C;--accent-soft:#3A2614;
+  --housing:#0C0B0A;--housing-ink:#F2EEE9;
+  --red:#F0604F;--yellow:#F0B92E;--green:#3FC07F;
+  --red-soft:#3A1B17;--yellow-soft:#3A2E10;--green-soft:#15301F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.25}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+/* 情境切換列（僅設計檢視用） */
+.switch{position:sticky;top:0;z-index:5;background:var(--housing);color:var(--housing-ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:8px 16px;font-size:13px}
+.switch span{opacity:.7}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:3px;border-radius:999px}
+.seg button{border:0;background:transparent;color:var(--housing-ink);padding:4px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#1D1A17;font-weight:700}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{padding:56px 0 40px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:14px;color:var(--accent-ink);font-weight:700;letter-spacing:.08em}
+.hero h1{font-size:clamp(34px,6.4vw,60px);font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{max-width:34em;color:var(--muted);font-size:17px}
+.profile{display:flex;flex-wrap:wrap;gap:8px}
+.profile span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 12px;font-size:14px}
+
+/* 號誌箱 */
+.signal{background:var(--housing);color:var(--housing-ink);border-radius:28px;padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px 4px;text-decoration:none;color:inherit;border-radius:16px}
+.lamp:hover{background:rgba(255,255,255,.06)}
+.bulb{width:clamp(52px,11vw,84px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 34px 2px var(--c);position:relative}
+.bulb::after{content:"";position:absolute;inset:14% 40% 52% 18%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(3px)}
+.lamp b{font-size:16px;font-weight:700}
+.lamp small{font-size:13px;opacity:.75;line-height:1.4}
+.lamp .state{font-size:12px;font-weight:700;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:0 9px}
+.is-red{--c:var(--red);--soft:var(--red-soft)}
+.is-yellow{--c:var(--yellow);--soft:var(--yellow-soft)}
+.is-green{--c:var(--green);--soft:var(--green-soft)}
+@media (max-width:520px){.signal{grid-template-columns:repeat(2,1fr)}}
+
+/* 路線與各站 */
+.route{position:relative;padding:8px 0 24px}
+.stop{position:relative;padding:44px 0 44px 68px;border-top:1px solid var(--line)}
+.stop::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--line)}
+.stop .no{position:absolute;left:0;top:40px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:2px solid var(--c,var(--line));display:grid;place-items:center;font-family:var(--font-num);font-weight:700;font-size:20px;z-index:1}
+@media (max-width:560px){.stop{padding-left:0;padding-top:84px}.stop::before{display:none}.stop .no{top:28px}}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;background:var(--soft);border-radius:999px;padding:1px 12px 1px 9px;margin-bottom:10px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.stop h2{font-size:clamp(22px,3.6vw,30px);font-weight:900;margin-bottom:10px}
+.stop .say{color:var(--muted);max-width:36em;margin-bottom:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.verdict{margin-top:16px;border-left:4px solid var(--c);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;font-weight:500}
+.verdict strong{font-weight:900}
+.big{font-family:var(--font-num);font-weight:700;font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--font-body);font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
+.kv{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:16px}
+.kv div>span{display:block;font-size:13px;color:var(--muted)}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* 圖表 */
+.chart svg{display:block;width:100%;height:auto}
+.range{position:relative;height:92px;margin:6px 8px 0}
+.range .track{position:absolute;left:0;right:0;top:44px;height:10px;border-radius:5px;background:var(--line)}
+.range .band{position:absolute;top:44px;height:10px;border-radius:5px;background:var(--accent);opacity:.45}
+.range .tick{position:absolute;top:60px;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap;text-align:center}
+.range .tick::before{content:"";display:block;width:1px;height:6px;background:var(--muted);margin:0 auto 2px}
+.range .you{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap}
+.range .you::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--c);margin:10px auto 0}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(120px,11em) 1fr auto;gap:12px;align-items:center;font-size:14px}
+.bar .fill{height:14px;border-radius:7px;background:var(--line)}
+.bar .fill i{display:block;height:100%;border-radius:7px;background:var(--b,var(--muted))}
+.bar b{font-family:var(--font-num);font-size:20px;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.bar{grid-template-columns:1fr auto}.bar .fill{grid-column:1/-1;grid-row:2}}
+
+/* 推薦工作 */
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.job{display:flex;flex-direction:column;gap:8px}
+.job .rank{font-family:var(--font-num);font-weight:700;color:var(--accent-ink);font-size:15px;letter-spacing:.06em}
+.job h3{font-size:19px;font-weight:900}
+.job .pay{font-family:var(--font-num);font-weight:700;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.job .pay small{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted)}
+.job p{font-size:14px;color:var(--muted)}
+.job .meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+
+/* 能力與性格 */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.two h3{font-size:16px;font-weight:900;margin-bottom:4px}
+.two .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;line-height:1.5}
+.list li span{color:var(--muted);font-size:13px;display:block}
+.mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:2px;color:var(--surface)}
+.mark.ok{background:var(--green)}
+.mark.gap{background:var(--yellow)}
+.mark.key{background:var(--accent)}
+
+/* 行動步驟 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.step{display:flex;flex-direction:column;gap:8px;counter-increment:s}
+.step::before{content:"步驟 " counter(s);font-size:13px;font-weight:700;color:var(--accent-ink)}
+.step h3{font-size:18px;font-weight:900}
+.step p{font-size:14px;color:var(--muted)}
+.btn{margin-top:auto;align-self:flex-start;display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 18px;font-weight:700;font-size:14px;background:transparent;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1D1A17;font-size:17px;padding:12px 30px}
+.btn.primary:hover{filter:brightness(1.06)}
+
+/* 時機 */
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end}
+.month{text-align:center;font-size:13px}
+.month .vol{height:90px;display:flex;align-items:flex-end;justify-content:center}
+.month .vol i{display:block;width:70%;border-radius:6px 6px 0 0;background:var(--line)}
+.month.hot .vol i{background:var(--accent)}
+.month b{display:block;font-family:var(--font-num);font-size:17px}
+.month .ph{display:block;margin-top:4px;border-radius:6px;padding:2px 0;font-size:12px;font-weight:700;min-height:24px}
+.ph.prep{background:var(--yellow-soft)}
+.ph.go{background:var(--accent-soft);color:var(--accent-ink)}
+.ph.land{background:var(--green-soft)}
+
+.finale{background:var(--housing);color:var(--housing-ink);border-radius:28px;padding:40px 28px;margin:16px 0 40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.finale h2{font-size:clamp(24px,4vw,34px);font-weight:900}
+.finale p{opacity:.8;max-width:32em}
+footer{padding:0 0 48px;font-size:13px;color:var(--muted)}
+
+/* 簡化版：每站只留結論，細節收在摺疊裡 */
+.stop{padding-top:30px;padding-bottom:30px}
+.stop .no{top:26px}
+@media (max-width:560px){.stop{padding-top:76px}.stop .no{top:20px}}
+.stop>.say{margin-bottom:0}
+.stop>.verdict{margin-top:0}
+details.more{margin-top:14px}
+details.more>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 16px;font-size:14px;font-weight:700}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"＋"}
+details.more>summary::after{content:"看細節"}
+details.more[open]>summary::before{content:"－"}
+details.more[open]>summary::after{content:"收起細節"}
+details.more>summary:hover{border-color:var(--accent)}
+details.more>.inner{margin-top:16px}
+details.more>.inner>.say{margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="switch" role="group" aria-label="示範情境切換">
+  <span>設計檢視用・切換示範情境</span>
+  <div class="seg">
+    <button type="button" id="btn-a" data-s="a" aria-pressed="true">A 有危機的用戶</button>
+    <button type="button" id="btn-b" data-s="b" aria-pressed="false">B 狀況良好的用戶</button>
+  </div>
+</div>
+<main class="wrap" id="app"></main>
+<footer class="wrap">本頁為設計稿，所有姓名、產業、薪資與職缺數字皆為示意資料，正式上線時由後端依用戶資料帶入。按鈕尚未連結實際服務。</footer>
+
+<script>
+
+function fold(root, openIds){
+  root.querySelectorAll('.stop').forEach(st=>{
+    if(st.querySelector(':scope > details.more')) return;
+    const h=st.querySelector(':scope > h2'); if(!h) return;
+    const rest=[]; for(let n=h.nextElementSibling;n;n=n.nextElementSibling) rest.push(n);
+    const keep=rest.find(n=>n.classList.contains('verdict'))||rest.find(n=>n.classList.contains('say'));
+    const others=rest.filter(n=>n!==keep); if(!others.length) return;
+    const d=document.createElement('details'); d.className='more'; d.id='more-'+st.id;
+    const inner=document.createElement('div'); inner.className='inner';
+    others.forEach(n=>inner.appendChild(n));
+    d.appendChild(document.createElement('summary')); d.appendChild(inner);
+    if(keep) st.appendChild(keep); st.appendChild(d);
+    if(st.dataset.open==='1'||(openIds&&openIds.includes(st.id))) d.open=true;
+  });
+}
+const openStops=root=>[...root.querySelectorAll('details.more[open]')].map(d=>d.parentElement.id);
+const LIGHT = { red:'紅燈', yellow:'黃燈', green:'綠燈' };
+const DATA = {
+  a: {
+    name:'怡君', profile:['行銷企劃','實體零售業','年資 5 年','上次更新履歷：2 年前'],
+    h1:'怡君，兩年沒見，<em>你的職涯該回診了。</em>',
+    lead:'我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。四個燈號裡有兩個紅燈。每一站先給你結論，想知道原因再點開看細節。',
+    lights:{
+      salary:{s:'red',note:'低於行情，成長也慢'},
+      future:{s:'yellow',note:'有更好的去處，時機將到'},
+      skill:{s:'yellow',note:'基礎夠，缺 2 項關鍵能力'},
+      network:{s:'red',note:'目標職務沒有認識的人'}
+    },
+    industry:{
+      title:'你所在的實體零售業，職缺正在變少',
+      say:'產業在走下坡時，個人再努力，加薪和升遷的空間都會被壓縮。',
+      label:'實體零售業・行銷類職缺數（近 12 季）',
+      series:[4120,4060,3980,3890,3920,3760,3650,3580,3540,3460,3410,3370],
+      kpi:[['−18%','近三年職缺數變化'],['−3%','產業平均調薪幅度與全體相比']],
+      verdict:'<strong>有危機。</strong>建議把目光放到職缺仍在成長的產業，例如電商平台、軟體服務、數位金融。'
+    },
+    salary:{
+      title:'你的年薪比同資歷的人少了 10 萬',
+      say:'比較對象是全台年資 4 到 6 年的行銷企劃。',
+      you:62, p25:60, p50:72, p75:88, min:50, max:100,
+      verdict:'<strong>低於市場行情。</strong>你落在後 30%，每 10 位同資歷的行銷企劃，有 7 位領得比你多。'
+    },
+    growth:{
+      title:'留在原職務，五年後大約只多 4 萬',
+      say:'依相同職務、相同產業的前輩薪資軌跡推估。',
+      bars:[['你現在的年薪',62,'muted'],['留在現職務，5 年後',66,'c'],['同資歷市場平均，5 年後',86,'muted'],['轉往推薦職務，5 年後',112,'accent']],
+      verdict:'<strong>成長潛力低。</strong>五年預估成長 6%，市場平均是 19%。建議轉職，找成長曲線更陡的職務。'
+    },
+    jobsTitle:'三個適合你、而且正在開缺的工作',
+    jobsSay:'依你的經歷與技能比對，從你最容易跨過去的排起。',
+    jobs:[
+      {t:'成長行銷專員',pay:'85–120',why:'你做過的檔期企劃與成效追蹤可以直接沿用，差別在改用數據做決策。',open:'1,240',match:'82%'},
+      {t:'會員經營／CRM 企劃',pay:'80–115',why:'實體零售的會員經驗是加分項，電商與金融業都在搶懂顧客的人。',open:'860',match:'78%'},
+      {t:'產品經理',pay:'90–140',why:'跨部門協調與用戶洞察是你的強項，需要補上產品規劃與數據能力。',open:'2,050',match:'64%'}
+    ],
+    skill:{
+      title:'這三份工作都要的能力，你已經有一半',
+      say:'把三個職務的職缺條件疊在一起，找出共同要求，以及企業最難找到人的能力。',
+      common:[['ok','專案管理','你已具備'],['ok','用戶洞察與市場分析','你已具備'],['ok','跨部門溝通','你已具備'],['gap','數據分析（GA4、Excel 進階）','需要補強']],
+      rare:[['key','SQL 資料查詢','具備者僅 12%，有這項能力的人年薪中位數多 14 萬'],['key','A/B 測試設計','三個職務中有兩個列為必備，市場上很缺']]
+    },
+    trait:{
+      title:'性格上你很合，但有一項要先有心理準備',
+      say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
+      match:[['ok','好奇心強','喜歡弄懂顧客為什麼這樣做'],['ok','擅長協調','能在不同立場之間找到共識'],['ok','重視成果','做事會回頭看數字']],
+      need:[['gap','耐得住反覆驗證','這些工作要一再測試、推翻、重來，你的測評顯示你偏好一次到位'],['gap','在資訊不足時做決定','你習慣準備周全才行動，這類職務的節奏會更快']]
+    },
+    how:{
+      title:'想去，照這三步走',
+      say:'你在目標職務還沒有認識的人，所以第一步先補上人脈。',
+      steps:[['挑一個有興趣的工作，問前輩','有 318 位成長行銷前輩願意回答問題。先問清楚日常在做什麼，再決定要不要去。','找前輩聊聊'],['打聽公司','看在職與離職員工怎麼評價薪資、主管與加班狀況，避開地雷。','看公司評價'],['履歷健檢','請顧問依目標職務幫你改寫履歷，把零售經驗翻譯成對方看得懂的成果。','預約履歷健檢']]
+    },
+    when:{
+      title:'現在開始準備，年後 2 到 3 月出手',
+      say:'大數據顯示，行銷類職缺每年在農曆年後最多，競爭者也還沒完全進場。',
+      months:[['12月',62,'prep','準備'],['1月',70,'prep','準備'],['2月',100,'go','投遞'],['3月',96,'go','面試'],['4月',81,'land','到職'],['5月',74,'','']],
+      verdict:'<strong>建議時程：</strong>12 月到 1 月補能力、改履歷，2 月到 3 月投遞面試，4 月到職。'
+    },
+    finale:['兩個紅燈，都有解法','從最簡單的一步開始：挑一個有興趣的工作，找一位前輩問問看。','開始第一步，找前輩聊聊']
+  },
+  b: {
+    name:'柏宇', profile:['後端工程師','雲端軟體服務業','年資 6 年','上次更新履歷：2 年前'],
+    h1:'柏宇，兩年沒見，<em>你走在一條好路上。</em>',
+    lead:'我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。薪資與未來都是綠燈。每一站先給你結論，想知道原因再點開看細節。',
+    lights:{
+      salary:{s:'green',note:'高於行情，成長穩定'},
+      future:{s:'green',note:'不急著動，選項很多'},
+      skill:{s:'yellow',note:'往上一階還缺 1 項能力'},
+      network:{s:'yellow',note:'認識的人集中在現公司'}
+    },
+    industry:{
+      title:'你所在的雲端軟體業，正在蓬勃發展',
+      say:'產業在成長時，加薪、升遷和跳槽的機會都會跟著變多。',
+      label:'雲端軟體服務業・後端類職缺數（近 12 季）',
+      series:[5210,5340,5380,5520,5690,5740,5900,6050,6120,6260,6390,6460],
+      kpi:[['+24%','近三年職缺數變化'],['+2%','產業平均調薪幅度與全體相比']],
+      verdict:'<strong>蓬勃發展。</strong>你待在對的產業，不需要為了產業因素換跑道。'
+    },
+    salary:{
+      title:'你的年薪比同資歷的人多了 13 萬',
+      say:'比較對象是全台年資 5 到 7 年的後端工程師。',
+      you:118, p25:92, p50:105, p75:126, min:80, max:140,
+      verdict:'<strong>高於市場行情。</strong>你落在前 35%，目前的薪資是合理而且有競爭力的。'
+    },
+    growth:{
+      title:'留在原職務，五年後還能再多 33 萬',
+      say:'依相同職務、相同產業的前輩薪資軌跡推估。',
+      bars:[['你現在的年薪',118,'muted'],['留在現職務，5 年後',151,'c'],['同資歷市場平均，5 年後',132,'muted'],['往推薦職務發展，5 年後',185,'accent']],
+      verdict:'<strong>成長潛力高。</strong>五年預估成長 28%，高於市場平均的 26%。不必急著轉職，但往上一階的空間更大。'
+    },
+    jobsTitle:'三個適合你的下一步，而且正在開缺',
+    jobsSay:'你不需要換跑道。這三個是現有能力往上延伸、薪資更高的職務。',
+    jobs:[
+      {t:'資深後端工程師',pay:'140–190',why:'你的年資與系統經驗已經到位，許多公司直接以資深職等開缺。',open:'1,980',match:'88%'},
+      {t:'雲端架構師',pay:'160–230',why:'你熟悉雲端服務的實作，補上架構設計與成本規劃就能銜接。',open:'640',match:'74%'},
+      {t:'AI 平台工程師',pay:'170–260',why:'近一年職缺成長最快的職務，後端背景是主要的人才來源。',open:'910',match:'69%'}
+    ],
+    skill:{
+      title:'這三份工作都要的能力，你幾乎都有了',
+      say:'把三個職務的職缺條件疊在一起，找出共同要求，以及企業最難找到人的能力。',
+      common:[['ok','後端系統開發','你已具備'],['ok','雲端服務部署與維運','你已具備'],['ok','資料庫設計與調校','你已具備'],['gap','大型系統架構設計','需要補強']],
+      rare:[['key','高流量系統的容量規劃','具備者僅 9%，有這項能力的人年薪中位數多 32 萬'],['key','模型服務部署（MLOps）','AI 平台工程師的必備條件，市場上很缺']]
+    },
+    trait:{
+      title:'性格上你很合，往上走要多練一件事',
+      say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
+      match:[['ok','邏輯嚴謹','習慣把問題拆開，一步步找出原因'],['ok','自主學習','新技術會自己動手試'],['ok','穩定可靠','交付的東西很少需要返工']],
+      need:[['gap','主動說服別人','資深與架構職務要推動技術決策，你的測評顯示你偏好把事情做好勝過說出來'],['gap','帶領他人','往上一階需要指導後輩，這是你目前較少的經驗']]
+    },
+    how:{
+      title:'不急著走，但先把路打聽好',
+      say:'你認識的人大多在現公司，先把人脈伸到外面，機會來時才看得見。',
+      steps:[['挑一個有興趣的工作，問前輩','有 204 位雲端架構師前輩願意回答問題。問問他們是怎麼從後端走上去的。','找前輩聊聊'],['打聽公司','先收藏幾家你欣賞的公司，看在職員工怎麼評價技術文化與薪資。','看公司評價'],['履歷健檢','兩年沒更新的履歷少了你最有價值的經歷，先更新好，機會來時不必臨時趕工。','預約履歷健檢']]
+    },
+    when:{
+      title:'現在先累積，年後 2 到 3 月可以試水溫',
+      say:'大數據顯示，工程類職缺每年在農曆年後最多。你不必急著換，但這段時間最適合了解自己的市場價值。',
+      months:[['12月',58,'prep','累積'],['1月',66,'prep','累積'],['2月',100,'go','試水溫'],['3月',94,'go','試水溫'],['4月',83,'',''],['5月',77,'','']],
+      verdict:'<strong>建議時程：</strong>12 月到 1 月更新履歷、補架構能力，2 月到 3 月接幾場面談了解行情，再決定要不要動。'
+    },
+    finale:['你的現況很好，可以更好','從最簡單的一步開始：把兩年沒動的履歷更新，讓好機會找得到你。','開始第一步，更新履歷']
+  }
+};
+
+const fmt = n => n.toLocaleString('en-US');
+const tag = (d, key, name) => `<div class="tag is-${d.lights[key].s}"><i></i>${name}燈號・${LIGHT[d.lights[key].s]}</div>`;
+const stop = (no, d, key, name, title, say, body) =>
+  `<section class="stop is-${d.lights[key].s}" id="s${no}"><div class="no">${no}</div>${tag(d,key,name)}<h2>${title}</h2><p class="say">${say}</p>${body}</section>`;
+const li = r => `<li><div class="mark ${r[0]}" aria-hidden="true">${r[0]==='ok'?'✓':r[0]==='gap'?'!':'★'}</div><div>${r[1]}<span>${r[2]}</span></div></li>`;
+
+function lineChart(series){
+  const W=640,H=180,l=8,r=8,t=30,b=26, min=Math.min(...series), max=Math.max(...series), pad=(max-min)*.25;
+  const x=i=>l+i*(W-l-r)/(series.length-1), y=v=>t+(max+pad-v)*(H-t-b)/(max-min+2*pad);
+  const pts=series.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const n=series.length-1;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="職缺數由 ${fmt(series[0])} 變為 ${fmt(series[n])}">
+    <line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="var(--line)"/>
+    <polygon points="${l},${H-b} ${pts} ${W-r},${H-b}" fill="var(--c)" opacity=".12"/>
+    <polyline points="${pts}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(0)}" cy="${y(series[0])}" r="4" fill="var(--surface)" stroke="var(--c)" stroke-width="2"/>
+    <circle cx="${x(n)}" cy="${y(series[n])}" r="6" fill="var(--c)"/>
+    <text x="${l}" y="${y(series[0])-12}" font-size="15" font-weight="700" fill="var(--ink)" font-family="var(--font-num)">${fmt(series[0])}</text>
+    <text x="${W-r}" y="${y(series[n])-14}" text-anchor="end" font-size="18" font-weight="700" fill="var(--ink)" font-family="var(--font-num)">${fmt(series[n])}</text>
+    <text x="${l}" y="${H-6}" font-size="12" fill="var(--muted)">3 年前</text>
+    <text x="${W-r}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--muted)">本季</text>
+  </svg>`;
+}
+
+function render(key){
+  const wasOpen=openStops(document);
+  const d = DATA[key], L = d.lights;
+  const pct = v => ((v-d.salary.min)/(d.salary.max-d.salary.min)*100).toFixed(1)+'%';
+  const bmax = Math.max(...d.growth.bars.map(b=>b[1]));
+  const lamp = (k,name,href) => `<a class="lamp is-${L[k].s}" href="#${href}"><div class="bulb"></div><b>${name}</b><span class="state">${LIGHT[L[k].s]}</span><small>${L[k].note}</small></a>`;
+
+  document.getElementById('app').innerHTML = `
+  <header class="hero">
+    <div class="eyebrow">你的職涯健檢報告・2026 年 12 月</div>
+    <h1>${d.h1}</h1>
+    <p class="lead">${d.lead}</p>
+    <div class="profile">${d.profile.map(p=>`<span>${p}</span>`).join('')}</div>
+    <nav class="signal" aria-label="四個燈號總覽">
+      ${lamp('salary','薪資','s2')}${lamp('future','未來','s5')}${lamp('skill','能力','s6')}${lamp('network','人脈','s8')}
+    </nav>
+  </header>
+
+  <div class="route">
+  ${stop(2,d,'salary','薪資',d.industry.title,d.industry.say,`
+    <div class="card">
+      <div class="kv">${d.industry.kpi.map(k=>`<div><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join('')}</div>
+      <div class="chart">${lineChart(d.industry.series)}</div>
+      <p class="cap">${d.industry.label}</p>
+    </div>
+    <p class="verdict">${d.industry.verdict}</p>`)}
+
+  ${stop(3,d,'salary','薪資',d.salary.title,d.salary.say,`
+    <div class="card">
+      <div class="kv"><div><div class="big">${d.salary.you}<small>萬</small></div><span>你的年薪</span></div><div><div class="big">${d.salary.p50}<small>萬</small></div><span>市場中位數</span></div></div>
+      <div class="range" role="img" aria-label="你的年薪 ${d.salary.you} 萬，市場 25 分位 ${d.salary.p25} 萬、中位數 ${d.salary.p50} 萬、75 分位 ${d.salary.p75} 萬">
+        <div class="track"></div>
+        <div class="band" style="left:${pct(d.salary.p25)};width:calc(${pct(d.salary.p75)} - ${pct(d.salary.p25)})"></div>
+        <div class="tick" style="left:${pct(d.salary.p25)}">${d.salary.p25} 萬<br>後 25%</div>
+        <div class="tick" style="left:${pct(d.salary.p50)}">${d.salary.p50} 萬<br>中位數</div>
+        <div class="tick" style="left:${pct(d.salary.p75)}">${d.salary.p75} 萬<br>前 25%</div>
+        <div class="you" style="left:${pct(d.salary.you)}">你</div>
+      </div>
+    </div>
+    <p class="verdict">${d.salary.verdict}</p>`)}
+
+  ${stop(4,d,'salary','薪資',d.growth.title,d.growth.say,`
+    <div class="card"><div class="bars">${d.growth.bars.map(b=>`<div class="bar"><span>${b[0]}</span><div class="fill"><i style="width:${(b[1]/bmax*100).toFixed(1)}%;--b:var(--${b[2]})"></i></div><b>${b[1]} 萬</b></div>`).join('')}</div></div>
+    <p class="verdict">${d.growth.verdict}</p>`)}
+
+  ${stop(5,d,'future','未來',d.jobsTitle,d.jobsSay,`
+    <div class="jobs">${d.jobs.map((j,i)=>`<article class="card job"><div class="rank">推薦 0${i+1}</div><h3>${j.t}</h3><div class="pay">${j.pay}<small> 萬・開缺年薪</small></div><p>${j.why}</p><div class="meta"><span>目前開缺 <b class="num">${j.open}</b> 個</span><span>適配度 <b class="num">${j.match}</b></span></div></article>`).join('')}</div>`)}
+
+  ${stop(6,d,'skill','能力',d.skill.title,d.skill.say,`
+    <div class="two">
+      <div class="card"><h3>共同能力</h3><p class="sub">三個職務都要求</p><ul class="list">${d.skill.common.map(li).join('')}</ul></div>
+      <div class="card"><h3>稀缺能力</h3><p class="sub">會的人少，有了就非你不可</p><ul class="list">${d.skill.rare.map(li).join('')}</ul></div>
+    </div>`)}
+
+  ${stop(7,d,'skill','能力',d.trait.title,d.trait.say,`
+    <div class="two">
+      <div class="card"><h3>你已經有的性格</h3><p class="sub">和這些職務的在職者相符</p><ul class="list">${d.trait.match.map(li).join('')}</ul></div>
+      <div class="card"><h3>工作需要、你可能還沒有的</h3><p class="sub">不是缺點，是要提早知道的差距</p><ul class="list">${d.trait.need.map(li).join('')}</ul></div>
+    </div>`)}
+
+  ${stop(8,d,'network','人脈',d.how.title,d.how.say,`
+    <div class="steps">${d.how.steps.map(s=>`<div class="card step"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="btn">${s[2]}</button></div>`).join('')}</div>`)}
+
+  ${stop(9,d,'future','未來',d.when.title,d.when.say,`
+    <div class="card">
+      <div class="months">${d.when.months.map(m=>`<div class="month ${m[2]==='go'?'hot':''}"><div class="vol"><i style="height:${m[1]}%"></i></div><b>${m[0]}</b><span class="ph ${m[2]}">${m[3]}</span></div>`).join('')}</div>
+      <p class="cap">長條高度為該月職缺量指數（全年最高月 = 100），橘色為建議出手的月份</p>
+    </div>
+    <p class="verdict">${d.when.verdict}</p>`)}
+  </div>
+
+  <section class="finale">
+    <h2>${d.finale[0]}</h2>
+    <p>${d.finale[1]}</p>
+    <button type="button" class="btn primary">${d.finale[2]}</button>
+  </section>`;
+
+  fold(document,wasOpen);
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.s===key)));
+  state.scenario = key;
+}
+
+const state = { scenario:'a' };
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.s)));
+window.claude?.hot?.snapshot?.(()=>state);
+const start = s => render(s && DATA[s.scenario] ? s.scenario : 'a');
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
