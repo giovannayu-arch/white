@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職涯健檢報告 第二版</title>
+<meta name="claude:search" content="個人職涯健檢報告第二版的長條 landing page 設計稿。以薪資、未來、工作、能力、人脈、身心六個紅黃綠燈號，依序說明薪資水平、產業潛力、晉升路徑、產業與職務的四條路徑選擇、硬技能、領域知識、軟技能、學習順序、核心價值、行動步驟、全年三個檢視期、職涯困頓自我檢查與每月回訪。可選擇路徑切換內容，所有數字皆為示意資料。橘色品牌調。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面想法：一條由上往下的路線。頁首是六燈號誌箱，中段的路徑矩陣是岔路口，選了路之後下方各站跟著換內容。 */
+:root{
+  --bg:#F5F4F1;--surface:#FFFFFF;--ink:#1D1A17;--muted:#6B645D;--line:#E2DED8;
+  --accent:#F26A00;--accent-ink:#B84E00;--accent-soft:#FFEEDD;
+  --housing:#1D1A17;--housing-ink:#F5F4F1;
+  --red:#D7372A;--yellow:#D99A00;--green:#178F52;
+  --red-soft:#FCE9E6;--yellow-soft:#FBF1D6;--green-soft:#E1F3E9;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-num:"Barlow Condensed","Noto Sans TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){color-scheme:dark;
+    --bg:#161412;--surface:#211E1B;--ink:#F2EEE9;--muted:#A69E95;--line:#37322D;
+    --accent:#FF8A2B;--accent-ink:#FFA85C;--accent-soft:#3A2614;--housing:#0C0B0A;--housing-ink:#F2EEE9;
+    --red:#F0604F;--yellow:#F0B92E;--green:#3FC07F;--red-soft:#3A1B17;--yellow-soft:#3A2E10;--green-soft:#15301F;}
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#161412;--surface:#211E1B;--ink:#F2EEE9;--muted:#A69E95;--line:#37322D;
+  --accent:#FF8A2B;--accent-ink:#FFA85C;--accent-soft:#3A2614;--housing:#0C0B0A;--housing-ink:#F2EEE9;
+  --red:#F0604F;--yellow:#F0B92E;--green:#3FC07F;--red-soft:#3A1B17;--yellow-soft:#3A2E10;--green-soft:#15301F;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.25}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+.is-red{--c:var(--red);--soft:var(--red-soft)}
+.is-yellow{--c:var(--yellow);--soft:var(--yellow-soft)}
+.is-green{--c:var(--green);--soft:var(--green-soft)}
+.is-off{--c:var(--muted);--soft:var(--line)}
+
+/* Hero */
+.hero{padding:56px 0 40px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:14px;color:var(--accent-ink);font-weight:700;letter-spacing:.08em}
+.hero h1{font-size:clamp(34px,6.2vw,58px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{max-width:36em;color:var(--muted);font-size:17px}
+.profile{display:flex;flex-wrap:wrap;gap:8px}
+.profile span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 12px;font-size:14px}
+.signal{background:var(--housing);color:var(--housing-ink);border-radius:28px;padding:20px 14px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 2px;text-decoration:none;color:inherit;border-radius:16px}
+.lamp:hover{background:rgba(255,255,255,.06)}
+.bulb{width:clamp(44px,7.5vw,64px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(255,255,255,.06),0 0 28px 1px var(--c);position:relative}
+.bulb::after{content:"";position:absolute;inset:14% 40% 52% 18%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(3px)}
+.lamp.is-off .bulb{background:#3A3531;box-shadow:0 0 0 5px rgba(255,255,255,.06)}
+.lamp.is-off .bulb::after{display:none}
+.lamp b{font-size:16px;font-weight:700}
+.lamp small{font-size:12px;opacity:.75;line-height:1.4;padding:0 4px}
+.lamp .state{font-size:12px;font-weight:700;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:0 9px}
+.lamp.is-off .state{color:var(--housing-ink);border-color:rgba(255,255,255,.4)}
+@media (max-width:640px){.signal{grid-template-columns:repeat(3,1fr)}}
+
+/* 各站 */
+.stop{position:relative;padding:44px 0 44px 68px;border-top:1px solid var(--line)}
+.stop::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--line)}
+.stop .no{position:absolute;left:0;top:40px;width:44px;height:44px;border-radius:50%;background:var(--surface);border:2px solid var(--c,var(--line));display:grid;place-items:center;font-family:var(--font-num);font-weight:700;font-size:20px;z-index:1}
+@media (max-width:560px){.stop{padding-left:0;padding-top:84px}.stop::before{display:none}.stop .no{top:28px}}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;background:var(--soft);border-radius:999px;padding:1px 12px 1px 9px;margin-bottom:10px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.stop h2{font-size:clamp(22px,3.6vw,30px);font-weight:900;margin-bottom:10px}
+.stop .say{color:var(--muted);max-width:38em;margin-bottom:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.verdict{margin-top:16px;border-left:4px solid var(--c);background:var(--soft);padding:12px 16px;border-radius:0 12px 12px 0;font-weight:500}
+.verdict strong{font-weight:900}
+.big{font-family:var(--font-num);font-weight:700;font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--font-body);font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
+.kv{display:flex;flex-wrap:wrap;gap:20px 40px;margin-bottom:16px}
+.kv div>span{display:block;font-size:13px;color:var(--muted)}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.onpath{font-size:13px;font-weight:700;color:var(--accent-ink);margin-bottom:10px}
+
+/* 薪資區間 */
+.chart svg{display:block;width:100%;height:auto}
+.range{position:relative;height:92px;margin:6px 8px 0}
+.range .track{position:absolute;left:0;right:0;top:44px;height:10px;border-radius:5px;background:var(--line)}
+.range .band{position:absolute;top:44px;height:10px;border-radius:5px;background:var(--accent);opacity:.45}
+.range .tick{position:absolute;top:60px;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap;text-align:center}
+.range .tick::before{content:"";display:block;width:1px;height:6px;background:var(--muted);margin:0 auto 2px}
+.range .you{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap}
+.range .you::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--c);margin:10px auto 0}
+
+/* 晉升階梯 */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.rung{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.rung .blk{border-radius:10px 10px 0 0;background:var(--line);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-family:var(--font-num);font-weight:700;font-size:22px}
+.rung.now .blk{background:var(--c);color:#fff}
+.rung b{font-size:14px;line-height:1.35}
+.rung span{color:var(--muted);line-height:1.4}
+@media (max-width:480px){.rung .blk{font-size:17px}}
+
+/* 路徑矩陣 */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:stretch}
+.matrix .ax{font-size:13px;font-weight:700;color:var(--muted);display:grid;place-items:center;text-align:center}
+.matrix .ax.row{writing-mode:vertical-rl;letter-spacing:.2em}
+.path{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0}
+.path:hover{border-color:var(--accent)}
+.path[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.path .kind{font-size:12px;font-weight:700;color:var(--accent-ink);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.path .rec{background:var(--accent);color:#1D1A17;border-radius:999px;padding:0 8px}
+.path b{font-size:17px;font-weight:900;line-height:1.35}
+.path .pay{font-family:var(--font-num);font-weight:700;font-size:28px;line-height:1.1}
+.path .pay small{font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--muted)}
+.path .m{font-size:13px;color:var(--muted)}
+.path .pick{margin-top:6px;font-size:13px;font-weight:700}
+@media (max-width:560px){.matrix{grid-template-columns:1fr}.matrix .ax{display:none}}
+
+/* 清單 */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.two h3,.card>h3{font-size:16px;font-weight:900;margin-bottom:4px}
+.sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;line-height:1.5}
+.list li span{color:var(--muted);font-size:13px;display:block}
+.mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;margin-top:2px;color:var(--surface)}
+.mark.ok{background:var(--green)}.mark.gap{background:var(--yellow)}.mark.ai{background:var(--accent);font-family:var(--font-num);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.learn{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:l}
+.learn li{counter-increment:l;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.learn li::before{content:counter(l);font-family:var(--font-num);font-weight:700;font-size:34px;line-height:1;color:var(--accent)}
+.learn b{font-size:16px}
+.learn p{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:0 10px;background:var(--accent-soft);color:var(--accent-ink)}
+.chip.plain{background:var(--line);color:var(--ink)}
+.core{background:var(--housing);color:var(--housing-ink);border-radius:20px;padding:24px}
+.core .eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-bottom:14px}
+.core .eq span{background:rgba(255,255,255,.1);border-radius:10px;padding:4px 12px}
+.core h3{font-size:clamp(20px,3.2vw,26px);font-weight:900;color:var(--accent);margin-bottom:8px}
+.core p{opacity:.85;font-size:15px}
+.core .use{margin-top:14px;border-top:1px dashed rgba(255,255,255,.25);padding-top:12px}
+
+/* 行動步驟 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;counter-reset:s}
+.step{display:flex;flex-direction:column;gap:6px;counter-increment:s;padding:14px}
+.step::before{content:"步驟 " counter(s);font-size:12px;font-weight:700;color:var(--accent-ink)}
+.step h3{font-size:16px;font-weight:900}
+.step p{font-size:13px;color:var(--muted);line-height:1.55}
+.btn{margin-top:auto;align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;background:transparent;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1D1A17;font-size:17px;padding:12px 30px;margin-top:0}
+
+/* 全年檢視期 */
+.year{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.mo{text-align:center;font-size:12px}
+.mo i{display:block;height:44px;border-radius:6px;background:var(--line)}
+.mo.win i{background:var(--accent);opacity:.55}
+.mo.now i{opacity:1;box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}
+.mo b{display:block;font-family:var(--font-num);font-size:15px;margin-top:6px}
+.mo.now b::after{content:"現在";display:block;font-family:var(--font-body);font-size:11px;color:var(--accent-ink)}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.wins div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}
+.wins div.cur{border-color:var(--accent);background:var(--accent-soft)}
+.wins b{display:block;font-family:var(--font-num);font-size:20px}
+
+/* 自我檢查 */
+.check{display:grid;gap:8px}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.5;cursor:pointer}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:16px;font-weight:900;padding:0;margin-bottom:10px}
+.private{font-size:13px;color:var(--muted);margin-bottom:14px}
+.lists2 li{grid-template-columns:22px 1fr}
+.no-mark{background:var(--red)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.change{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
+.change i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+
+.finale{background:var(--housing);color:var(--housing-ink);border-radius:28px;padding:40px 28px;margin:16px 0 40px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.finale h2{font-size:clamp(24px,4vw,34px);font-weight:900}
+.finale p{opacity:.8;max-width:32em}
+footer{padding:0 0 48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">你的職涯健檢報告・2026 年 12 月</div>
+  <h1>怡君，兩年沒見，<em>先看看你的薪水走到哪了。</em></h1>
+  <p class="lead">我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。六個燈號告訴你現況，往下看你有哪些路可以走，然後由你決定。</p>
+  <div class="profile"><span>行銷企劃</span><span>實體零售業</span><span>年資 5 年</span><span>上次更新履歷：2 年前</span></div>
+  <nav class="signal" aria-label="六個燈號總覽">
+    <a class="lamp is-red" href="#s2"><div class="bulb"></div><b>薪資</b><span class="state">紅燈</span><small>低於行情</small></a>
+    <a class="lamp is-yellow" href="#s3"><div class="bulb"></div><b>未來</b><span class="state">黃燈</span><small>產業下滑，但有出路</small></a>
+    <a class="lamp is-red" href="#s4"><div class="bulb"></div><b>工作</b><span class="state">紅燈</span><small>晉升空間有限</small></a>
+    <a class="lamp is-yellow" href="#s6"><div class="bulb"></div><b>能力</b><span class="state">黃燈</span><small>基礎夠，缺 AI 技能</small></a>
+    <a class="lamp is-red" href="#s11"><div class="bulb"></div><b>人脈</b><span class="state">紅燈</span><small>目標職務沒有熟人</small></a>
+    <a class="lamp is-off" href="#s13" id="lamp-mind"><div class="bulb"></div><b>身心</b><span class="state">待你自評</span><small>只有你自己知道</small></a>
+  </nav>
+</header>
+
+<section class="stop is-red" id="s2"><div class="no">2</div>
+  <div class="tag is-red"><i></i>薪資燈號・紅燈</div>
+  <h2>你的年薪比同資歷的人少了 10 萬</h2>
+  <p class="say">比較對象是全台年資 4 到 6 年的行銷企劃。</p>
+  <div class="card">
+    <div class="kv"><div><div class="big">62<small>萬</small></div><span>你的年薪</span></div><div><div class="big">72<small>萬</small></div><span>市場中位數</span></div><div><div class="big">後 30<small>%</small></div><span>你在同儕中的位置</span></div></div>
+    <div class="range" role="img" aria-label="你的年薪 62 萬，市場後 25% 為 60 萬、中位數 72 萬、前 25% 為 88 萬">
+      <div class="track"></div>
+      <div class="band" style="left:20%;width:56%"></div>
+      <div class="tick" style="left:20%">60 萬<br>後 25%</div>
+      <div class="tick" style="left:44%">72 萬<br>中位數</div>
+      <div class="tick" style="left:76%">88 萬<br>前 25%</div>
+      <div class="you" style="left:24%">你</div>
+    </div>
+  </div>
+  <p class="verdict"><strong>低於市場行情，落後同儕。</strong>每 10 位同資歷的行銷企劃，有 7 位領得比你多。</p>
+</section>
+
+<section class="stop is-yellow" id="s3"><div class="no">3</div>
+  <div class="tag is-yellow"><i></i>未來燈號・黃燈</div>
+  <h2>你所在的實體零售業，職缺正在變少</h2>
+  <p class="say">產業在走下坡時，個人再努力，加薪和升遷的空間都會被壓縮。</p>
+  <div class="card">
+    <div class="kv"><div><div class="big">−18%</div><span>近三年職缺數變化</span></div><div><div class="big">−3%</div><span>產業平均調薪幅度與全體相比</span></div></div>
+    <div class="chart" id="chart"></div>
+    <p class="cap">實體零售業・行銷類職缺數（近 12 季）</p>
+  </div>
+  <p class="verdict"><strong>產業有危機。</strong>但行銷這個職務在其他產業的需求仍在成長，所以是黃燈，不是紅燈。</p>
+</section>
+
+<section class="stop is-red" id="s4"><div class="no">4</div>
+  <div class="tag is-red"><i></i>工作燈號・紅燈</div>
+  <h2>留在現職往上升，要 5 年半才到 85 萬</h2>
+  <p class="say">依同產業、同職務前輩的晉升紀錄推估每一階的年薪與所需時間。</p>
+  <div class="card">
+    <div class="ladder">
+      <div class="rung now"><div class="blk" style="height:59px">62 萬</div><b>行銷企劃</b><span>你現在</span></div>
+      <div class="rung"><div class="blk" style="height:69px">72 萬</div><b>資深行銷企劃</b><span>平均再 2.5 年</span></div>
+      <div class="rung"><div class="blk" style="height:81px">85 萬</div><b>行銷主任</b><span>平均再 3 年</span></div>
+      <div class="rung"><div class="blk" style="height:100px">105 萬</div><b>行銷經理</b><span>平均再 4 年</span></div>
+    </div>
+    <p class="cap">在實體零售業，行銷企劃最後升上主任的比例是 18%，全產業平均是 31%。</p>
+  </div>
+  <p class="verdict"><strong>晉升空間有限。</strong>升得慢，位子也少。往下看看其他路徑。</p>
+</section>
+
+<section class="stop is-yellow" id="s5"><div class="no">5</div>
+  <div class="tag is-yellow"><i></i>未來燈號・黃燈</div>
+  <h2>你有四條路可以走，選一條看看</h2>
+  <p class="say">產業換不換、職務換不換，組合起來是四條路。選定之後，下面的能力、學習順序與行動步驟都會跟著換。</p>
+  <div class="matrix" role="group" aria-label="路徑選擇">
+    <div></div><div class="ax">職務不變</div><div class="ax">換職務</div>
+    <div class="ax row">產業不變</div>
+    <button type="button" class="path" data-p="stay" id="path-stay"></button>
+    <button type="button" class="path" data-p="role" id="path-role"></button>
+    <div class="ax row">換產業</div>
+    <button type="button" class="path" data-p="ind" id="path-ind"></button>
+    <button type="button" class="path" data-p="both" id="path-both"></button>
+  </div>
+</section>
+
+<div id="dyn"></div>
+
+<section class="stop is-yellow" id="s12"><div class="no">12</div>
+  <div class="tag is-yellow"><i></i>未來燈號・黃燈</div>
+  <h2>一年有三個檢視期，你現在正在其中一個</h2>
+  <p class="say">大數據顯示，多數人會在這三個時間點重新思考工作。現在是年終檢視期，下一個是年後轉職潮。</p>
+  <div class="card">
+    <div class="year" role="img" aria-label="全年十二個月，橘色為 1 到 2 月、7 到 8 月、11 到 12 月三個檢視期，現在是 12 月">
+      <div class="mo win"><i></i><b>1</b></div><div class="mo win"><i></i><b>2</b></div><div class="mo"><i></i><b>3</b></div><div class="mo"><i></i><b>4</b></div><div class="mo"><i></i><b>5</b></div><div class="mo"><i></i><b>6</b></div><div class="mo win"><i></i><b>7</b></div><div class="mo win"><i></i><b>8</b></div><div class="mo"><i></i><b>9</b></div><div class="mo"><i></i><b>10</b></div><div class="mo win"><i></i><b>11</b></div><div class="mo win now"><i></i><b>12</b></div>
+    </div>
+    <div class="wins">
+      <div><b>1–2 月</b>年後轉職潮。職缺最多，適合出手投遞。</div>
+      <div><b>7–8 月</b>畢業潮後、一年過半。適合檢查上半年進度。</div>
+      <div class="cur"><b>11–12 月</b>年終。適合回顧這一年，決定明年要不要動。</div>
+    </div>
+  </div>
+  <p class="verdict"><strong>建議時程：</strong>12 月選定路徑、開始補第一項能力，1 月改好履歷，2 月趕上年後職缺高峰。</p>
+</section>
+
+<section class="stop is-off" id="s13"><div class="no">13</div>
+  <div class="tag is-off" id="tag13"><i></i>身心燈號・待你自評</div>
+  <h2>卡住的時候，先弄清楚卡在哪</h2>
+  <p class="say">數據看不到你的感受。下面幾題勾選符合你的狀況，身心燈號會依你的回答亮起。</p>
+  <div class="card">
+    <p class="private">這一區是自願填寫。你的回答只用來產生你自己的燈號。</p>
+    <div class="two">
+      <fieldset><legend>我最近常想的是</legend><div class="check">
+        <label><input type="checkbox" id="q-why" data-w="1"><span>不知道自己為什麼在這裡</span></label>
+        <label><input type="checkbox" id="q-next" data-w="1"><span>不知道下一步要選什麼</span></label>
+        <label><input type="checkbox" id="q-where" data-w="1"><span>不知道接下來要去哪裡</span></label>
+        <label><input type="checkbox" id="q-how" data-w="1"><span>有選項，但不知道怎麼選</span></label>
+      </div></fieldset>
+      <fieldset><legend>現在這份工作是</legend><div class="check">
+        <label><input type="radio" name="love" id="q-love" data-w="0"><span>我喜歡、想做的事</span></label>
+        <label><input type="radio" name="love" id="q-temp" data-w="1"><span>當初的一時之選，談不上喜歡</span></label>
+      </div></fieldset>
+      <fieldset><legend>職場上的人際狀況</legend><div class="check">
+        <label><input type="checkbox" id="q-boss" data-w="1"><span>和主管溝通讓我有壓力</span></label>
+        <label><input type="checkbox" id="q-peer" data-w="1"><span>和同事相處不順</span></label>
+        <label><input type="checkbox" id="q-bully" data-w="9"><span>我遇到被排擠、羞辱或霸凌的情況</span></label>
+        <label><input type="checkbox" id="q-none" data-w="0"><span>以上都沒有</span></label>
+      </div></fieldset>
+    </div>
+  </div>
+  <p class="verdict" id="mind-result"><strong>尚未自評。</strong>勾選任何一項之後，這裡會告訴你身心燈號與建議。</p>
+</section>
+
+<section class="stop is-off" id="s14"><div class="no">14</div>
+  <div class="tag is-off" id="tag14"><i></i>身心燈號・待你自評</div>
+  <h2>下一份工作，該選什麼、不該將就什麼</h2>
+  <p class="say">依你的能力與市場匹配整理。選擇權在你手上，這份清單幫你守住底線。</p>
+  <div class="two">
+    <div class="card"><h3>該選的</h3><p class="sub">和你的能力、市場需求都對得上</p><ul class="list">
+      <li><div class="mark ok" aria-hidden="true">✓</div><div>能直接接觸顧客數據的工作<span>你的顧客洞察需要數據才能放大</span></div></li>
+      <li><div class="mark ok" aria-hidden="true">✓</div><div>職缺仍在成長的產業<span>產業成長時，加薪與升遷才有空間</span></div></li>
+      <li><div class="mark ok" aria-hidden="true">✓</div><div>年薪 80 萬以上的職缺<span>以你的資歷，這是市場中位數以上的合理要求</span></div></li>
+    </ul></div>
+    <div class="card"><h3>不該將就的</h3><p class="sub">看到這些條件，寧可再等一等</p><ul class="list">
+      <li><div class="mark no-mark" aria-hidden="true">✕</div><div>只做執行、碰不到成效數字的職務<span>兩年後你的能力缺口會和現在一樣</span></div></li>
+      <li><div class="mark no-mark" aria-hidden="true">✕</div><div>年薪低於 72 萬的同職務<span>那只是換一個地方繼續落後行情</span></div></li>
+      <li><div class="mark no-mark" aria-hidden="true">✕</div><div>只因為想離開現在而接受的工作<span>一時之選，容易變成下一個卡住的地方</span></div></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="stop" id="s15"><div class="no">15</div>
+  <h2>下個月回來，看看燈號變了沒</h2>
+  <p class="say">市場每個月都在變，你也是。這份報告每月更新一次，讓你重新檢視、重新選擇。</p>
+  <div class="next">
+    <div class="card"><h3>下次更新</h3><div class="big">1 / 10</div><p class="cap">2027 年 1 月 10 日，剛好在年後轉職潮之前</p></div>
+    <div class="card"><h3>回來時你會看到</h3><p class="sub">和這個月相比的變化</p>
+      <div class="change is-yellow"><i></i>六個燈號各自變好、變差或持平</div>
+      <div class="change is-yellow"><i></i>你選的路徑新增了多少職缺</div>
+      <div class="change is-yellow"><i></i>你的能力缺口補上了幾項</div>
+    </div>
+  </div>
+</section>
+
+<section class="finale">
+  <h2>路有四條，選擇權在你手上</h2>
+  <p>今天先做一件事就好：選定一條路徑，下個月回來看看它的變化。</p>
+  <button type="button" class="btn primary">訂閱每月更新</button>
+</section>
+</main>
+<footer class="wrap">本頁為第二版設計稿，以單一示範用戶呈現。所有姓名、產業、薪資、職缺與比例數字皆為示意資料，身心燈號的判定規則也是示意。按鈕尚未連結實際服務。</footer>
+
+<script>
+const PATHS = {
+  stay:{kind:'產業不變・職務不變',name:'留在零售業深耕晉升',job:'資深行銷企劃',pay:'70–90',open:'420',match:'90%',
+    hard:[['ok','檔期活動企劃','你已具備'],['ok','通路行銷與陳列溝通','你已具備'],['gap','行銷預算與成效分析','需要補強'],['ai','用 AI 產出文案與素材','AI 時代必備，零售業資深職缺已有 4 成列為條件']],
+    domain:[['ok','實體通路的顧客購買行為','5 年經驗，是你的強項'],['ok','零售檔期與節慶節奏','你已具備'],['gap','全通路（線上加線下）營運','判斷 AI 給的建議能不能落地，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：爭取資源與預算','升資深後要自己提案'],['gap','對下屬：帶領與指導','升主任的必要條件，你目前較少經驗']],
+    learn:[['行銷預算與成效分析','升資深的第一道門檻，主管最先看這項','工作實戰先','已有 70% 基礎'],['帶領與指導後輩','先爭取帶一位新人或實習生','工作實戰先','已有 30% 基礎'],['用 AI 產出文案與素材','上手快，能立刻提高產出','課程先','已有 50% 基礎']],
+    edge:'同職等的競爭者中，你的檔期實戰次數排在前 20%。',use:'把歷年檔期的成效整理成數字，作為爭取資深職等的依據。',seniors:'96'},
+  role:{kind:'產業不變・換職務',name:'在零售業轉做會員經營',job:'會員經營／CRM 企劃',pay:'75–105',open:'610',match:'78%',
+    hard:[['ok','會員活動企劃','你已具備'],['gap','會員分群與資料分析','需要補強'],['gap','行銷自動化工具','需要補強'],['ai','用 AI 做顧客分群與個人化推薦','AI 時代必備，這個職務最看重的一項']],
+    domain:[['ok','實體通路的顧客購買行為','5 年經驗，是你的強項'],['ok','零售會員制度','你辦過會員活動，已有基礎'],['gap','顧客終身價值的計算與運用','判斷 AI 分群結果有沒有商業意義，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：用數據說服','這個職務靠數字爭取資源'],['ok','凝聚力：串起門市與總部','你已有經驗']],
+    learn:[['會員分群與資料分析','這是轉進去的入場券，沒有它履歷過不了','課程先，再用現職資料練習','已有 40% 基礎'],['用 AI 做顧客分群','有了分析基礎才學得動','工作實戰先','已有 20% 基礎'],['行銷自動化工具','可考取工具原廠認證，履歷加分','證照先','已有 30% 基礎']],
+    edge:'CRM 求職者多半是數據背景，只有 22% 親手辦過會員活動。',use:'面試時強調你知道會員在門市實際怎麼反應，數據分析才不會脫離現場。',seniors:'142'},
+  ind:{kind:'換產業・職務不變',name:'帶著行銷專長去成長中的產業',job:'行銷企劃（電商平台、軟體服務）',pay:'80–110',open:'1,480',match:'84%',rec:true,
+    hard:[['ok','行銷企劃與專案管理','你已具備'],['ok','成效追蹤與檢討','你已具備'],['gap','數位廣告投放與分析','需要補強'],['ai','用 AI 做市場研究與內容產製','AI 時代必備，電商與軟體業已視為基本能力']],
+    domain:[['ok','消費者購買行為','實體經驗可以轉用'],['gap','電商的流量與轉換邏輯','需要補強'],['gap','線上顧客旅程','判斷 AI 產出的企劃能不能帶來轉換，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：在快節奏下回報與對齊','新產業步調比零售業快'],['ok','凝聚力：整合內外部夥伴','你已有經驗']],
+    learn:[['數位廣告投放與分析','職缺條件出現率最高，補上就能投遞','證照先，可考取廣告平台認證','已有 40% 基礎'],['電商的流量與轉換邏輯','面試一定會問，要能講出自己的看法','課程先','已有 30% 基礎'],['用 AI 做市場研究與內容產製','進去之後每天都會用到','工作實戰先','已有 50% 基礎']],
+    edge:'往電商投遞的行銷企劃中，只有 15% 有實體通路經驗。',use:'電商都在做線下整合，你可以主打自己是懂實體顧客的行銷人。',seniors:'318'},
+  both:{kind:'換產業・換職務',name:'轉進軟體業做成長行銷',job:'成長行銷專員',pay:'90–140',open:'2,050',match:'64%',
+    hard:[['ok','專案管理','你已具備'],['gap','SQL 資料查詢','需要補強'],['gap','A/B 測試設計','需要補強'],['ai','用 AI 分析數據並自動化行銷流程','AI 時代必備，這個職務的核心工作']],
+    domain:[['ok','消費者購買行為','實體經驗可以轉用'],['gap','軟體產品的訂閱與留存模式','需要補強'],['gap','成長指標的設計','判斷 AI 找出的機會值不值得做，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：用實驗結果說服','這個職務靠測試數據做決定'],['gap','領導力：主導跨團隊實驗','需要能推動工程與設計一起做']],
+    learn:[['SQL 資料查詢','沒有它拿不到數據，其他能力都無從練起','課程先','已有 10% 基礎'],['A/B 測試設計','先在現職的活動裡試做一次，累積案例','工作實戰先','已有 30% 基礎'],['軟體產品的訂閱與留存模式','面試前要能看懂對方的商業模式','課程先','已有 10% 基礎']],
+    edge:'這條路競爭者多是數據背景，你的顧客洞察是他們少有的。',use:'差距最大、薪資也最高。先完成一個有數字的實驗案例，再用它說服面試官。',seniors:'204'}
+};
+const LIGHT={red:'紅燈',yellow:'黃燈',green:'綠燈'};
+const state={path:'ind',checks:{}};
+const $=id=>document.getElementById(id);
+const mk=t=>t==='ok'?'<div class="mark ok" aria-hidden="true">✓</div>':t==='gap'?'<div class="mark gap" aria-hidden="true">!</div>':'<div class="mark ai" aria-hidden="true">AI</div>';
+const li=r=>`<li>${mk(r[0])}<div>${r[1]}<span>${r[2]}</span></div></li>`;
+const stop=(no,title,say,body,p)=>`<section class="stop is-yellow" id="s${no}"><div class="no">${no}</div><div class="tag is-yellow"><i></i>能力燈號・黃燈</div><p class="onpath">你選的路徑：${p.name}</p><h2>${title}</h2><p class="say">${say}</p>${body}</section>`;
+const LEG='<div class="legend"><span><div class="mark ok">✓</div>已具備</span><span><div class="mark gap">!</div>需要補強</span><span><div class="mark ai">AI</div>AI 時代必備</span></div>';
+
+function renderPaths(){
+  for(const k in PATHS){const p=PATHS[k],b=$('path-'+k),on=k===state.path;
+    b.setAttribute('aria-pressed',String(on));
+    b.innerHTML=`<span class="kind">${p.kind}${p.rec?'<span class="rec">適配度最高</span>':''}</span><b>${p.name}</b><span class="m">代表工作：${p.job}</span><span class="pay">${p.pay}<small> 萬・開缺年薪</small></span><span class="m">開缺 ${p.open} 個・適配度 ${p.match}</span><span class="pick">${on?'✓ 已選這條路':'選這條路'}</span>`;}
+}
+function renderDyn(){
+  const p=PATHS[state.path];
+  const gaps=p.hard.filter(r=>r[0]!=='ok').length;
+  $('dyn').innerHTML=
+  stop(6,`這條路要的硬技能，你還差 ${gaps} 項`,'把這條路徑的職缺條件疊在一起，對照你履歷上的技能。',`<div class="card"><ul class="list">${p.hard.map(li).join('')}</ul>${LEG}</div>`,p)+
+  stop(7,'領域知識決定你用 AI 的判斷力','AI 能幫你產出內容與分析，但只有懂這個領域的人，才看得出哪個結果有商業價值。',`<div class="card"><ul class="list">${p.domain.map(li).join('')}</ul></div>`,p)+
+  stop(8,'軟技能：對上、對平行、對下','依你先前填寫的職涯性格測評，對照這條路徑在職者的狀況。',`<div class="card"><ul class="list">${p.soft.map(li).join('')}</ul></div>`,p)+
+  stop(9,'缺口這麼多，照這個順序學','依職缺條件出現率與你的現有基礎排序，先學效益最高的。',`<div class="card"><ol class="learn">${p.learn.map(l=>`<li><div><b>${l[0]}</b><p>為什麼先學：${l[1]}</p><div class="chips"><span class="chip">${l[2]}</span><span class="chip plain">${l[3]}</span></div></div></li>`).join('')}</ol></div>`,p)+
+  stop(10,'你獨一無二的核心價值','把你的天賦優勢和實戰經驗疊起來，找出同儕沒有的那一塊。',`<div class="core"><div class="eq"><span>天賦優勢：好奇心強、擅長協調</span>＋<span>實戰經驗：5 年實體零售檔期與會員活動</span></div><h3>看過顧客在賣場裡真實反應的行銷人</h3><p>${p.edge}</p><p class="use"><strong>在這條路上怎麼發揮：</strong>${p.use}</p></div>`,p)+
+  `<section class="stop is-red" id="s11"><div class="no">11</div><div class="tag is-red"><i></i>人脈燈號・紅燈</div><p class="onpath">你選的路徑：${p.name}</p><h2>想去，照這五步走</h2><p class="say">你在這條路上還沒有認識的人，所以從準備履歷和找前輩開始。</p>
+  <div class="steps">
+    <div class="card step"><h3>履歷模板</h3><p>套用「${p.job}」的履歷模板，把核心價值寫進第一段。</p><button type="button" class="btn">套用模板</button></div>
+    <div class="card step"><h3>問前輩</h3><p>有 ${p.seniors} 位走過這條路的前輩願意回答問題。</p><button type="button" class="btn">找前輩聊聊</button></div>
+    <div class="card step"><h3>打聽公司</h3><p>看在職與離職員工怎麼評價薪資、主管與加班。</p><button type="button" class="btn">看公司評價</button></div>
+    <div class="card step"><h3>取得面試機會</h3><p>目前開缺 ${p.open} 個，先收藏 5 個再開始投遞。</p><button type="button" class="btn">看職缺</button></div>
+    <div class="card step"><h3>面試準備</h3><p>練習這個職務最常被問的題目，準備一個有數字的案例。</p><button type="button" class="btn">看面試題庫</button></div>
+  </div></section>`;
+}
+function lineChart(series){
+  const W=640,H=180,l=8,r=8,t=30,b=26,min=Math.min(...series),max=Math.max(...series),pad=(max-min)*.25,n=series.length-1;
+  const x=i=>l+i*(W-l-r)/n,y=v=>t+(max+pad-v)*(H-t-b)/(max-min+2*pad);
+  const pts=series.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const f=v=>v.toLocaleString('en-US');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="職缺數由 ${f(series[0])} 變為 ${f(series[n])}">
+    <line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="var(--line)"/>
+    <polygon points="${l},${H-b} ${pts} ${W-r},${H-b}" fill="var(--c)" opacity=".12"/>
+    <polyline points="${pts}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(0)}" cy="${y(series[0])}" r="4" fill="var(--surface)" stroke="var(--c)" stroke-width="2"/>
+    <circle cx="${x(n)}" cy="${y(series[n])}" r="6" fill="var(--c)"/>
+    <text x="${l}" y="${y(series[0])-12}" font-size="15" font-weight="700" fill="var(--ink)" font-family="var(--font-num)">${f(series[0])}</text>
+    <text x="${W-r}" y="${y(series[n])-14}" text-anchor="end" font-size="18" font-weight="700" fill="var(--ink)" font-family="var(--font-num)">${f(series[n])}</text>
+    <text x="${l}" y="${H-6}" font-size="12" fill="var(--muted)">3 年前</text>
+    <text x="${W-r}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--muted)">本季</text></svg>`;
+}
+const inputs=[...document.querySelectorAll('#s13 input')];
+function updateMind(){
+  const on=inputs.filter(i=>i.checked);
+  let s='off',msg='<strong>尚未自評。</strong>勾選任何一項之後，這裡會告訴你身心燈號與建議。',short='只有你自己知道';
+  if(on.length){
+    const score=on.reduce((a,i)=>a+Number(i.dataset.w),0);
+    if($('q-bully').checked){s='red';short='需要有人支持你';msg='<strong>身心燈號：紅燈。</strong>被排擠、羞辱或霸凌不是你的問題，也不該自己扛。建議先和信任的人或職涯諮詢師談談，再決定去留。';}
+    else if(score>=4){s='red';short='卡住的地方不少';msg='<strong>身心燈號：紅燈。</strong>你同時卡在好幾個地方。先不用急著選路，建議找一位前輩或諮詢師，把想法說出來整理一次。';}
+    else if(score>=1){s='yellow';short='有些地方卡住了';msg='<strong>身心燈號：黃燈。</strong>有卡住的地方很正常。回到第 5 站選一條路徑試看看，有方向之後，困惑通常會少一半。';}
+    else{s='green';short='狀態穩定';msg='<strong>身心燈號：綠燈。</strong>你的狀態穩定，可以把心力放在選路徑和補能力上。';}
+  }
+  const label=s==='off'?'待你自評':LIGHT[s];
+  const lamp=$('lamp-mind');lamp.className='lamp is-'+s;lamp.querySelector('.state').textContent=label;lamp.querySelector('small').textContent=short;
+  ['s13','s14'].forEach(id=>{$(id).className='stop is-'+s;});
+  ['tag13','tag14'].forEach(id=>{$(id).className='tag is-'+s;$(id).innerHTML='<i></i>身心燈號・'+label;});
+  const r=$('mind-result');r.innerHTML=msg;
+}
+inputs.forEach(i=>i.addEventListener('change',()=>{
+  if(i.id==='q-none'&&i.checked)['q-boss','q-peer','q-bully'].forEach(k=>$(k).checked=false);
+  if(['q-boss','q-peer','q-bully'].includes(i.id)&&i.checked)$('q-none').checked=false;
+  state.checks={};inputs.forEach(x=>{if(x.checked)state.checks[x.id]=1;});
+  updateMind();
+}));
+document.querySelectorAll('.path').forEach(b=>b.addEventListener('click',()=>{state.path=b.dataset.p;renderPaths();renderDyn();}));
+
+function start(s){
+  if(s&&PATHS[s.path])state.path=s.path;
+  if(s&&s.checks){state.checks=s.checks;inputs.forEach(i=>i.checked=!!s.checks[i.id]);}
+  $('chart').innerHTML=lineChart([4120,4060,3980,3890,3920,3760,3650,3580,3540,3460,3410,3370]);
+  renderPaths();renderDyn();updateMind();
+}
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
