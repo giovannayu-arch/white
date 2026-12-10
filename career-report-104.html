@@ -523,14 +523,14 @@ const ORDER={
   v1:{pay:['salary','growth','industry','jobs','skills','traits','how','when'],
       stuck:['jobs','traits','skills','how','when','salary','industry','growth'],
       good:['growth','salary','industry','jobs','skills','traits','when','how']},
-  v2:{pay:['salary','industry','ladder','paths','hard','domain','soft','learn','core','how','year','mind','choose','monthly'],
+  v2:{pay:['salary','ladder','paths','hard','domain','soft','learn','core','how','year','industry','mind','choose','monthly'],
       stuck:['mind','choose','paths','core','hard','domain','soft','learn','how','year','salary','industry','ladder','monthly'],
       good:['ladder','core','salary','industry','paths','hard','domain','soft','learn','how','year','mind','choose','monthly']}
 };
 const SHORT={salary:'薪資水平',growth:'成長潛力',industry:'產業現況',jobs:'推薦工作',skills:'能力',traits:'性格',how:'怎麼去',when:'何時去',
   ladder:'晉升路徑',paths:'路徑選擇',hard:'硬技能',domain:'領域知識',soft:'軟技能',learn:'學習順序',core:'核心價值',year:'檢視時機',mind:'為什麼卡住',choose:'該選與不該選',monthly:'每月回訪'};
 const ORDER_WHY={
-  pay:'薪資落點者最想先看到數字，所以薪資排最前，再看數字怎麼往上。',
+  pay:{v1:'薪資落點者最想先看到數字，所以薪資排最前，再看數字怎麼往上。',v2:'薪資落點者最想先看到數字，所以薪資排最前，接著是晉升與路徑這些讓數字往上的方法，產業數據放後面當佐證。'},
   stuck:{v1:'困頓者最想知道能去哪，所以推薦工作與適不適合排最前，薪資與產業數據放後面當佐證。',v2:'困頓者先處理卡住的感受與底線，再選路徑，薪資與產業數據放後面當佐證。'},
   good:{v1:'良好者先確認留下來的成長性，再看薪資與產業，行動步驟放最後。',v2:'良好者先看晉升路徑與自己的優勢，再看薪資與其他路徑，身心放後面。'}
 };
