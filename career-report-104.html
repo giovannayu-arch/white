@@ -208,6 +208,15 @@ legend{font-size:17px;font-weight:900;padding:0;margin-bottom:8px}
 .finale .btn.primary{background:#fff;color:var(--accent-ink)}
 footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:15px;color:var(--muted)}
 
+/* 總燈號（大）加兩個中燈 */
+.lamps.sum{grid-template-columns:2fr 1fr 1fr}
+.lamp.total{padding:18px 16px;border-top-width:6px}
+.lamp.total b{font-size:30px}
+.lamp.total .st{font-size:18px}
+.lamp.total .st i{width:18px;height:18px}
+.lamp.total small{font-size:17px;color:var(--ink)}
+.lamps.sum .lamp:not(.total) b{font-size:22px}
+@media (max-width:720px){.lamps.sum{grid-template-columns:1fr 1fr}.lamp.total{grid-column:1/-1}}
 /* 註記模式 */
 .anno{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:start;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #C9A400}
 .anno summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid #9A7B00;color:#6B5500;background:#FFFBE6;border-radius:4px;padding:4px 14px;font-size:16px;font-weight:700}
@@ -437,7 +446,7 @@ const V1={stuck:DATA.a,good:DATA.b,pay:{
 
 /* 第二版各對象的補充資料 */
 const V2={
-  pay:{h1:'子晴，<em>你的薪水落在哪裡，我們算好了。</em>',lead:'你想知道自己領的符不符合行情。六個燈號告訴你現況，再往下看有哪些路能讓數字往上走，然後由你決定。',
+  pay:{h1:'子晴，<em>你的薪水落在哪裡，我們算好了。</em>',lead:'你想知道自己領的符不符合行情。我們先給你答案，再往下看有哪些路能讓數字往上走，然後由你決定。',
     peers:'後 45%',work:{s:'yellow',note:'可以升，但要等 2 年'},
     ladder:{title:'留在現職往上升，2 年後可到 74 萬',rungs:[['數位行銷專員',58,'你現在'],['資深專員',74,'平均再 2 年'],['行銷主任',92,'平均再 3 年'],['行銷經理',120,'平均再 4 年']],
       cap:'在電商平台業，數位行銷專員升上主任的比例是 29%，接近全產業平均的 31%。',verdict:'<strong>有晉升空間。</strong>升一階可多 16 萬，但平均要再等 2 年。往下看看有沒有更快的路。'},
@@ -523,7 +532,7 @@ const ORDER={
   v1:{pay:['salary','growth','industry','jobs','skills','traits','how','when'],
       stuck:['jobs','traits','skills','how','when','salary','industry','growth'],
       good:['growth','salary','industry','jobs','skills','traits','when','how']},
-  v2:{pay:['salary','ladder','paths','hard','domain','soft','learn','core','how','year','industry','mind','choose','monthly'],
+  v2:{pay:['salary','paths','core','how','industry'],
       stuck:['mind','choose','paths','core','hard','domain','soft','learn','how','year','salary','industry','ladder','monthly'],
       good:['ladder','core','salary','industry','paths','hard','domain','soft','learn','how','year','mind','choose','monthly']}
 };
@@ -535,6 +544,10 @@ const ORDER_WHY={
   good:{v1:'良好者先確認留下來的成長性，再看薪資與產業，行動步驟放最後。',v2:'良好者先看晉升路徑與自己的優勢，再看薪資與其他路徑，身心放後面。'}
 };
 
+/* 依註記調整：個別「版本｜對象」的客製設定 */
+const CUSTOM={'v2|pay':{lamps:['salary','future'],overall:{s:'yellow',note:'薪資略低於行情，但產業在成長、選項多。'},noOrder:true,
+  steps:['company','senior','resume'],pathsSay:'產業換不換、職務換不換，組合起來是四條路。選定之後，核心價值與行動步驟會跟著換。',
+  finale:['薪水落在哪，你現在知道了','下一步：用成長計畫，把讓薪水往上的方法排成你自己的進度。','使用成長計畫']}};
 const state={ver:'v2',aud:'pay',all:false,open:{},paths:{},checks:{},mode:true,annot:{}};
 const STORE='career-report-104-annotations';
 try{state.annot=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){}
@@ -589,7 +602,8 @@ function lineChart(series){
 function render(){
   const {ver,aud}=state, d=V1[aud], x=V2[aud], isV2=ver==='v2';
   const L=Object.assign({},d.lights); if(isV2){L.work=x.work;const m=mindState();L.mind={s:m.s,note:m.note};}
-  const lampKeys=isV2?['salary','future','work','skill','network','mind']:['salary','future','skill','network'];
+  const C=CUSTOM[ver+'|'+aud]||{};
+  const lampKeys=C.lamps||(isV2?['salary','future','work','skill','network','mind']:['salary','future','skill','network']);
   const paths=P2[aud]; const pk=state.paths[aud]||Object.keys(paths).find(k=>paths[k].rec); const p=paths[pk];
   const pct=v=>((v-d.salary.min)/(d.salary.max-d.salary.min)*100).toFixed(1)+'%';
   const bmax=Math.max(...d.growth.bars.map(b=>b[1]));
@@ -598,6 +612,13 @@ function render(){
   const m=mindState();
   const ck=id=>state.checks[id]?' checked':'';
 
+  const STEP={
+    tpl:`<div class="box step"><h3>履歷模板</h3><p>套用「${p.job}」的履歷模板，把核心價值寫進第一段。</p><button type="button" class="btn">套用模板</button></div>`,
+    senior:`<div class="box step"><h3>找前輩</h3><p>有 ${p.seniors} 位走過這條路的前輩願意回答問題。</p><button type="button" class="btn">找前輩聊聊</button></div>`,
+    company:`<div class="box step"><h3>打聽公司</h3><p>看在職與離職員工怎麼評價薪資、主管與加班。</p><button type="button" class="btn">看公司評價</button></div>`,
+    apply:`<div class="box step"><h3>取得面試機會</h3><p>目前開缺 ${p.open} 個，先收藏 5 個再開始投遞。</p><button type="button" class="btn">看職缺</button></div>`,
+    prep:`<div class="box step"><h3>面試準備</h3><p>練習這個職務最常被問的題目，準備一個有數字的案例。</p><button type="button" class="btn">看面試題庫</button></div>`,
+    resume:`<div class="box step"><h3>履歷健檢</h3><p>請顧問依「${p.job}」幫你檢查履歷，把成果寫成數字。</p><button type="button" class="btn">預約履歷健檢</button></div>`};
   const S={
     salary:{l:'salary',t:d.salary.title,say:d.salary.say,v:d.salary.verdict,body:`<div class="box">
       <div class="kv"><div><div class="big">${d.salary.you}<small>萬</small></div><span>你的年薪</span></div><div><div class="big">${d.salary.p50}<small>萬</small></div><span>市場中位數</span></div>${isV2?`<div><div class="big">${x.peers}</div><span>你在同儕中的位置</span></div>`:''}</div>
@@ -611,15 +632,10 @@ function render(){
     skills:{l:'skill',t:d.skill.title,say:d.skill.say,body:`<div class="two"><div class="box"><h3>共同能力</h3><p class="sub">三個職務都要求</p>${ul(d.skill.common)}</div><div class="box"><h3>稀缺能力</h3><p class="sub">會的人少，有了就非你不可</p>${ul(d.skill.rare)}</div></div>`},
     traits:{l:'skill',t:d.trait.title,say:d.trait.say,body:`<div class="two"><div class="box"><h3>你已經有的性格</h3><p class="sub">和這些職務的在職者相符</p>${ul(d.trait.match)}</div><div class="box"><h3>工作需要、你可能還沒有的</h3><p class="sub">不是缺點，是要提早知道的差距</p>${ul(d.trait.need)}</div></div>`},
     when:{l:'future',t:d.when.title,say:d.when.say,v:d.when.verdict,body:`<div class="box"><div class="months">${d.when.months.map(mm=>`<div class="month ${mm[2]==='go'?'hot':''}"><div class="vol"><i style="height:${mm[1]}%"></i></div><b>${mm[0]}</b><span class="ph ${mm[2]}">${mm[3]}</span></div>`).join('')}</div><p class="cap">長條高度為該月職缺量指數（全年最高月 = 100），橘色為建議出手的月份</p></div>`},
-    how:isV2?{l:'network',head:onpath,t:'想去，照這五步走',say:'從準備履歷和找前輩開始，一步一步靠近這條路。',body:`<div class="steps">
-        <div class="box step"><h3>履歷模板</h3><p>套用「${p.job}」的履歷模板，把核心價值寫進第一段。</p><button type="button" class="btn">套用模板</button></div>
-        <div class="box step"><h3>問前輩</h3><p>有 ${p.seniors} 位走過這條路的前輩願意回答問題。</p><button type="button" class="btn">找前輩聊聊</button></div>
-        <div class="box step"><h3>打聽公司</h3><p>看在職與離職員工怎麼評價薪資、主管與加班。</p><button type="button" class="btn">看公司評價</button></div>
-        <div class="box step"><h3>取得面試機會</h3><p>目前開缺 ${p.open} 個，先收藏 5 個再開始投遞。</p><button type="button" class="btn">看職缺</button></div>
-        <div class="box step"><h3>面試準備</h3><p>練習這個職務最常被問的題目，準備一個有數字的案例。</p><button type="button" class="btn">看面試題庫</button></div></div>`}
+    how:isV2?{l:'network',head:onpath,t:`想去，照這${(C.steps||[]).length===3?'三':'五'}步走`,say:C.steps?'先弄清楚外面的狀況，再準備好自己。':'從準備履歷和找前輩開始，一步一步靠近這條路。',body:`<div class="steps">${(C.steps||['tpl','senior','company','apply','prep']).map(k=>STEP[k]).join('')}</div>`}
       :{l:'network',t:d.how.title,say:d.how.say,body:`<div class="steps">${d.how.steps.map(s=>`<div class="box step"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="btn">${s[2]}</button></div>`).join('')}</div>`},
     ladder:{l:'work',t:x.ladder.title,say:'依同產業、同職務前輩的晉升紀錄推估每一階的年薪與所需時間。',v:x.ladder.verdict,body:`<div class="box"><div class="ladder">${x.ladder.rungs.map((r,i)=>`<div class="rung${i?'':' now'}"><div class="blkh" style="height:${Math.round(r[1]/x.ladder.rungs[3][1]*100)}px">${r[1]} 萬</div><b>${r[0]}</b><span>${r[2]}</span></div>`).join('')}</div><p class="cap">${x.ladder.cap}</p></div>`},
-    paths:{l:'future',noFold:1,t:'你有四條路可以走，選一條看看',say:'產業換不換、職務換不換，組合起來是四條路。選定之後，能力、學習順序與行動步驟都會跟著換。',body:`<div class="matrix" role="group" aria-label="路徑選擇"><div></div><div class="ax">職務不變</div><div class="ax">換職務</div>
+    paths:{l:'future',noFold:1,t:'你有四條路可以走，選一條看看',say:C.pathsSay||'產業換不換、職務換不換，組合起來是四條路。選定之後，能力、學習順序與行動步驟都會跟著換。',body:`<div class="matrix" role="group" aria-label="路徑選擇"><div></div><div class="ax">職務不變</div><div class="ax">換職務</div>
       <div class="ax row">產業不變</div>${pathBtn('stay')}${pathBtn('role')}<div class="ax row">換產業</div>${pathBtn('ind')}${pathBtn('both')}</div>`},
     hard:{l:'skill',head:onpath,t:`這條路要的硬技能，你還差 ${p.hard.filter(r=>r[0]!=='ok').length} 項`,say:'把這條路徑的職缺條件疊在一起，對照你履歷上的技能。',body:`<div class="box">${ul(p.hard)}${legend}</div>`},
     domain:{l:'skill',head:onpath,t:'領域知識決定你用 AI 的判斷力',say:'AI 能幫你產出內容與分析，但只有懂這個領域的人，才看得出哪個結果有商業價值。',body:`<div class="box">${ul(p.domain)}</div>`},
@@ -648,7 +664,7 @@ function render(){
   const firstOf={}; order.forEach(k=>{const l=S[k].l; if(l&&!(l in firstOf))firstOf[l]=k;});
   const secHtml=order.map((k,i)=>{
     const s=S[k], st=s.l?L[s.l].s:null;
-    const tag=s.l?`<span class="tag"><i></i>${LNAME[s.l]}燈號・${LIGHT[st]}</span>`:'';
+    const tag=(s.l&&lampKeys.includes(s.l))?`<span class="tag"><i></i>${LNAME[s.l]}燈號・${LIGHT[st]}</span>`:'';
     const concl=s.v?`<p class="verdict">${s.v}</p>`:`<p class="say">${s.say}</p>`;
     const inner=(s.v?`<p class="say">${s.say}</p>`:'')+s.body;
     const isOpen=(k in state.open)?state.open[k]:state.all;
@@ -656,7 +672,7 @@ function render(){
     return `<section class="blk ${st?'is-'+st:''}${A(k).del?' is-del':''}" id="sec-${k}">${anno(k)}<div class="body"><div class="bh"><span class="no">${i+2}</span>${tag}${s.head||''}</div><h2>${s.t}</h2>${concl}${det}</div></section>`;
   }).join('');
   const why=ORDER_WHY[aud]; const whyText=typeof why==='string'?why:why[ver];
-  const fin=isV2?[x.finale[0],x.finale[1],'訂閱每月更新']:d.finale;
+  const fin=C.finale||(isV2?[x.finale[0],x.finale[1],'訂閱每月更新']:d.finale);
 
   $('me').textContent=d.name+' 您好';
   $('app').innerHTML=`
@@ -665,8 +681,8 @@ function render(){
     <h1>${isV2?x.h1:d.h1}</h1>
     <p class="lead">${isV2?x.lead:d.lead}</p>
     <div class="profile">${d.profile.map(t=>`<span>${t}</span>`).join('')}</div>
-    <nav class="lamps" style="--n:${lampKeys.length}" aria-label="燈號總覽">${lampKeys.map(k=>`<a class="lamp is-${L[k].s}" href="#sec-${firstOf[k]||order[0]}"><span class="st"><i></i>${LIGHT[L[k].s]}</span><b>${LNAME[k]}</b><small>${L[k].note}</small></a>`).join('')}</nav>
-    ${state.mode?`<div class="order"><span>這個對象的版塊順序</span>${order.map((k,i)=>`<a href="#sec-${k}"><b>${i+2}</b>${SHORT[k]}</a>`).join('')}</div>
+    <nav class="lamps${C.overall?' sum':''}" style="--n:${lampKeys.length}" aria-label="燈號總覽">${C.overall?`<div class="lamp total is-${C.overall.s}"><span class="st"><i></i>${LIGHT[C.overall.s]}</span><b>總燈號</b><small>${C.overall.note}</small></div>`:''}${lampKeys.map(k=>`<a class="lamp is-${L[k].s}" href="#sec-${firstOf[k]||order[0]}"><span class="st"><i></i>${LIGHT[L[k].s]}</span><b>${LNAME[k]}</b><small>${L[k].note}</small></a>`).join('')}</nav>
+    ${state.mode&&!C.noOrder?`<div class="order"><span>這個對象的版塊順序</span>${order.map((k,i)=>`<a href="#sec-${k}"><b>${i+2}</b>${SHORT[k]}</a>`).join('')}</div>
     <p class="cap" style="margin-top:0">${whyText}</p>`:''}
   </div></div></header>`}
   <main class="wrap">${secHtml}
