@@ -547,7 +547,7 @@ const ORDER_WHY={
 /* 依註記調整：個別「版本｜對象」的客製設定 */
 const CUSTOM={'v2|pay':{lamps:['salary','future'],overall:{s:'yellow',note:'薪資略低於行情，但產業在成長、選項多。'},noOrder:true,
   steps:['company','senior','resume'],pathsSay:'產業換不換、職務換不換，組合起來是四條路。選定之後，核心價值與行動步驟會跟著換。',
-  finale:['薪水落在哪，你現在知道了','下一步：用成長計畫，把讓薪水往上的方法排成你自己的進度。','使用成長計畫']}};
+  finale:['薪水落在哪，你現在知道了','下一步：開啟職涯精靈，看看怎麼讓薪水往上走。','開啟職涯精靈']}};
 const state={ver:'v2',aud:'pay',all:false,open:{},paths:{},checks:{},mode:true,annot:{}};
 const STORE='career-report-104-annotations';
 try{state.annot=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){}
@@ -681,7 +681,7 @@ function render(){
     <h1>${isV2?x.h1:d.h1}</h1>
     <p class="lead">${isV2?x.lead:d.lead}</p>
     <div class="profile">${d.profile.map(t=>`<span>${t}</span>`).join('')}</div>
-    <nav class="lamps${C.overall?' sum':''}" style="--n:${lampKeys.length}" aria-label="燈號總覽">${C.overall?`<div class="lamp total is-${C.overall.s}"><span class="st"><i></i>${LIGHT[C.overall.s]}</span><b>總燈號</b><small>${C.overall.note}</small></div>`:''}${lampKeys.map(k=>`<a class="lamp is-${L[k].s}" href="#sec-${firstOf[k]||order[0]}"><span class="st"><i></i>${LIGHT[L[k].s]}</span><b>${LNAME[k]}</b><small>${L[k].note}</small></a>`).join('')}</nav>
+    <nav class="lamps${C.overall?' sum':''}" style="--n:${lampKeys.length}" aria-label="燈號總覽">${C.overall?`<div class="lamp total is-${C.overall.s}"><span class="st"><i></i>${LIGHT[C.overall.s]}</span><b>工作總燈號</b><small>${C.overall.note}</small></div>`:''}${lampKeys.map(k=>`<a class="lamp is-${L[k].s}" href="#sec-${firstOf[k]||order[0]}"><span class="st"><i></i>${LIGHT[L[k].s]}</span><b>${LNAME[k]}</b><small>${L[k].note}</small></a>`).join('')}</nav>
     ${state.mode&&!C.noOrder?`<div class="order"><span>這個對象的版塊順序</span>${order.map((k,i)=>`<a href="#sec-${k}"><b>${i+2}</b>${SHORT[k]}</a>`).join('')}</div>
     <p class="cap" style="margin-top:0">${whyText}</p>`:''}
   </div></div></header>`}
