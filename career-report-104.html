@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職涯健檢報告 104 視覺討論版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面想法：104 官網的調性，白底、橘色主色、灰底上疊白色區塊。單一亮色主題。頂部深色列是設計討論用的切換器，不屬於正式頁面。 */
+:root{
+  color-scheme:light;
+  --bg:#F3F3F3;--surface:#FFFFFF;--ink:#292929;--muted:#7E7E7E;--line:#E4E4E4;
+  --accent:#FF7800;--accent-ink:#D96500;--accent-soft:#FFF3E6;--link:#1654B9;
+  --red:#E02020;--yellow:#E0A800;--green:#1E9E5A;--off:#A9A9A9;
+  --red-soft:#FDEDED;--yellow-soft:#FFF8DB;--green-soft:#E6F5EC;--off-soft:#EFEFEF;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-height:1.3}
+button,input{font:inherit;color:inherit}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+.is-red{--c:var(--red);--soft:var(--red-soft)}
+.is-yellow{--c:var(--yellow);--soft:var(--yellow-soft)}
+.is-green{--c:var(--green);--soft:var(--green-soft)}
+.is-off{--c:var(--off);--soft:var(--off-soft)}
+
+/* 討論用切換列 */
+.review{position:sticky;top:0;z-index:9;background:#292929;color:#fff;font-size:13px}
+.review .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:8px;padding-bottom:8px}
+.review .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.review .lbl{opacity:.7}
+.seg{display:flex;gap:2px;background:rgba(255,255,255,.12);padding:3px;border-radius:6px;flex-wrap:wrap}
+.seg button,.review .tgl{border:0;background:transparent;color:#fff;padding:3px 12px;border-radius:4px;cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);font-weight:700}
+.review .tgl{border:1px solid rgba(255,255,255,.4)}
+.review .tgl[aria-pressed="true"]{background:#fff;color:#292929;font-weight:700}
+
+/* 104 風格頁首 */
+.gnb{background:var(--surface);border-bottom:1px solid var(--line)}
+.gnb .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap}
+.logo i{font-style:normal;background:var(--accent);color:#fff;font-weight:900;border-radius:6px;padding:0 8px;font-size:18px;line-height:30px}
+.gnb nav{display:flex;gap:20px;font-size:15px;overflow:hidden;white-space:nowrap}
+.gnb nav span.on{color:var(--accent-ink);font-weight:700;box-shadow:0 18px 0 -15px var(--accent)}
+.gnb .me{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+@media (max-width:640px){.gnb nav{display:none}}
+
+/* Hero */
+.hero{background:var(--accent-soft);padding:40px 0 28px}
+.hero .wrap{display:grid;gap:18px}
+.eyebrow{font-size:14px;color:var(--accent-ink);font-weight:700}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{max-width:38em;color:#555}
+.profile{display:flex;flex-wrap:wrap;gap:6px}
+.profile span{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 10px;font-size:13px}
+.lamps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
+.lamp{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:12px 10px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-width:0}
+.lamp:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.lamp .st{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.lamp .st i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.lamp b{font-size:18px;font-weight:900}
+.lamp small{font-size:12px;color:var(--muted);line-height:1.45}
+@media (max-width:720px){.lamps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.lamps{grid-template-columns:repeat(2,1fr)}}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.order>span{color:var(--muted);margin-right:4px}
+.order a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 10px;text-decoration:none;color:var(--ink)}
+.order a:hover{border-color:var(--accent)}
+.order a b{color:var(--accent-ink);margin-right:4px}
+
+/* 區塊 */
+main{padding:16px 0 8px;display:grid;gap:12px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px 28px}
+@media (max-width:560px){.blk{padding:20px 16px}}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.no{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--soft);border-radius:4px;padding:0 10px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.onpath{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.blk h2{font-size:clamp(20px,3vw,26px);font-weight:900;margin-bottom:10px}
+.say{color:#555;max-width:40em}
+.verdict{border-left:4px solid var(--c);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0}
+.verdict strong{font-weight:900}
+details.more{margin-top:12px}
+details.more>summary{display:inline-flex;gap:4px;cursor:pointer;list-style:none;color:var(--link);font-size:14px;font-weight:700}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"看細節 ▾"}
+details.more[open]>summary::after{content:"收起細節 ▴"}
+.inner{margin-top:14px;display:grid;gap:14px}
+.box{border:1px solid var(--line);border-radius:8px;padding:18px}
+.big{font-weight:900;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
+.kv{display:flex;flex-wrap:wrap;gap:16px 36px;margin-bottom:14px}
+.kv div>span{display:block;font-size:13px;color:var(--muted)}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.chart svg{display:block;width:100%;height:auto}
+
+.range{position:relative;height:92px;margin:6px 8px 0}
+.range .track{position:absolute;left:0;right:0;top:44px;height:10px;border-radius:5px;background:var(--line)}
+.range .band{position:absolute;top:44px;height:10px;border-radius:5px;background:var(--accent);opacity:.45}
+.range .tick{position:absolute;top:60px;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap;text-align:center;line-height:1.4}
+.range .tick::before{content:"";display:block;width:1px;height:6px;background:var(--muted);margin:0 auto 2px}
+.range .you{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:700;white-space:nowrap}
+.range .you::after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--c);margin:8px auto 0}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,12em) 1fr auto;gap:12px;align-items:center;font-size:14px}
+.bar .fill{height:12px;border-radius:6px;background:var(--line)}
+.bar .fill i{display:block;height:100%;border-radius:6px;background:var(--b,var(--muted))}
+.bar b{font-size:17px;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.bar{grid-template-columns:1fr auto}.bar .fill{grid-column:1/-1;grid-row:2}}
+
+.jobs,.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.job{display:flex;flex-direction:column;gap:6px}
+.job .rank{font-weight:700;color:var(--accent-ink);font-size:13px}
+.job h3{font-size:18px;font-weight:900}
+.pay{font-weight:900;font-size:26px;line-height:1.2;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.pay small{font-size:12px;font-weight:500;color:var(--muted)}
+.job p{font-size:14px;color:#555}
+.job .meta{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.box>h3{font-size:16px;font-weight:900}
+.sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;line-height:1.5}
+.list li span{color:var(--muted);font-size:13px;display:block}
+.mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;margin-top:2px;color:#fff}
+.mark.ok{background:var(--green)}.mark.gap{background:var(--yellow)}.mark.key,.mark.ai{background:var(--accent)}.mark.no{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.step{display:flex;flex-direction:column;gap:6px;counter-increment:s;padding:14px}
+.step::before{content:"步驟 " counter(s);font-size:12px;font-weight:700;color:var(--accent-ink)}
+.step h3{font-size:16px;font-weight:900}
+.step p{font-size:13px;color:#555;line-height:1.55}
+.btn{margin-top:auto;align-self:flex-start;border:1px solid var(--accent);color:var(--accent-ink);border-radius:4px;padding:3px 14px;font-weight:700;font-size:14px;background:var(--surface);cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:#fff;font-size:17px;padding:10px 32px;margin-top:0}
+.btn.primary:hover{background:var(--accent-ink)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end}
+.month{text-align:center;font-size:13px}
+.month .vol{height:80px;display:flex;align-items:flex-end;justify-content:center}
+.month .vol i{display:block;width:70%;border-radius:4px 4px 0 0;background:var(--line)}
+.month.hot .vol i{background:var(--accent)}
+.month b{display:block;font-size:15px}
+.month .ph{display:block;margin-top:4px;border-radius:4px;font-size:12px;font-weight:700;min-height:22px}
+.ph.prep{background:var(--yellow-soft)}.ph.go{background:var(--accent-soft);color:var(--accent-ink)}.ph.land{background:var(--green-soft)}
+
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.rung{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.rung .blkh{border-radius:6px 6px 0 0;background:var(--line);display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:900;font-size:17px}
+.rung.now .blkh{background:var(--c);color:#fff}
+.rung b{font-size:14px;line-height:1.35}
+.rung span{color:var(--muted)}
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:stretch;margin-top:14px}
+.matrix .ax{font-size:13px;font-weight:700;color:var(--muted);display:grid;place-items:center;text-align:center}
+.matrix .ax.row{writing-mode:vertical-rl;letter-spacing:.2em}
+.path{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.path:hover{border-color:var(--accent)}
+.path[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.path .kind{font-size:12px;font-weight:700;color:var(--accent-ink);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.path .rec{background:var(--accent);color:#fff;border-radius:4px;padding:0 6px}
+.path>b{font-size:16px;font-weight:900;line-height:1.4}
+.path .m{font-size:13px;color:var(--muted)}
+.path .pick{margin-top:4px;font-size:13px;font-weight:700;color:var(--link)}
+@media (max-width:560px){.matrix{grid-template-columns:1fr}.matrix .ax{display:none}}
+.learn{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:l}
+.learn li{counter-increment:l;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start}
+.learn li::before{content:counter(l);font-weight:900;font-size:28px;line-height:1.1;color:var(--accent)}
+.learn p{font-size:14px;color:#555}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:12px;font-weight:700;border-radius:4px;padding:0 8px;background:var(--accent-soft);color:var(--accent-ink)}
+.chip.plain{background:var(--off-soft);color:var(--ink)}
+.core{background:var(--accent-soft);border:1px solid #FFD9B0;border-radius:8px;padding:20px}
+.core .eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-bottom:10px}
+.core .eq span{background:var(--surface);border-radius:4px;padding:2px 10px}
+.core h3{font-size:22px;font-weight:900;color:var(--accent-ink);margin-bottom:6px}
+.core .use{margin-top:10px;border-top:1px dashed #FFC78A;padding-top:10px}
+.year{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.mo{text-align:center;font-size:12px}
+.mo i{display:block;height:40px;border-radius:4px;background:var(--line)}
+.mo.win i{background:var(--accent);opacity:.5}
+.mo.now i{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.mo b{display:block;font-size:14px;margin-top:6px}
+.mo.now b::after{content:"現在";display:block;font-size:11px;color:var(--accent-ink)}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.wins div{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.5}
+.wins div.cur{border-color:var(--accent);background:var(--accent-soft)}
+.wins b{display:block;font-size:17px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:15px;font-weight:900;padding:0;margin-bottom:8px}
+.check{display:grid;gap:6px}
+.check label{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.5;cursor:pointer}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.private{font-size:13px;color:var(--muted)}
+.change{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}
+.change i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.finale{background:var(--accent);color:#fff;border-radius:8px;padding:32px 28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.finale h2{font-size:clamp(22px,3.6vw,30px);font-weight:900}
+.finale .btn.primary{background:#fff;color:var(--accent-ink)}
+footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="review" role="region" aria-label="設計討論用切換列">
+  <div class="wrap">
+    <div class="grp"><span class="lbl">討論用・版本</span><div class="seg" id="seg-ver"><button type="button" id="ver-v1" data-v="v1">第一版</button><button type="button" id="ver-v2" data-v="v2">第二版</button></div></div>
+    <div class="grp"><span class="lbl">目標對象</span><div class="seg" id="seg-aud"><button type="button" id="aud-pay" data-a="pay">想瞭解薪資落點者</button><button type="button" id="aud-stuck" data-a="stuck">職涯發展困頓者</button><button type="button" id="aud-good" data-a="good">發展良好者</button></div></div>
+    <button type="button" class="tgl" id="tgl-all" aria-pressed="false">展開全部細節</button>
+  </div>
+</div>
+<div class="gnb"><div class="wrap">
+  <div class="logo"><i>104</i>人力銀行</div>
+  <nav aria-label="主選單示意"><span>找工作</span><span>找公司</span><span>薪資情報</span><span class="on">職涯健檢</span><span>學習</span></nav>
+  <div class="me" id="me"></div>
+</div></div>
+<div id="app"></div>
+<footer><div class="wrap">本頁為內部討論用設計稿，非 104 正式頁面。104 標誌以文字佔位，配色與元件依印象製作，未對照正式設計規範。所有姓名、產業、薪資、職缺與比例數字皆為示意資料，身心燈號的判定規則也是示意。按鈕尚未連結實際服務。</div></footer>
+
+<script>
+const DATA = {
+  a: {
+    name:'怡君', profile:['行銷企劃','實體零售業','年資 5 年','上次更新履歷：2 年前'],
+    h1:'怡君，兩年沒見，<em>你的職涯該回診了。</em>',
+    lead:'我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。四個燈號裡有兩個紅燈，往下看看發生了什麼事，以及你可以怎麼走。',
+    lights:{
+      salary:{s:'red',note:'低於行情，成長也慢'},
+      future:{s:'yellow',note:'有更好的去處，時機將到'},
+      skill:{s:'yellow',note:'基礎夠，缺 2 項關鍵能力'},
+      network:{s:'red',note:'目標職務沒有認識的人'}
+    },
+    industry:{
+      title:'你所在的實體零售業，職缺正在變少',
+      say:'產業在走下坡時，個人再努力，加薪和升遷的空間都會被壓縮。',
+      label:'實體零售業・行銷類職缺數（近 12 季）',
+      series:[4120,4060,3980,3890,3920,3760,3650,3580,3540,3460,3410,3370],
+      kpi:[['−18%','近三年職缺數變化'],['−3%','產業平均調薪幅度與全體相比']],
+      verdict:'<strong>有危機。</strong>建議把目光放到職缺仍在成長的產業，例如電商平台、軟體服務、數位金融。'
+    },
+    salary:{
+      title:'你的年薪比同資歷的人少了 10 萬',
+      say:'比較對象是全台年資 4 到 6 年的行銷企劃。',
+      you:62, p25:60, p50:72, p75:88, min:50, max:100,
+      verdict:'<strong>低於市場行情。</strong>你落在後 30%，每 10 位同資歷的行銷企劃，有 7 位領得比你多。'
+    },
+    growth:{
+      title:'留在原職務，五年後大約只多 4 萬',
+      say:'依相同職務、相同產業的前輩薪資軌跡推估。',
+      bars:[['你現在的年薪',62,'muted'],['留在現職務，5 年後',66,'c'],['同資歷市場平均，5 年後',86,'muted'],['轉往推薦職務，5 年後',112,'accent']],
+      verdict:'<strong>成長潛力低。</strong>五年預估成長 6%，市場平均是 19%。建議轉職，找成長曲線更陡的職務。'
+    },
+    jobsTitle:'三個適合你、而且正在開缺的工作',
+    jobsSay:'依你的經歷與技能比對，從你最容易跨過去的排起。',
+    jobs:[
+      {t:'成長行銷專員',pay:'85–120',why:'你做過的檔期企劃與成效追蹤可以直接沿用，差別在改用數據做決策。',open:'1,240',match:'82%'},
+      {t:'會員經營／CRM 企劃',pay:'80–115',why:'實體零售的會員經驗是加分項，電商與金融業都在搶懂顧客的人。',open:'860',match:'78%'},
+      {t:'產品經理',pay:'90–140',why:'跨部門協調與用戶洞察是你的強項，需要補上產品規劃與數據能力。',open:'2,050',match:'64%'}
+    ],
+    skill:{
+      title:'這三份工作都要的能力，你已經有一半',
+      say:'把三個職務的職缺條件疊在一起，找出共同要求，以及企業最難找到人的能力。',
+      common:[['ok','專案管理','你已具備'],['ok','用戶洞察與市場分析','你已具備'],['ok','跨部門溝通','你已具備'],['gap','數據分析（GA4、Excel 進階）','需要補強']],
+      rare:[['key','SQL 資料查詢','具備者僅 12%，有這項能力的人年薪中位數多 14 萬'],['key','A/B 測試設計','三個職務中有兩個列為必備，市場上很缺']]
+    },
+    trait:{
+      title:'性格上你很合，但有一項要先有心理準備',
+      say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
+      match:[['ok','好奇心強','喜歡弄懂顧客為什麼這樣做'],['ok','擅長協調','能在不同立場之間找到共識'],['ok','重視成果','做事會回頭看數字']],
+      need:[['gap','耐得住反覆驗證','這些工作要一再測試、推翻、重來，你的測評顯示你偏好一次到位'],['gap','在資訊不足時做決定','你習慣準備周全才行動，這類職務的節奏會更快']]
+    },
+    how:{
+      title:'想去，照這三步走',
+      say:'你在目標職務還沒有認識的人，所以第一步先補上人脈。',
+      steps:[['挑一個有興趣的工作，問前輩','有 318 位成長行銷前輩願意回答問題。先問清楚日常在做什麼，再決定要不要去。','找前輩聊聊'],['打聽公司','看在職與離職員工怎麼評價薪資、主管與加班狀況，避開地雷。','看公司評價'],['履歷健檢','請顧問依目標職務幫你改寫履歷，把零售經驗翻譯成對方看得懂的成果。','預約履歷健檢']]
+    },
+    when:{
+      title:'現在開始準備，年後 2 到 3 月出手',
+      say:'大數據顯示，行銷類職缺每年在農曆年後最多，競爭者也還沒完全進場。',
+      months:[['12月',62,'prep','準備'],['1月',70,'prep','準備'],['2月',100,'go','投遞'],['3月',96,'go','面試'],['4月',81,'land','到職'],['5月',74,'','']],
+      verdict:'<strong>建議時程：</strong>12 月到 1 月補能力、改履歷，2 月到 3 月投遞面試，4 月到職。'
+    },
+    finale:['兩個紅燈，都有解法','從最簡單的一步開始：挑一個有興趣的工作，找一位前輩問問看。','開始第一步，找前輩聊聊']
+  },
+  b: {
+    name:'柏宇', profile:['後端工程師','雲端軟體服務業','年資 6 年','上次更新履歷：2 年前'],
+    h1:'柏宇，兩年沒見，<em>你走在一條好路上。</em>',
+    lead:'我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。薪資與未來都是綠燈，往下看看你的優勢在哪，以及還能怎麼更好。',
+    lights:{
+      salary:{s:'green',note:'高於行情，成長穩定'},
+      future:{s:'green',note:'不急著動，選項很多'},
+      skill:{s:'yellow',note:'往上一階還缺 1 項能力'},
+      network:{s:'yellow',note:'認識的人集中在現公司'}
+    },
+    industry:{
+      title:'你所在的雲端軟體業，正在蓬勃發展',
+      say:'產業在成長時，加薪、升遷和跳槽的機會都會跟著變多。',
+      label:'雲端軟體服務業・後端類職缺數（近 12 季）',
+      series:[5210,5340,5380,5520,5690,5740,5900,6050,6120,6260,6390,6460],
+      kpi:[['+24%','近三年職缺數變化'],['+2%','產業平均調薪幅度與全體相比']],
+      verdict:'<strong>蓬勃發展。</strong>你待在對的產業，不需要為了產業因素換跑道。'
+    },
+    salary:{
+      title:'你的年薪比同資歷的人多了 13 萬',
+      say:'比較對象是全台年資 5 到 7 年的後端工程師。',
+      you:118, p25:92, p50:105, p75:126, min:80, max:140,
+      verdict:'<strong>高於市場行情。</strong>你落在前 35%，目前的薪資是合理而且有競爭力的。'
+    },
+    growth:{
+      title:'留在原職務，五年後還能再多 33 萬',
+      say:'依相同職務、相同產業的前輩薪資軌跡推估。',
+      bars:[['你現在的年薪',118,'muted'],['留在現職務，5 年後',151,'c'],['同資歷市場平均，5 年後',132,'muted'],['往推薦職務發展，5 年後',185,'accent']],
+      verdict:'<strong>成長潛力高。</strong>五年預估成長 28%，高於市場平均的 26%。不必急著轉職，但往上一階的空間更大。'
+    },
+    jobsTitle:'三個適合你的下一步，而且正在開缺',
+    jobsSay:'你不需要換跑道。這三個是現有能力往上延伸、薪資更高的職務。',
+    jobs:[
+      {t:'資深後端工程師',pay:'140–190',why:'你的年資與系統經驗已經到位，許多公司直接以資深職等開缺。',open:'1,980',match:'88%'},
+      {t:'雲端架構師',pay:'160–230',why:'你熟悉雲端服務的實作，補上架構設計與成本規劃就能銜接。',open:'640',match:'74%'},
+      {t:'AI 平台工程師',pay:'170–260',why:'近一年職缺成長最快的職務，後端背景是主要的人才來源。',open:'910',match:'69%'}
+    ],
+    skill:{
+      title:'這三份工作都要的能力，你幾乎都有了',
+      say:'把三個職務的職缺條件疊在一起，找出共同要求，以及企業最難找到人的能力。',
+      common:[['ok','後端系統開發','你已具備'],['ok','雲端服務部署與維運','你已具備'],['ok','資料庫設計與調校','你已具備'],['gap','大型系統架構設計','需要補強']],
+      rare:[['key','高流量系統的容量規劃','具備者僅 9%，有這項能力的人年薪中位數多 32 萬'],['key','模型服務部署（MLOps）','AI 平台工程師的必備條件，市場上很缺']]
+    },
+    trait:{
+      title:'性格上你很合，往上走要多練一件事',
+      say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
+      match:[['ok','邏輯嚴謹','習慣把問題拆開，一步步找出原因'],['ok','自主學習','新技術會自己動手試'],['ok','穩定可靠','交付的東西很少需要返工']],
+      need:[['gap','主動說服別人','資深與架構職務要推動技術決策，你的測評顯示你偏好把事情做好勝過說出來'],['gap','帶領他人','往上一階需要指導後輩，這是你目前較少的經驗']]
+    },
+    how:{
+      title:'不急著走，但先把路打聽好',
+      say:'你認識的人大多在現公司，先把人脈伸到外面，機會來時才看得見。',
+      steps:[['挑一個有興趣的工作，問前輩','有 204 位雲端架構師前輩願意回答問題。問問他們是怎麼從後端走上去的。','找前輩聊聊'],['打聽公司','先收藏幾家你欣賞的公司，看在職員工怎麼評價技術文化與薪資。','看公司評價'],['履歷健檢','兩年沒更新的履歷少了你最有價值的經歷，先更新好，機會來時不必臨時趕工。','預約履歷健檢']]
+    },
+    when:{
+      title:'現在先累積，年後 2 到 3 月可以試水溫',
+      say:'大數據顯示，工程類職缺每年在農曆年後最多。你不必急著換，但這段時間最適合了解自己的市場價值。',
+      months:[['12月',58,'prep','累積'],['1月',66,'prep','累積'],['2月',100,'go','試水溫'],['3月',94,'go','試水溫'],['4月',83,'',''],['5月',77,'','']],
+      verdict:'<strong>建議時程：</strong>12 月到 1 月更新履歷、補架構能力，2 月到 3 月接幾場面談了解行情，再決定要不要動。'
+    },
+    finale:['你的現況很好，可以更好','從最簡單的一步開始：把兩年沒動的履歷更新，讓好機會找得到你。','開始第一步，更新履歷']
+  }
+};
+
+
+const PATHS = {
+  stay:{kind:'產業不變・職務不變',name:'留在零售業深耕晉升',job:'資深行銷企劃',pay:'70–90',open:'420',match:'90%',
+    hard:[['ok','檔期活動企劃','你已具備'],['ok','通路行銷與陳列溝通','你已具備'],['gap','行銷預算與成效分析','需要補強'],['ai','用 AI 產出文案與素材','AI 時代必備，零售業資深職缺已有 4 成列為條件']],
+    domain:[['ok','實體通路的顧客購買行為','5 年經驗，是你的強項'],['ok','零售檔期與節慶節奏','你已具備'],['gap','全通路（線上加線下）營運','判斷 AI 給的建議能不能落地，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：爭取資源與預算','升資深後要自己提案'],['gap','對下屬：帶領與指導','升主任的必要條件，你目前較少經驗']],
+    learn:[['行銷預算與成效分析','升資深的第一道門檻，主管最先看這項','工作實戰先','已有 70% 基礎'],['帶領與指導後輩','先爭取帶一位新人或實習生','工作實戰先','已有 30% 基礎'],['用 AI 產出文案與素材','上手快，能立刻提高產出','課程先','已有 50% 基礎']],
+    edge:'同職等的競爭者中，你的檔期實戰次數排在前 20%。',use:'把歷年檔期的成效整理成數字，作為爭取資深職等的依據。',seniors:'96'},
+  role:{kind:'產業不變・換職務',name:'在零售業轉做會員經營',job:'會員經營／CRM 企劃',pay:'75–105',open:'610',match:'78%',
+    hard:[['ok','會員活動企劃','你已具備'],['gap','會員分群與資料分析','需要補強'],['gap','行銷自動化工具','需要補強'],['ai','用 AI 做顧客分群與個人化推薦','AI 時代必備，這個職務最看重的一項']],
+    domain:[['ok','實體通路的顧客購買行為','5 年經驗，是你的強項'],['ok','零售會員制度','你辦過會員活動，已有基礎'],['gap','顧客終身價值的計算與運用','判斷 AI 分群結果有沒有商業意義，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：用數據說服','這個職務靠數字爭取資源'],['ok','凝聚力：串起門市與總部','你已有經驗']],
+    learn:[['會員分群與資料分析','這是轉進去的入場券，沒有它履歷過不了','課程先，再用現職資料練習','已有 40% 基礎'],['用 AI 做顧客分群','有了分析基礎才學得動','工作實戰先','已有 20% 基礎'],['行銷自動化工具','可考取工具原廠認證，履歷加分','證照先','已有 30% 基礎']],
+    edge:'CRM 求職者多半是數據背景，只有 22% 親手辦過會員活動。',use:'面試時強調你知道會員在門市實際怎麼反應，數據分析才不會脫離現場。',seniors:'142'},
+  ind:{kind:'換產業・職務不變',name:'帶著行銷專長去成長中的產業',job:'行銷企劃（電商平台、軟體服務）',pay:'80–110',open:'1,480',match:'84%',rec:true,
+    hard:[['ok','行銷企劃與專案管理','你已具備'],['ok','成效追蹤與檢討','你已具備'],['gap','數位廣告投放與分析','需要補強'],['ai','用 AI 做市場研究與內容產製','AI 時代必備，電商與軟體業已視為基本能力']],
+    domain:[['ok','消費者購買行為','實體經驗可以轉用'],['gap','電商的流量與轉換邏輯','需要補強'],['gap','線上顧客旅程','判斷 AI 產出的企劃能不能帶來轉換，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：在快節奏下回報與對齊','新產業步調比零售業快'],['ok','凝聚力：整合內外部夥伴','你已有經驗']],
+    learn:[['數位廣告投放與分析','職缺條件出現率最高，補上就能投遞','證照先，可考取廣告平台認證','已有 40% 基礎'],['電商的流量與轉換邏輯','面試一定會問，要能講出自己的看法','課程先','已有 30% 基礎'],['用 AI 做市場研究與內容產製','進去之後每天都會用到','工作實戰先','已有 50% 基礎']],
+    edge:'往電商投遞的行銷企劃中，只有 15% 有實體通路經驗。',use:'電商都在做線下整合，你可以主打自己是懂實體顧客的行銷人。',seniors:'318'},
+  both:{kind:'換產業・換職務',name:'轉進軟體業做成長行銷',job:'成長行銷專員',pay:'90–140',open:'2,050',match:'64%',
+    hard:[['ok','專案管理','你已具備'],['gap','SQL 資料查詢','需要補強'],['gap','A/B 測試設計','需要補強'],['ai','用 AI 分析數據並自動化行銷流程','AI 時代必備，這個職務的核心工作']],
+    domain:[['ok','消費者購買行為','實體經驗可以轉用'],['gap','軟體產品的訂閱與留存模式','需要補強'],['gap','成長指標的設計','判斷 AI 找出的機會值不值得做，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：用實驗結果說服','這個職務靠測試數據做決定'],['gap','領導力：主導跨團隊實驗','需要能推動工程與設計一起做']],
+    learn:[['SQL 資料查詢','沒有它拿不到數據，其他能力都無從練起','課程先','已有 10% 基礎'],['A/B 測試設計','先在現職的活動裡試做一次，累積案例','工作實戰先','已有 30% 基礎'],['軟體產品的訂閱與留存模式','面試前要能看懂對方的商業模式','課程先','已有 10% 基礎']],
+    edge:'這條路競爭者多是數據背景，你的顧客洞察是他們少有的。',use:'差距最大、薪資也最高。先完成一個有數字的實驗案例，再用它說服面試官。',seniors:'204'}
+};
+
+const LIGHT={red:'紅燈',yellow:'黃燈',green:'綠燈',off:'待你自評'};
+const LNAME={salary:'薪資',future:'未來',work:'工作',skill:'能力',network:'人脈',mind:'身心'};
+
+/* 第一版資料：困頓者、良好者沿用原稿，薪資落點者為新增 */
+const V1={stuck:DATA.a,good:DATA.b,pay:{
+  name:'子晴',profile:['數位行銷專員','電商平台業','年資 3 年','上次登入：8 個月前'],
+  h1:'子晴，<em>你的薪水落在哪裡，我們算好了。</em>',
+  lead:'你想知道自己領的符不符合行情。我們用最新的市場大數據，把你和同資歷的人放在一起比，再告訴你怎麼讓數字往上走。',
+  lights:{salary:{s:'yellow',note:'略低於行情'},future:{s:'green',note:'產業成長，選項多'},skill:{s:'yellow',note:'缺 2 項加薪關鍵能力'},network:{s:'yellow',note:'認識的人集中在現公司'}},
+  industry:{title:'你所在的電商平台業，職缺穩定成長',say:'產業在成長時，加薪、升遷和跳槽的機會都會跟著變多。',label:'電商平台業・行銷類職缺數（近 12 季）',
+    series:[3820,3860,3910,3930,3990,4040,4080,4110,4170,4210,4250,4290],kpi:[['+12%','近三年職缺數變化'],['+1%','產業平均調薪幅度與全體相比']],
+    verdict:'<strong>穩定成長。</strong>產業不是你薪資的阻力，差距來自職等與能力。'},
+  salary:{title:'你的年薪比同資歷中位數少 2 萬',say:'比較對象是全台年資 2 到 4 年的數位行銷專員。',you:58,p25:52,p50:60,p75:72,min:45,max:80,
+    verdict:'<strong>略低於市場行情。</strong>你落在後 45%，差距不大，一次調薪或一次轉職就能追上。'},
+  growth:{title:'留在原職務，五年後大約多 20 萬',say:'依相同職務、相同產業的前輩薪資軌跡推估。',
+    bars:[['你現在的年薪',58,'muted'],['留在現職務，5 年後',78,'c'],['同資歷市場平均，5 年後',76,'muted'],['轉往推薦職務，5 年後',105,'accent']],
+    verdict:'<strong>成長潛力中等。</strong>五年預估成長 34%，略高於市場平均的 27%。留下來不吃虧，轉職則有機會更快。'},
+  jobsTitle:'三個能讓你薪水往上的工作',jobsSay:'依你的經歷與技能比對，從你最容易跨過去的排起。',
+  jobs:[{t:'資深數位行銷專員',pay:'70–90',why:'你的投放經驗已接近資深門檻，補上預算規劃就能爭取。',open:'980',match:'88%'},
+    {t:'電商產品營運',pay:'75–110',why:'你懂流量與轉換，轉做營運能把這些經驗用在功能規劃上。',open:'760',match:'70%'},
+    {t:'成長行銷專員',pay:'90–140',why:'薪資最高。你已經每天看數據，需要補上 SQL 與實驗設計。',open:'2,050',match:'68%'}],
+  skill:{title:'這三份工作都要的能力，你已經有大半',say:'把三個職務的職缺條件疊在一起，找出共同要求，以及企業最難找到人的能力。',
+    common:[['ok','廣告投放與優化','你已具備'],['ok','成效報表分析','你已具備'],['ok','跨部門協作','你已具備'],['gap','行銷預算規劃','需要補強']],
+    rare:[['key','SQL 資料查詢','具備者僅 14%，有這項能力的人年薪中位數多 12 萬'],['key','A/B 測試設計','三個職務中有兩個列為必備，市場上很缺']]},
+  trait:{title:'性格上你很合，有一項會影響你的薪水',say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
+    match:[['ok','對數字敏感','看到成效下滑會想找出原因'],['ok','動手快','習慣先試再調整'],['ok','樂於嘗試','新工具會自己摸索']],
+    need:[['gap','把成果說給別人聽','你的測評顯示你習慣埋頭做。調薪與升等要靠你主動講出貢獻'],['gap','長期規劃','資深職務要看一季以上的目標，你目前較習慣看當週成效']]},
+  how:{title:'想讓薪水往上，照這三步走',say:'先弄清楚外面的行情，再決定是談調薪還是換工作。',
+    steps:[['挑一個有興趣的工作，問前輩','有 210 位資深數位行銷前輩願意回答問題。問問他們升資深前後薪水差多少。','找前輩聊聊'],['打聽公司','看同職務在不同公司的薪資與評價，知道自己能談到多少。','看公司評價'],['履歷健檢','請顧問幫你把投放成效寫成數字，談薪水時才有依據。','預約履歷健檢']]},
+  when:{title:'想動的話，年後 2 到 3 月出手',say:'大數據顯示，行銷類職缺每年在農曆年後最多。年終考核前後也是談調薪的時機。',
+    months:[['12月',62,'prep','準備'],['1月',70,'prep','談調薪'],['2月',100,'go','投遞'],['3月',96,'go','面試'],['4月',81,'',''],['5月',74,'','']],
+    verdict:'<strong>建議時程：</strong>12 月整理成效數字，1 月考核時先談調薪；談不到合理數字，2 月到 3 月再投遞。'},
+  finale:['薪水落在哪，你現在知道了','下一步：看看同職務在別家公司開多少，心裡有個底。','看我的職務薪資行情']
+}};
+
+/* 第二版各對象的補充資料 */
+const V2={
+  pay:{h1:'子晴，<em>你的薪水落在哪裡，我們算好了。</em>',lead:'你想知道自己領的符不符合行情。六個燈號告訴你現況，再往下看有哪些路能讓數字往上走，然後由你決定。',
+    peers:'後 45%',work:{s:'yellow',note:'可以升，但要等 2 年'},
+    ladder:{title:'留在現職往上升，2 年後可到 74 萬',rungs:[['數位行銷專員',58,'你現在'],['資深專員',74,'平均再 2 年'],['行銷主任',92,'平均再 3 年'],['行銷經理',120,'平均再 4 年']],
+      cap:'在電商平台業，數位行銷專員升上主任的比例是 29%，接近全產業平均的 31%。',verdict:'<strong>有晉升空間。</strong>升一階可多 16 萬，但平均要再等 2 年。往下看看有沒有更快的路。'},
+    core:{talent:'對數字敏感、動手快',exp:'3 年電商廣告投放與成效優化',title:'每天看數據做決定的行銷人'},
+    yes:[['能主導預算的職務','你的下一階能力要靠管預算練出來'],['年薪 65 萬以上的職缺','以你的資歷，這是高於中位數的合理要求'],['有資深同事可以學的團隊','你目前缺的是有人帶你看長期規劃']],
+    no:[['年薪低於 60 萬的同職務','那只是換一個地方繼續低於中位數'],['只負責上稿、不碰成效的工作','你最有價值的能力會用不到'],['只因薪水高一點就換的工作','沒有成長空間，兩年後又會回到同樣的問題']],
+    yearVerdict:'<strong>建議時程：</strong>12 月整理成效數字，1 月考核時先談調薪；談不到合理數字，2 月趕上年後職缺高峰。',
+    finale:['薪水落在哪，你現在知道了','今天先做一件事就好：選定一條路徑，下個月回來看看它的薪資變化。']},
+  stuck:{h1:'怡君，卡住的時候，<em>先弄清楚卡在哪。</em>',lead:'你可能不確定自己為什麼還在這裡，也不知道下一步往哪走。我們先陪你把狀況看清楚，再把能走的路攤開來，然後由你決定。',
+    peers:'後 30%',work:{s:'red',note:'晉升空間有限'},
+    ladder:{title:'留在現職往上升，要 5 年半才到 85 萬',rungs:[['行銷企劃',62,'你現在'],['資深行銷企劃',72,'平均再 2.5 年'],['行銷主任',85,'平均再 3 年'],['行銷經理',105,'平均再 4 年']],
+      cap:'在實體零售業，行銷企劃最後升上主任的比例是 18%，全產業平均是 31%。',verdict:'<strong>晉升空間有限。</strong>升得慢，位子也少。看看其他路徑。'},
+    core:{talent:'好奇心強、擅長協調',exp:'5 年實體零售檔期與會員活動',title:'看過顧客在賣場裡真實反應的行銷人'},
+    yes:[['能直接接觸顧客數據的工作','你的顧客洞察需要數據才能放大'],['職缺仍在成長的產業','產業成長時，加薪與升遷才有空間'],['年薪 80 萬以上的職缺','以你的資歷，這是市場中位數以上的合理要求']],
+    no:[['只做執行、碰不到成效數字的職務','兩年後你的能力缺口會和現在一樣'],['年薪低於 72 萬的同職務','那只是換一個地方繼續落後行情'],['只因為想離開現在而接受的工作','一時之選，容易變成下一個卡住的地方']],
+    yearVerdict:'<strong>建議時程：</strong>12 月選定路徑、開始補第一項能力，1 月改好履歷，2 月趕上年後職缺高峰。',
+    finale:['路有四條，選擇權在你手上','今天先做一件事就好：選定一條路徑，下個月回來看看它的變化。']},
+  good:{h1:'柏宇，<em>你走在一條好路上，看看還能多好。</em>',lead:'你的薪資與晉升都在水準之上。這份報告幫你確認優勢在哪、下一階怎麼走，以及什麼樣的機會才值得你動。',
+    peers:'前 35%',work:{s:'green',note:'晉升順利'},
+    ladder:{title:'留在現職往上升，1 年半後可到 150 萬',rungs:[['後端工程師',118,'你現在'],['資深後端工程師',150,'平均再 1.5 年'],['技術主管',190,'平均再 3 年'],['架構師／技術總監',240,'平均再 4 年']],
+      cap:'在雲端軟體業，後端工程師升上資深的比例是 46%，高於全產業平均的 34%。',verdict:'<strong>晉升順利。</strong>你已接近資深職等的門檻，留在現職就有明確的下一步。'},
+    core:{talent:'邏輯嚴謹、自主學習',exp:'6 年雲端後端開發與高流量系統維運',title:'設計了系統、也親手顧過它的工程師'},
+    yes:[['能主導架構決策的職務','你的下一階能力要靠做決定練出來'],['年薪 140 萬以上的職缺','以你的資歷與位置，低於這個數字不值得動'],['技術深度夠的團隊','你靠自主學習成長，需要身邊有更強的人']],
+    no:[['只因頭銜好聽而接的管理職','你的測評顯示你更享受把事情做好'],['年薪低於 126 萬的同職務','那會讓你從前段掉回中段'],['技術債多到沒時間成長的團隊','薪水再高，兩年後你的市場價值會下降']],
+    yearVerdict:'<strong>建議時程：</strong>不必急著動。12 月到 1 月更新履歷、爭取一次架構主導經驗，2 月到 3 月接幾場面談了解行情。',
+    finale:['你的現況很好，可以更好','今天先做一件事就好：把履歷更新，下個月回來看看你的市場價值有沒有變。']}
+};
+const P2={stuck:PATHS,
+pay:{
+  stay:{kind:'產業不變・職務不變',name:'在電商業升資深',job:'資深數位行銷專員',pay:'70–90',open:'980',match:'88%',rec:true,
+    hard:[['ok','廣告投放與優化','你已具備'],['ok','成效報表分析','你已具備'],['gap','行銷預算規劃','需要補強'],['ai','用 AI 產出與測試廣告素材','AI 時代必備，資深職缺已有 5 成列為條件']],
+    domain:[['ok','電商的流量與轉換邏輯','你每天在用'],['gap','品類與毛利結構','判斷 AI 建議的投放策略划不划算，需要這塊知識']],
+    soft:[['ok','對同事：和設計、工程協作','你已具備'],['gap','對主管：主動提案爭取預算','升資深後要自己提案'],['gap','對下屬：指導新人','你目前較少經驗']],
+    learn:[['行銷預算規劃','升資深最先被檢視的能力','工作實戰先','已有 50% 基礎'],['用 AI 產出與測試廣告素材','上手快，能立刻提高產出','課程先','已有 60% 基礎']],
+    edge:'同年資的數位行銷專員中，你操作過的廣告預算規模排在前 35%。',use:'把你優化過的投放成效整理成數字，作為談調薪或升等的依據。',seniors:'210'},
+  role:{kind:'產業不變・換職務',name:'在電商業轉做產品營運',job:'電商產品營運',pay:'75–110',open:'760',match:'70%',
+    hard:[['ok','成效數據分析','你已具備'],['gap','需求規劃與文件撰寫','需要補強'],['gap','SQL 資料查詢','需要補強'],['ai','用 AI 分析用戶行為','AI 時代必備，營運職缺最常見的新條件']],
+    domain:[['ok','電商顧客旅程','你已具備'],['gap','平台營運指標','判斷 AI 找出的問題哪個該先解，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協作','你已具備'],['gap','對主管：用數據說服','功能排序要靠數字爭取'],['gap','領導力：推動工程與設計','需要能主導一個功能從頭到尾']],
+    learn:[['需求規劃與文件撰寫','這是轉進去的入場券','工作實戰先，可先在現職提一個功能需求','已有 30% 基礎'],['SQL 資料查詢','自己拿得到數據，提案才有說服力','課程先','已有 20% 基礎']],
+    edge:'產品營運求職者中，只有 28% 有親手投放廣告、看過流量成本的經驗。',use:'強調你懂流量從哪來、要花多少錢，規劃功能時算得出效益。',seniors:'133'},
+  ind:{kind:'換產業・職務不變',name:'帶著數位行銷去軟體服務業',job:'數位行銷專員（軟體服務、金融科技）',pay:'72–100',open:'1,120',match:'80%',
+    hard:[['ok','廣告投放與優化','你已具備'],['gap','企業客戶名單開發與培養','需要補強'],['gap','行銷自動化工具','需要補強'],['ai','用 AI 做內容行銷','AI 時代必備，軟體業行銷的日常工作']],
+    domain:[['ok','數位顧客旅程','可以轉用'],['gap','訂閱制商業模式','判斷 AI 產出的內容能不能帶來付費客戶，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協作','你已具備'],['gap','對主管：回報長週期的成效','軟體業成交週期比電商長得多'],['ok','凝聚力：整合業務與行銷','你有和業務合作的經驗']],
+    learn:[['行銷自動化工具','職缺條件出現率最高，可考取工具原廠認證','證照先','已有 30% 基礎'],['訂閱制商業模式','面試一定會問','課程先','已有 20% 基礎']],
+    edge:'往軟體業投遞的行銷人中，有高頻投放實戰的不到 3 成。',use:'主打你習慣快速測試與優化，能把電商的節奏帶進去。',seniors:'176'},
+  both:{kind:'換產業・換職務',name:'轉進軟體業做成長行銷',job:'成長行銷專員',pay:'90–140',open:'2,050',match:'68%',
+    hard:[['ok','投放與成效分析','你已具備'],['gap','SQL 資料查詢','需要補強'],['gap','A/B 測試設計','需要補強'],['ai','用 AI 分析數據並自動化行銷流程','AI 時代必備，這個職務的核心工作']],
+    domain:[['gap','軟體產品的訂閱與留存模式','需要補強'],['gap','成長指標的設計','判斷 AI 找出的機會值不值得做，需要這塊知識']],
+    soft:[['ok','對同事：跨部門協作','你已具備'],['gap','對主管：用實驗結果說服','這個職務靠測試數據做決定'],['gap','領導力：主導跨團隊實驗','需要能推動工程與設計一起做']],
+    learn:[['SQL 資料查詢','沒有它拿不到數據，其他能力無從練起','課程先','已有 20% 基礎'],['A/B 測試設計','先把現職的投放優化做成一次完整實驗','工作實戰先','已有 50% 基礎']],
+    edge:'你已經有每天看數據做決定的習慣，這是多數轉職者要花一年養成的。',use:'薪資最高、差距也最大。先完成一個有數字的實驗案例，再用它說服面試官。',seniors:'204'}},
+good:{
+  stay:{kind:'產業不變・職務不變',name:'在雲端軟體業升資深後端',job:'資深後端工程師',pay:'140–190',open:'1,980',match:'88%',rec:true,
+    hard:[['ok','後端系統開發','你已具備'],['ok','資料庫設計與調校','你已具備'],['gap','大型系統架構設計','需要補強'],['ai','用 AI 輔助開發與程式碼審查','AI 時代必備，多數團隊已列為日常工具']],
+    domain:[['ok','雲端服務的營運模式','你已具備'],['gap','系統成本與商業效益的取捨','判斷 AI 產出的方案值不值得上線，需要這塊知識']],
+    soft:[['ok','對同事：協作穩定可靠','你的強項'],['gap','對主管：主動提出技術方向','資深職等要能說服別人'],['gap','對下屬：指導後輩','往上一階的必要條件']],
+    learn:[['大型系統架構設計','升資深的主要門檻，爭取主導一次改造','工作實戰先','已有 60% 基礎'],['指導後輩','先帶一位新人，累積帶人經驗','工作實戰先','已有 30% 基礎']],
+    edge:'同年資後端工程師中，你維運過的系統流量規模排在前 25%。',use:'爭取主導一次架構改造，作為升資深的代表作。',seniors:'420'},
+  role:{kind:'產業不變・換職務',name:'在雲端軟體業轉做架構師',job:'雲端架構師',pay:'160–230',open:'640',match:'74%',
+    hard:[['ok','雲端服務部署與維運','你已具備'],['gap','架構設計與容量規劃','需要補強'],['gap','雲端成本規劃','需要補強'],['ai','用 AI 做系統監控與異常分析','AI 時代必備，架構師職缺的新條件']],
+    domain:[['ok','雲端服務的營運模式','你已具備'],['gap','客戶產業的合規與資安要求','判斷 AI 建議的架構能不能過審，需要這塊知識']],
+    soft:[['ok','對同事：協作穩定可靠','你的強項'],['gap','對主管與客戶：說服技術決策','架構師一半的工作是溝通'],['gap','領導力：帶領跨團隊設計','需要補強']],
+    learn:[['架構設計與容量規劃','職缺必備條件，可考取雲端架構師認證','證照先','已有 50% 基礎'],['說服技術決策','先在現職主持一次技術評審','工作實戰先','已有 30% 基礎']],
+    edge:'架構師求職者中，只有 3 成長期親手維運過自己設計的系統。',use:'強調你知道設計落地後會出什麼問題。',seniors:'204'},
+  ind:{kind:'換產業・職務不變',name:'帶著後端專長去金融科技',job:'後端工程師（金融科技、半導體）',pay:'130–180',open:'870',match:'82%',
+    hard:[['ok','後端系統開發','你已具備'],['ok','資料庫設計與調校','你已具備'],['gap','高可用與交易一致性設計','需要補強'],['ai','用 AI 輔助開發與測試','AI 時代必備']],
+    domain:[['gap','金融法規與資安規範','需要補強'],['gap','交易與清算流程','判斷 AI 產出的程式碼有沒有合規風險，需要這塊知識']],
+    soft:[['ok','對同事：協作穩定可靠','你的強項'],['gap','對主管：在嚴謹流程下溝通','金融業的審核流程比軟體業多'],['ok','穩定可靠','金融業最看重的特質']],
+    learn:[['高可用與交易一致性設計','金融後端的核心要求','課程先，再做一個練習專案','已有 50% 基礎'],['金融法規與資安規範','面試會確認你是否理解限制','課程先','已有 10% 基礎']],
+    edge:'金融科技缺的是有雲端原生經驗的工程師，這類人選在投遞者中只佔 2 成。',use:'主打你能把雲端的開發速度帶進去。',seniors:'156'},
+  both:{kind:'換產業・換職務',name:'轉進 AI 領域做平台工程',job:'AI 平台工程師',pay:'170–260',open:'910',match:'69%',
+    hard:[['ok','後端與雲端基礎','你已具備'],['gap','模型服務部署（MLOps）','需要補強'],['gap','運算資源調度','需要補強'],['ai','用 AI 工具鏈建置開發流程','AI 時代必備，這個職務的日常']],
+    domain:[['gap','機器學習的訓練與推論流程','需要補強'],['gap','模型成本與效能的取捨','判斷哪個模型方案值得上線，需要這塊知識']],
+    soft:[['ok','對同事：協作穩定可靠','你的強項'],['gap','對研究人員：跨專業溝通','要聽得懂研究端的需求'],['gap','領導力：主導新領域的技術選型','需要補強']],
+    learn:[['模型服務部署（MLOps）','這個職務的必備條件','工作實戰先，在現職做一個模型服務小專案','已有 30% 基礎'],['機器學習的訓練與推論流程','要先懂流程才知道平台該解決什麼','課程先','已有 20% 基礎']],
+    edge:'AI 平台最缺能把模型穩定上線的人，後端出身是主要人才來源。',use:'薪資最高、差距也最大。先在現職做出一個模型上線的案例。',seniors:'188'}}
+};
+
+/* 各對象的版塊順序 */
+const ORDER={
+  v1:{pay:['salary','growth','industry','jobs','skills','traits','how','when'],
+      stuck:['jobs','traits','skills','how','when','salary','industry','growth'],
+      good:['growth','salary','industry','jobs','skills','traits','when','how']},
+  v2:{pay:['salary','industry','ladder','paths','hard','domain','soft','learn','core','how','year','mind','choose','monthly'],
+      stuck:['mind','choose','paths','core','hard','domain','soft','learn','how','year','salary','industry','ladder','monthly'],
+      good:['ladder','core','salary','industry','paths','hard','domain','soft','learn','how','year','mind','choose','monthly']}
+};
+const SHORT={salary:'薪資水平',growth:'成長潛力',industry:'產業現況',jobs:'推薦工作',skills:'能力',traits:'性格',how:'怎麼去',when:'何時去',
+  ladder:'晉升路徑',paths:'路徑選擇',hard:'硬技能',domain:'領域知識',soft:'軟技能',learn:'學習順序',core:'核心價值',year:'檢視時機',mind:'為什麼卡住',choose:'該選與不該選',monthly:'每月回訪'};
+const ORDER_WHY={
+  pay:'薪資落點者最想先看到數字，所以薪資排最前，再看數字怎麼往上。',
+  stuck:{v1:'困頓者最想知道能去哪，所以推薦工作與適不適合排最前，薪資與產業數據放後面當佐證。',v2:'困頓者先處理卡住的感受與底線，再選路徑，薪資與產業數據放後面當佐證。'},
+  good:{v1:'良好者先確認留下來的成長性，再看薪資與產業，行動步驟放最後。',v2:'良好者先看晉升路徑與自己的優勢，再看薪資與其他路徑，身心放後面。'}
+};
+
+const state={ver:'v2',aud:'pay',all:false,open:{},paths:{},checks:{}};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const mk=t=>`<div class="mark ${t}" aria-hidden="true">${t==='ok'?'✓':t==='gap'?'!':t==='ai'?'AI':t==='no'?'✕':'★'}</div>`;
+const li=r=>`<li>${mk(r[0])}<div>${r[1]}<span>${r[2]}</span></div></li>`;
+const ul=a=>`<ul class="list">${a.map(li).join('')}</ul>`;
+
+function mindState(){
+  const ids=Object.keys(state.checks).filter(k=>state.checks[k]);
+  if(!ids.length) return {s:'off',note:'只有你自己知道',msg:'<strong>尚未自評。</strong>勾選下面符合你的狀況，身心燈號會依你的回答亮起。'};
+  const W={'q-why':1,'q-next':1,'q-where':1,'q-how':1,'q-temp':1,'q-boss':1,'q-peer':1};
+  const score=ids.reduce((a,k)=>a+(W[k]||0),0);
+  if(state.checks['q-bully']) return {s:'red',note:'需要有人支持你',msg:'<strong>身心燈號：紅燈。</strong>被排擠、羞辱或霸凌不是你的問題，也不該自己扛。建議先和信任的人或職涯諮詢師談談，再決定去留。'};
+  if(score>=4) return {s:'red',note:'卡住的地方不少',msg:'<strong>身心燈號：紅燈。</strong>你同時卡在好幾個地方。先不用急著選路，建議找一位前輩或諮詢師，把想法說出來整理一次。'};
+  if(score>=1) return {s:'yellow',note:'有些地方卡住了',msg:'<strong>身心燈號：黃燈。</strong>有卡住的地方很正常。選一條路徑試看看，有方向之後，困惑通常會少一半。'};
+  return {s:'green',note:'狀態穩定',msg:'<strong>身心燈號：綠燈。</strong>你的狀態穩定，可以把心力放在選路徑和補能力上。'};
+}
+function lineChart(series){
+  const W=640,H=170,l=8,r=8,t=30,b=26,min=Math.min(...series),max=Math.max(...series),pad=(max-min)*.25,n=series.length-1;
+  const x=i=>l+i*(W-l-r)/n,y=v=>t+(max+pad-v)*(H-t-b)/(max-min+2*pad);
+  const pts=series.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="職缺數由 ${fmt(series[0])} 變為 ${fmt(series[n])}">
+    <line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="var(--line)"/>
+    <polygon points="${l},${H-b} ${pts} ${W-r},${H-b}" fill="var(--c)" opacity=".12"/>
+    <polyline points="${pts}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(0)}" cy="${y(series[0])}" r="4" fill="#fff" stroke="var(--c)" stroke-width="2"/>
+    <circle cx="${x(n)}" cy="${y(series[n])}" r="6" fill="var(--c)"/>
+    <text x="${l}" y="${y(series[0])-12}" font-size="14" font-weight="700" fill="var(--ink)">${fmt(series[0])}</text>
+    <text x="${W-r}" y="${y(series[n])-14}" text-anchor="end" font-size="16" font-weight="700" fill="var(--ink)">${fmt(series[n])}</text>
+    <text x="${l}" y="${H-6}" font-size="12" fill="var(--muted)">3 年前</text>
+    <text x="${W-r}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--muted)">本季</text></svg>`;
+}
+
+function render(){
+  const {ver,aud}=state, d=V1[aud], x=V2[aud], isV2=ver==='v2';
+  const L=Object.assign({},d.lights); if(isV2){L.work=x.work;const m=mindState();L.mind={s:m.s,note:m.note};}
+  const lampKeys=isV2?['salary','future','work','skill','network','mind']:['salary','future','skill','network'];
+  const paths=P2[aud]; const pk=state.paths[aud]||Object.keys(paths).find(k=>paths[k].rec); const p=paths[pk];
+  const pct=v=>((v-d.salary.min)/(d.salary.max-d.salary.min)*100).toFixed(1)+'%';
+  const bmax=Math.max(...d.growth.bars.map(b=>b[1]));
+  const onpath=`<span class="onpath">你選的路徑：${p.name}</span>`;
+  const legend='<div class="legend"><span>'+mk('ok')+'已具備</span><span>'+mk('gap')+'需要補強</span><span>'+mk('ai')+'AI 時代必備</span></div>';
+  const m=mindState();
+  const ck=id=>state.checks[id]?' checked':'';
+
+  const S={
+    salary:{l:'salary',t:d.salary.title,say:d.salary.say,v:d.salary.verdict,body:`<div class="box">
+      <div class="kv"><div><div class="big">${d.salary.you}<small>萬</small></div><span>你的年薪</span></div><div><div class="big">${d.salary.p50}<small>萬</small></div><span>市場中位數</span></div>${isV2?`<div><div class="big">${x.peers}</div><span>你在同儕中的位置</span></div>`:''}</div>
+      <div class="range" role="img" aria-label="你的年薪 ${d.salary.you} 萬，後 25% 為 ${d.salary.p25} 萬、中位數 ${d.salary.p50} 萬、前 25% 為 ${d.salary.p75} 萬">
+        <div class="track"></div><div class="band" style="left:${pct(d.salary.p25)};width:calc(${pct(d.salary.p75)} - ${pct(d.salary.p25)})"></div>
+        <div class="tick" style="left:${pct(d.salary.p25)}">${d.salary.p25} 萬<br>後 25%</div><div class="tick" style="left:${pct(d.salary.p50)}">${d.salary.p50} 萬<br>中位數</div><div class="tick" style="left:${pct(d.salary.p75)}">${d.salary.p75} 萬<br>前 25%</div>
+        <div class="you" style="left:${pct(d.salary.you)}">你</div></div></div>`},
+    industry:{l:isV2?'future':'salary',t:d.industry.title,say:d.industry.say,v:d.industry.verdict,body:`<div class="box"><div class="kv">${d.industry.kpi.map(k=>`<div><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join('')}</div><div class="chart">${lineChart(d.industry.series)}</div><p class="cap">${d.industry.label}</p></div>`},
+    growth:{l:'salary',t:d.growth.title,say:d.growth.say,v:d.growth.verdict,body:`<div class="box"><div class="bars">${d.growth.bars.map(b=>`<div class="bar"><span>${b[0]}</span><div class="fill"><i style="width:${(b[1]/bmax*100).toFixed(1)}%;--b:var(--${b[2]})"></i></div><b>${b[1]} 萬</b></div>`).join('')}</div></div>`},
+    jobs:{l:'future',t:d.jobsTitle,say:d.jobsSay,body:`<div class="jobs">${d.jobs.map((j,i)=>`<article class="box job"><div class="rank">推薦 ${i+1}</div><h3>${j.t}</h3><div class="pay">${j.pay}<small> 萬・開缺年薪</small></div><p>${j.why}</p><div class="meta"><span>開缺 <b class="num">${j.open}</b> 個</span><span>適配度 <b class="num">${j.match}</b></span></div></article>`).join('')}</div>`},
+    skills:{l:'skill',t:d.skill.title,say:d.skill.say,body:`<div class="two"><div class="box"><h3>共同能力</h3><p class="sub">三個職務都要求</p>${ul(d.skill.common)}</div><div class="box"><h3>稀缺能力</h3><p class="sub">會的人少，有了就非你不可</p>${ul(d.skill.rare)}</div></div>`},
+    traits:{l:'skill',t:d.trait.title,say:d.trait.say,body:`<div class="two"><div class="box"><h3>你已經有的性格</h3><p class="sub">和這些職務的在職者相符</p>${ul(d.trait.match)}</div><div class="box"><h3>工作需要、你可能還沒有的</h3><p class="sub">不是缺點，是要提早知道的差距</p>${ul(d.trait.need)}</div></div>`},
+    when:{l:'future',t:d.when.title,say:d.when.say,v:d.when.verdict,body:`<div class="box"><div class="months">${d.when.months.map(mm=>`<div class="month ${mm[2]==='go'?'hot':''}"><div class="vol"><i style="height:${mm[1]}%"></i></div><b>${mm[0]}</b><span class="ph ${mm[2]}">${mm[3]}</span></div>`).join('')}</div><p class="cap">長條高度為該月職缺量指數（全年最高月 = 100），橘色為建議出手的月份</p></div>`},
+    how:isV2?{l:'network',head:onpath,t:'想去，照這五步走',say:'從準備履歷和找前輩開始，一步一步靠近這條路。',body:`<div class="steps">
+        <div class="box step"><h3>履歷模板</h3><p>套用「${p.job}」的履歷模板，把核心價值寫進第一段。</p><button type="button" class="btn">套用模板</button></div>
+        <div class="box step"><h3>問前輩</h3><p>有 ${p.seniors} 位走過這條路的前輩願意回答問題。</p><button type="button" class="btn">找前輩聊聊</button></div>
+        <div class="box step"><h3>打聽公司</h3><p>看在職與離職員工怎麼評價薪資、主管與加班。</p><button type="button" class="btn">看公司評價</button></div>
+        <div class="box step"><h3>取得面試機會</h3><p>目前開缺 ${p.open} 個，先收藏 5 個再開始投遞。</p><button type="button" class="btn">看職缺</button></div>
+        <div class="box step"><h3>面試準備</h3><p>練習這個職務最常被問的題目，準備一個有數字的案例。</p><button type="button" class="btn">看面試題庫</button></div></div>`}
+      :{l:'network',t:d.how.title,say:d.how.say,body:`<div class="steps">${d.how.steps.map(s=>`<div class="box step"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="btn">${s[2]}</button></div>`).join('')}</div>`},
+    ladder:{l:'work',t:x.ladder.title,say:'依同產業、同職務前輩的晉升紀錄推估每一階的年薪與所需時間。',v:x.ladder.verdict,body:`<div class="box"><div class="ladder">${x.ladder.rungs.map((r,i)=>`<div class="rung${i?'':' now'}"><div class="blkh" style="height:${Math.round(r[1]/x.ladder.rungs[3][1]*100)}px">${r[1]} 萬</div><b>${r[0]}</b><span>${r[2]}</span></div>`).join('')}</div><p class="cap">${x.ladder.cap}</p></div>`},
+    paths:{l:'future',noFold:1,t:'你有四條路可以走，選一條看看',say:'產業換不換、職務換不換，組合起來是四條路。選定之後，能力、學習順序與行動步驟都會跟著換。',body:`<div class="matrix" role="group" aria-label="路徑選擇"><div></div><div class="ax">職務不變</div><div class="ax">換職務</div>
+      <div class="ax row">產業不變</div>${pathBtn('stay')}${pathBtn('role')}<div class="ax row">換產業</div>${pathBtn('ind')}${pathBtn('both')}</div>`},
+    hard:{l:'skill',head:onpath,t:`這條路要的硬技能，你還差 ${p.hard.filter(r=>r[0]!=='ok').length} 項`,say:'把這條路徑的職缺條件疊在一起，對照你履歷上的技能。',body:`<div class="box">${ul(p.hard)}${legend}</div>`},
+    domain:{l:'skill',head:onpath,t:'領域知識決定你用 AI 的判斷力',say:'AI 能幫你產出內容與分析，但只有懂這個領域的人，才看得出哪個結果有商業價值。',body:`<div class="box">${ul(p.domain)}</div>`},
+    soft:{l:'skill',head:onpath,t:'軟技能：對上、對平行、對下',say:'依你先前填寫的職涯性格測評，對照這條路徑在職者的狀況。',body:`<div class="box">${ul(p.soft)}</div>`},
+    learn:{l:'skill',head:onpath,t:`能力缺口，先學「${p.learn[0][0]}」`,say:'依職缺條件出現率與你的現有基礎排序，先學效益最高的。',body:`<div class="box"><ol class="learn">${p.learn.map(l=>`<li><div><b>${l[0]}</b><p>為什麼先學：${l[1]}</p><div class="chips"><span class="chip">${l[2]}</span><span class="chip plain">${l[3]}</span></div></div></li>`).join('')}</ol></div>`},
+    core:{l:'skill',head:onpath,t:`你的核心價值：${x.core.title}`,say:'把你的天賦優勢和實戰經驗疊起來，找出同儕沒有的那一塊。',body:`<div class="core"><div class="eq"><span>天賦優勢：${x.core.talent}</span>＋<span>實戰經驗：${x.core.exp}</span></div><h3>${x.core.title}</h3><p>${p.edge}</p><p class="use"><strong>在這條路上怎麼發揮：</strong>${p.use}</p></div>`},
+    year:{l:'future',t:'一年有三個檢視期，你現在正在其中一個',say:'大數據顯示，多數人會在這三個時間點重新思考工作。現在是年終檢視期，下一個是年後轉職潮。',v:x.yearVerdict,body:`<div class="box"><div class="year" role="img" aria-label="全年十二個月，橘色為 1 到 2 月、7 到 8 月、11 到 12 月三個檢視期，現在是 12 月">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<div class="mo${[1,2,7,8,11,12].includes(n)?' win':''}${n===12?' now':''}"><i></i><b>${n}</b></div>`).join('')}</div>
+      <div class="wins"><div><b>1–2 月</b>年後轉職潮。職缺最多，適合出手投遞。</div><div><b>7–8 月</b>畢業潮後、一年過半。適合檢查上半年進度。</div><div class="cur"><b>11–12 月</b>年終。適合回顧這一年，決定明年要不要動。</div></div></div>`},
+    mind:{l:'mind',noFold:1,t:'卡住的時候，先弄清楚卡在哪',say:'數據看不到你的感受。勾選符合你的狀況，身心燈號會依你的回答亮起。',v:m.msg,body:`<div class="box"><p class="private">這一區是自願填寫。你的回答只用來產生你自己的燈號。</p><div class="two" style="margin-top:12px">
+      <fieldset><legend>我最近常想的是</legend><div class="check">
+        <label><input type="checkbox" id="q-why"${ck('q-why')}><span>不知道自己為什麼在這裡</span></label><label><input type="checkbox" id="q-next"${ck('q-next')}><span>不知道下一步要選什麼</span></label>
+        <label><input type="checkbox" id="q-where"${ck('q-where')}><span>不知道接下來要去哪裡</span></label><label><input type="checkbox" id="q-how"${ck('q-how')}><span>有選項，但不知道怎麼選</span></label></div></fieldset>
+      <fieldset><legend>現在這份工作是</legend><div class="check">
+        <label><input type="radio" name="love" id="q-love"${ck('q-love')}><span>我喜歡、想做的事</span></label><label><input type="radio" name="love" id="q-temp"${ck('q-temp')}><span>當初的一時之選，談不上喜歡</span></label></div></fieldset>
+      <fieldset><legend>職場上的人際狀況</legend><div class="check">
+        <label><input type="checkbox" id="q-boss"${ck('q-boss')}><span>和主管溝通讓我有壓力</span></label><label><input type="checkbox" id="q-peer"${ck('q-peer')}><span>和同事相處不順</span></label>
+        <label><input type="checkbox" id="q-bully"${ck('q-bully')}><span>我遇到被排擠、羞辱或霸凌的情況</span></label><label><input type="checkbox" id="q-none"${ck('q-none')}><span>以上都沒有</span></label></div></fieldset></div></div>`},
+    choose:{l:'mind',t:'下一份工作，該選什麼、不該將就什麼',say:'依你的能力與市場匹配整理。選擇權在你手上，這份清單幫你守住底線。',body:`<div class="two"><div class="box"><h3>該選的</h3><p class="sub">和你的能力、市場需求都對得上</p>${ul(x.yes.map(r=>['ok',...r]))}</div><div class="box"><h3>不該將就的</h3><p class="sub">看到這些條件，寧可再等一等</p>${ul(x.no.map(r=>['no',...r]))}</div></div>`},
+    monthly:{l:null,t:'下個月回來，看看燈號變了沒',say:'市場每個月都在變，你也是。這份報告每月更新一次，讓你重新檢視、重新選擇。',body:`<div class="two"><div class="box"><h3>下次更新</h3><div class="big">1 / 10</div><p class="cap">2027 年 1 月 10 日，剛好在年後轉職潮之前</p></div><div class="box"><h3>回來時你會看到</h3><p class="sub">和這個月相比的變化</p><div class="change"><i></i>六個燈號各自變好、變差或持平</div><div class="change"><i></i>你選的路徑新增了多少職缺</div><div class="change"><i></i>你的能力缺口補上了幾項</div></div></div>`}
+  };
+  function pathBtn(k){const q=paths[k],on=k===pk;return `<button type="button" class="path" data-p="${k}" id="path-${k}" aria-pressed="${on}"><span class="kind">${q.kind}${q.rec?'<span class="rec">適配度最高</span>':''}</span><b>${q.name}</b><span class="m">代表工作：${q.job}</span><span class="pay">${q.pay}<small> 萬・開缺年薪</small></span><span class="m">開缺 ${q.open} 個・適配度 ${q.match}</span><span class="pick">${on?'✓ 已選這條路':'選這條路'}</span></button>`;}
+
+  const order=ORDER[ver][aud];
+  const firstOf={}; order.forEach(k=>{const l=S[k].l; if(l&&!(l in firstOf))firstOf[l]=k;});
+  const secHtml=order.map((k,i)=>{
+    const s=S[k], st=s.l?L[s.l].s:null;
+    const tag=s.l?`<span class="tag"><i></i>${LNAME[s.l]}燈號・${LIGHT[st]}</span>`:'';
+    const concl=s.v?`<p class="verdict">${s.v}</p>`:`<p class="say">${s.say}</p>`;
+    const inner=(s.v?`<p class="say">${s.say}</p>`:'')+s.body;
+    const isOpen=(k in state.open)?state.open[k]:state.all;
+    const det=s.noFold?`<div class="inner">${inner}</div>`:`<details class="more" data-k="${k}"${isOpen?' open':''}><summary></summary><div class="inner">${inner}</div></details>`;
+    return `<section class="blk ${st?'is-'+st:''}" id="sec-${k}"><div class="bh"><span class="no">${i+2}</span>${tag}${s.head||''}</div><h2>${s.t}</h2>${concl}${det}</section>`;
+  }).join('');
+  const why=ORDER_WHY[aud]; const whyText=typeof why==='string'?why:why[ver];
+  const fin=isV2?[x.finale[0],x.finale[1],'訂閱每月更新']:d.finale;
+
+  $('me').textContent=d.name+' 您好';
+  $('app').innerHTML=`
+  <header class="hero"><div class="wrap">
+    <div class="eyebrow">你的職涯健檢報告・2026 年 12 月</div>
+    <h1>${isV2?x.h1:d.h1}</h1>
+    <p class="lead">${isV2?x.lead:d.lead}</p>
+    <div class="profile">${d.profile.map(t=>`<span>${t}</span>`).join('')}</div>
+    <nav class="lamps" style="--n:${lampKeys.length}" aria-label="燈號總覽">${lampKeys.map(k=>`<a class="lamp is-${L[k].s}" href="#sec-${firstOf[k]||order[0]}"><span class="st"><i></i>${LIGHT[L[k].s]}</span><b>${LNAME[k]}</b><small>${L[k].note}</small></a>`).join('')}</nav>
+    <div class="order"><span>這個對象的版塊順序</span>${order.map((k,i)=>`<a href="#sec-${k}"><b>${i+2}</b>${SHORT[k]}</a>`).join('')}</div>
+    <p class="cap" style="margin-top:0">${whyText}</p>
+  </div></header>
+  <main class="wrap">${secHtml}
+    <section class="finale"><h2>${fin[0]}</h2><p>${fin[1]}</p><button type="button" class="btn primary">${fin[2]}</button></section>
+  </main>`;
+  document.querySelectorAll('#seg-ver button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ver)));
+  document.querySelectorAll('#seg-aud button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===aud)));
+  $('tgl-all').setAttribute('aria-pressed',String(state.all));
+  $('tgl-all').textContent=state.all?'收起全部細節':'展開全部細節';
+}
+
+document.querySelectorAll('#seg-ver button').forEach(b=>b.addEventListener('click',()=>{state.ver=b.dataset.v;state.open={};render();}));
+document.querySelectorAll('#seg-aud button').forEach(b=>b.addEventListener('click',()=>{state.aud=b.dataset.a;state.open={};state.checks={};render();}));
+$('tgl-all').addEventListener('click',()=>{state.all=!state.all;state.open={};render();});
+$('app').addEventListener('click',e=>{const b=e.target.closest('.path');if(b){state.paths[state.aud]=b.dataset.p;render();$('path-'+b.dataset.p)?.focus();}});
+$('app').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.more'))state.open[d.dataset.k]=d.open;},true);
+$('app').addEventListener('change',e=>{const i=e.target;if(!i.id||!i.id.startsWith('q-'))return;
+  if(i.type==='radio'){delete state.checks['q-love'];delete state.checks['q-temp'];}
+  state.checks[i.id]=i.checked;
+  if(i.id==='q-none'&&i.checked)['q-boss','q-peer','q-bully'].forEach(k=>delete state.checks[k]);
+  if(['q-boss','q-peer','q-bully'].includes(i.id)&&i.checked)delete state.checks['q-none'];
+  render();$(i.id)?.focus();});
+
+function start(s){if(s&&s.ver){Object.assign(state,s);}render();}
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
