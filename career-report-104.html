@@ -209,14 +209,15 @@ legend{font-size:17px;font-weight:900;padding:0;margin-bottom:8px}
 footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:15px;color:var(--muted)}
 
 /* 總燈號（大）加兩個中燈 */
-.lamps.sum{grid-template-columns:2fr 1fr 1fr}
+.lamps.sum{grid-template-columns:repeat(var(--n),1fr)}
+.lamps.sum .lamp.total{grid-column:1/-1}
 .lamp.total{padding:18px 16px;border-top-width:6px}
 .lamp.total b{font-size:30px}
 .lamp.total .st{font-size:18px}
 .lamp.total .st i{width:18px;height:18px}
 .lamp.total small{font-size:17px;color:var(--ink)}
 .lamps.sum .lamp:not(.total) b{font-size:22px}
-@media (max-width:720px){.lamps.sum{grid-template-columns:1fr 1fr}.lamp.total{grid-column:1/-1}}
+@media (max-width:720px){.lamps.sum{grid-template-columns:1fr 1fr}}
 /* 兩欄並排：左 70%、右 30% */
 .row73{display:grid;grid-template-columns:7fr 3fr;gap:12px;align-items:stretch}
 .row73>.blk{min-width:0}
@@ -555,10 +556,10 @@ const ORDER_WHY={
 };
 
 /* 依註記調整：個別「版本｜對象」的客製設定 */
-const CUSTOM={'v2|pay':{lamps:['salary','future'],overall:{s:'yellow',note:'薪資略低於行情，但產業在成長、選項多。'},noOrder:true,row:['salary','industry'],
+const CUSTOM={'v2|pay':{lamps:['salary','future','skill','network','mind'],overall:{s:'yellow',note:'薪資略低於行情，但產業在成長、選項多。'},noOrder:true,row:['salary','industry'],
   steps:['company','senior','resume'],pathsSay:'產業換不換、職務換不換，組合起來是四條路。選定之後，核心價值與行動步驟會跟著換。',
   finale:['薪水落在哪，你現在知道了','下一步：開啟職涯精靈，看看怎麼讓薪水往上走。','開啟職涯精靈']}};
-const state={ver:'v2',aud:'pay',all:false,open:{},paths:{},checks:{},mode:true,annot:{}};
+const state={ver:'v2',aud:'pay',all:true,open:{},paths:{},checks:{},mode:true,annot:{}};
 const STORE='career-report-104-annotations';
 try{state.annot=JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){}
 const saveAnnot=()=>{try{localStorage.setItem(STORE,JSON.stringify(state.annot));}catch(e){}};
