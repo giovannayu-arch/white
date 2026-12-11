@@ -64,6 +64,19 @@ a{color:var(--link)}
 .biz{position:absolute;right:max(24px,calc(50% - 480px + 20px));font-size:20px;font-weight:700}
 @media (max-width:900px){.g-left span:nth-child(n+4),.promo,.g-right svg{display:none}}
 @media (max-width:640px){.g1{grid-template-columns:auto 1fr;height:56px;padding:0 16px}.g-left{display:none}.logo{font-size:19px}.logo b{font-size:24px}.g2{height:60px;justify-content:flex-start;padding:0 16px}.tabs{gap:36px;font-size:19px}.biz{right:16px;font-size:17px}}
+/* AI 輸入列 */
+.ai{background:var(--accent-soft);padding:20px 0 4px}
+.ai-h{display:flex;align-items:center;gap:8px;font-size:21px;margin-bottom:10px}
+.ai-h span{background:#FFB800;color:#fff;font-size:15px;font-weight:700;border-radius:999px;padding:0 12px}
+.ai-box{display:flex;gap:8px;background:#fff;border:2px solid var(--accent);border-radius:999px;padding:6px 6px 6px 22px}
+.ai-box:focus-within{box-shadow:0 0 0 3px rgba(255,120,0,.25)}
+.ai-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:19px;height:48px}
+.ai-box input::placeholder{color:#8A8A8A}
+.ai-box button{flex:none;border:2px solid var(--accent);background:#fff;color:var(--accent-ink);font-weight:700;font-size:18px;border-radius:999px;padding:0 28px;cursor:pointer}
+.ai-box button:hover{background:var(--accent);color:#fff}
+.ai-n{font-size:15px;color:var(--muted);margin-top:8px}
+@media (max-width:560px){.ai-box{border-radius:16px;flex-direction:column;padding:8px 12px 12px}.ai-box button{height:46px}}
+.hero{padding-top:24px!important}
 /* Hero */
 .hero{background:var(--accent-soft);padding:40px 0 28px}
 .hero .wrap{display:grid;gap:18px}
@@ -283,6 +296,13 @@ footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:15px;col
     <span class="biz">企業徵才<i></i></span>
   </div>
 </header>
+<section class="ai" aria-label="AI 職涯提問">
+  <form class="wrap" id="ai-form">
+    <label for="ai-q" class="ai-h"><b>104 AI</b><span>BETA</span></label>
+    <div class="ai-box"><input type="text" id="ai-q" autocomplete="off" placeholder="說說你在工作上卡住的地方，或想問的職涯問題"><button type="submit" id="ai-go">AI 問職涯</button></div>
+    <p class="ai-n" id="ai-n">提醒您勿輸入敏感資料</p>
+  </form>
+</section>
 <div id="app"></div>
 <footer><div class="wrap">本頁為內部討論用設計稿，非 104 正式頁面。104 標誌以文字佔位，配色與元件依印象製作，未對照正式設計規範。所有姓名、產業、薪資、職缺與比例數字皆為示意資料，身心燈號的判定規則也是示意。按鈕尚未連結實際服務。</div></footer>
 
@@ -760,6 +780,8 @@ $('app').addEventListener('change',e=>{const i=e.target;if(!i.id||!i.id.startsWi
   if(['q-boss','q-peer','q-bully'].includes(i.id)&&i.checked)delete state.checks['q-none'];
   render();$(i.id)?.focus();});
 
+$('ai-form').addEventListener('submit',e=>{e.preventDefault();const q=$('ai-q').value.trim();
+  $('ai-n').textContent=q?'原型示意：正式版會把這個問題帶進職涯精靈的對話。':'可以先輸入一個問題，例如「我的薪水符合行情嗎？」';});
 function start(s){if(s&&s.ver){const keep=state.annot;Object.assign(state,s);if(!s.annot||!Object.keys(s.annot).length)state.annot=keep;}render();}
 window.claude?.hot?.snapshot?.(()=>state);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
