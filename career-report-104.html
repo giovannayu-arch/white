@@ -217,6 +217,16 @@ footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:15px;col
 .lamp.total small{font-size:17px;color:var(--ink)}
 .lamps.sum .lamp:not(.total) b{font-size:22px}
 @media (max-width:720px){.lamps.sum{grid-template-columns:1fr 1fr}.lamp.total{grid-column:1/-1}}
+/* 兩欄並排：左 70%、右 30% */
+.row73{display:grid;grid-template-columns:7fr 3fr;gap:12px;align-items:stretch}
+.row73>.blk{min-width:0}
+.row73>.blk:last-child{padding:24px 20px}
+.row73>.blk:last-child h2{font-size:21px}
+.row73>.blk:last-child .chart,.row73>.blk:last-child .cap{display:none}
+.row73>.blk:last-child .kv{flex-direction:column;gap:14px;margin-bottom:0}
+.row73>.blk:last-child .box{padding:14px}
+.row73>.blk:last-child .anno{grid-template-columns:1fr}
+@media (max-width:760px){.row73{grid-template-columns:1fr}}
 /* 註記模式 */
 .anno{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:start;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #C9A400}
 .anno summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid #9A7B00;color:#6B5500;background:#FFFBE6;border-radius:4px;padding:4px 14px;font-size:16px;font-weight:700}
@@ -532,7 +542,7 @@ const ORDER={
   v1:{pay:['salary','growth','industry','jobs','skills','traits','how','when'],
       stuck:['jobs','traits','skills','how','when','salary','industry','growth'],
       good:['growth','salary','industry','jobs','skills','traits','when','how']},
-  v2:{pay:['salary','paths','core','how','industry'],
+  v2:{pay:['core','salary','industry','paths','how'],
       stuck:['mind','choose','paths','core','hard','domain','soft','learn','how','year','salary','industry','ladder','monthly'],
       good:['ladder','core','salary','industry','paths','hard','domain','soft','learn','how','year','mind','choose','monthly']}
 };
@@ -545,7 +555,7 @@ const ORDER_WHY={
 };
 
 /* 依註記調整：個別「版本｜對象」的客製設定 */
-const CUSTOM={'v2|pay':{lamps:['salary','future'],overall:{s:'yellow',note:'薪資略低於行情，但產業在成長、選項多。'},noOrder:true,
+const CUSTOM={'v2|pay':{lamps:['salary','future'],overall:{s:'yellow',note:'薪資略低於行情，但產業在成長、選項多。'},noOrder:true,row:['salary','industry'],
   steps:['company','senior','resume'],pathsSay:'產業換不換、職務換不換，組合起來是四條路。選定之後，核心價值與行動步驟會跟著換。',
   finale:['薪水落在哪，你現在知道了','下一步：開啟職涯精靈，看看怎麼讓薪水往上走。','開啟職涯精靈']}};
 const state={ver:'v2',aud:'pay',all:false,open:{},paths:{},checks:{},mode:true,annot:{}};
@@ -612,6 +622,7 @@ function render(){
   const m=mindState();
   const ck=id=>state.checks[id]?' checked':'';
 
+  const rawOrder=ORDER[ver][aud],coreFirst=rawOrder.indexOf('core')>-1&&rawOrder.indexOf('core')<rawOrder.indexOf('paths');
   const STEP={
     tpl:`<div class="box step"><h3>履歷模板</h3><p>套用「${p.job}」的履歷模板，把核心價值寫進第一段。</p><button type="button" class="btn">套用模板</button></div>`,
     senior:`<div class="box step"><h3>找前輩</h3><p>有 ${p.seniors} 位走過這條路的前輩願意回答問題。</p><button type="button" class="btn">找前輩聊聊</button></div>`,
@@ -641,7 +652,7 @@ function render(){
     domain:{l:'skill',head:onpath,t:'領域知識決定你用 AI 的判斷力',say:'AI 能幫你產出內容與分析，但只有懂這個領域的人，才看得出哪個結果有商業價值。',body:`<div class="box">${ul(p.domain)}</div>`},
     soft:{l:'skill',head:onpath,t:'軟技能：對上、對平行、對下',say:'依你先前填寫的職涯性格測評，對照這條路徑在職者的狀況。',body:`<div class="box">${ul(p.soft)}</div>`},
     learn:{l:'skill',head:onpath,t:`能力缺口，先學「${p.learn[0][0]}」`,say:'依職缺條件出現率與你的現有基礎排序，先學效益最高的。',body:`<div class="box"><ol class="learn">${p.learn.map(l=>`<li><div><b>${l[0]}</b><p>為什麼先學：${l[1]}</p><div class="chips"><span class="chip">${l[2]}</span><span class="chip plain">${l[3]}</span></div></div></li>`).join('')}</ol></div>`},
-    core:{l:'skill',head:onpath,t:`你的核心價值：${x.core.title}`,say:'把你的天賦優勢和實戰經驗疊起來，找出同儕沒有的那一塊。',body:`<div class="core"><div class="eq"><span>天賦優勢：${x.core.talent}</span>＋<span>實戰經驗：${x.core.exp}</span></div><h3>${x.core.title}</h3><p>${p.edge}</p><p class="use"><strong>在這條路上怎麼發揮：</strong>${p.use}</p></div>`},
+    core:{l:'skill',head:coreFirst?'':onpath,t:`你的核心價值：${x.core.title}`,say:'把你的天賦優勢和實戰經驗疊起來，找出同儕沒有的那一塊。',body:`<div class="core"><div class="eq"><span>天賦優勢：${x.core.talent}</span>＋<span>實戰經驗：${x.core.exp}</span></div><h3>${x.core.title}</h3><p>${coreFirst?paths.stay.edge:p.edge}</p>${coreFirst?'':`<p class="use"><strong>在這條路上怎麼發揮：</strong>${p.use}</p>`}</div>`},
     year:{l:'future',t:'一年有三個檢視期，你現在正在其中一個',say:'大數據顯示，多數人會在這三個時間點重新思考工作。現在是年終檢視期，下一個是年後轉職潮。',v:x.yearVerdict,body:`<div class="box"><div class="year" role="img" aria-label="全年十二個月，橘色為 1 到 2 月、7 到 8 月、11 到 12 月三個檢視期，現在是 12 月">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<div class="mo${[1,2,7,8,11,12].includes(n)?' win':''}${n===12?' now':''}"><i></i><b>${n}</b></div>`).join('')}</div>
       <div class="wins"><div><b>1–2 月</b>年後轉職潮。職缺最多，適合出手投遞。</div><div><b>7–8 月</b>畢業潮後、一年過半。適合檢查上半年進度。</div><div class="cur"><b>11–12 月</b>年終。適合回顧這一年，決定明年要不要動。</div></div></div>`},
     mind:{l:'mind',noFold:1,t:'卡住的時候，先弄清楚卡在哪',say:'數據看不到你的感受。勾選符合你的狀況，身心燈號會依你的回答亮起。',v:m.msg,body:`<div class="box"><p class="private">這一區是自願填寫。你的回答只用來產生你自己的燈號。</p><div class="two" style="margin-top:12px">
@@ -662,7 +673,7 @@ function render(){
   const anno=id=>!state.mode?'':`<div class="anno"><details${(A(id).note||'').trim()?' open':''}><summary>加註</summary><textarea id="note-${id}" data-id="${id}" rows="2" aria-label="註記" placeholder="想加什麼、改什麼，寫在這裡">${esc(A(id).note||'')}</textarea></details><button type="button" class="a-del" data-id="${id}" id="del-${id}" aria-pressed="${!!A(id).del}">${A(id).del?'已標記刪除（按此取消）':'標記刪除'}</button></div>`;
   const order=ORDER[ver][aud].filter(k=>state.mode||!A(k).del);
   const firstOf={}; order.forEach(k=>{const l=S[k].l; if(l&&!(l in firstOf))firstOf[l]=k;});
-  const secHtml=order.map((k,i)=>{
+  const secArr=order.map((k,i)=>{
     const s=S[k], st=s.l?L[s.l].s:null;
     const tag=(s.l&&lampKeys.includes(s.l))?`<span class="tag"><i></i>${LNAME[s.l]}燈號・${LIGHT[st]}</span>`:'';
     const concl=s.v?`<p class="verdict">${s.v}</p>`:`<p class="say">${s.say}</p>`;
@@ -670,7 +681,10 @@ function render(){
     const isOpen=(k in state.open)?state.open[k]:state.all;
     const det=s.noFold?`<div class="inner">${inner}</div>`:`<details class="more" data-k="${k}"${isOpen?' open':''}><summary></summary><div class="inner">${inner}</div></details>`;
     return `<section class="blk ${st?'is-'+st:''}${A(k).del?' is-del':''}" id="sec-${k}">${anno(k)}<div class="body"><div class="bh"><span class="no">${i+2}</span>${tag}${s.head||''}</div><h2>${s.t}</h2>${concl}${det}</div></section>`;
-  }).join('');
+  });
+  if(C.row){const a=order.indexOf(C.row[0]),b=order.indexOf(C.row[1]);
+    if(a>-1&&b===a+1){secArr.splice(a,2,`<div class="row73">${secArr[a]}${secArr[b]}</div>`);}}
+  const secHtml=secArr.join('');
   const why=ORDER_WHY[aud]; const whyText=typeof why==='string'?why:why[ver];
   const fin=C.finale||(isV2?[x.finale[0],x.finale[1],'訂閱每月更新']:d.finale);
 
