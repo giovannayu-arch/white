@@ -267,39 +267,39 @@ footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:15px;col
 const DATA = {
   a: {
     name:'怡君', profile:['行銷企劃','實體零售業','年資 5 年','上次更新履歷：2 年前'],
-    h1:'怡君，兩年沒見，<em>你的職涯該回診了。</em>',
-    lead:'我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。四個燈號裡有兩個紅燈，往下看看發生了什麼事，以及你可以怎麼走。',
+    h1:'怡君，好久不見，<em>我幫你把這兩年的行情整理好了。</em>',
+    lead:'我幫你查了這兩年的薪水行情統計資料，把現在的工作重新看了一遍。四個燈號裡有兩個紅燈，往下可以看到原因，還有幾個可以參考的方向。',
     lights:{
       salary:{s:'red',note:'低於行情，成長也慢'},
-      future:{s:'yellow',note:'有更好的去處，時機將到'},
+      future:{s:'yellow',note:'有幾個方向可以參考'},
       skill:{s:'yellow',note:'基礎夠，缺 2 項關鍵能力'},
-      network:{s:'red',note:'目標職務沒有認識的人'}
+      network:{s:'red',note:'目標職務還沒有認識的人'}
     },
     industry:{
       title:'你所在的實體零售業，職缺正在變少',
-      say:'產業在走下坡時，個人再努力，加薪和升遷的空間都會被壓縮。',
+      say:'產業的職缺變少時，加薪和升遷的機會通常也會跟著變少。',
       label:'實體零售業・行銷類職缺數（近 12 季）',
       series:[4120,4060,3980,3890,3920,3760,3650,3580,3540,3460,3410,3370],
       kpi:[['−18%','近三年職缺數變化'],['−3%','產業平均調薪幅度與全體相比']],
-      verdict:'<strong>有危機。</strong>建議把目光放到職缺仍在成長的產業，例如電商平台、軟體服務、數位金融。'
+      verdict:'<strong>近三年職缺少了 18%。</strong>職缺還在成長的產業可以一起參考，例如電商平台、軟體服務、數位金融。'
     },
     salary:{
-      title:'你的年薪比同資歷的人少了 10 萬',
+      title:'你的年薪 62 萬，市場中位數大概是 72 萬',
       say:'比較對象是全台年資 4 到 6 年的行銷企劃。',
       you:62, p25:60, p50:72, p75:88, min:50, max:100,
-      verdict:'<strong>低於市場行情。</strong>你落在後 30%，每 10 位同資歷的行銷企劃，有 7 位領得比你多。'
+      verdict:'<strong>大約贏過 30% 的同行。</strong>了解這個落差，之後想談薪水時會有依據。'
     },
     growth:{
-      title:'留在原職務，五年後大約只多 4 萬',
+      title:'留在原職務，五年後大概是 66 萬',
       say:'依相同職務、相同產業的前輩薪資軌跡推估。',
-      bars:[['你現在的年薪',62,'muted'],['留在現職務，5 年後',66,'c'],['同資歷市場平均，5 年後',86,'muted'],['轉往推薦職務，5 年後',112,'accent']],
-      verdict:'<strong>成長潛力低。</strong>五年預估成長 6%，市場平均是 19%。建議轉職，找成長曲線更陡的職務。'
+      bars:[['你現在的年薪',62,'muted'],['留在現職務，5 年後',66,'c'],['市場平均，5 年後',86,'muted'],['轉往推薦職務，5 年後',112,'accent']],
+      verdict:'<strong>五年預估成長 6%，市場平均是 19%。</strong>想讓薪水走得快一點，可以看看下面幾個方向。'
     },
     jobsTitle:'三個適合你、而且正在開缺的工作',
     jobsSay:'依你的經歷與技能比對，從你最容易跨過去的排起。',
     jobs:[
       {t:'成長行銷專員',pay:'85–120',why:'你做過的檔期企劃與成效追蹤可以直接沿用，差別在改用數據做決策。',open:'1,240',match:'82%'},
-      {t:'會員經營／CRM 企劃',pay:'80–115',why:'實體零售的會員經驗是加分項，電商與金融業都在搶懂顧客的人。',open:'860',match:'78%'},
+      {t:'會員經營／CRM 企劃',pay:'80–115',why:'實體零售的會員經驗是加分項，電商與金融業的職缺很常要求懂顧客的經驗。',open:'860',match:'78%'},
       {t:'產品經理',pay:'90–140',why:'跨部門協調與用戶洞察是你的強項，需要補上產品規劃與數據能力。',open:'2,050',match:'64%'}
     ],
     skill:{
@@ -309,28 +309,28 @@ const DATA = {
       rare:[['key','SQL 資料查詢','具備者僅 12%，有這項能力的人年薪中位數多 14 萬'],['key','A/B 測試設計','三個職務中有兩個列為必備，市場上很缺']]
     },
     trait:{
-      title:'性格上你很合，但有一項要先有心理準備',
+      title:'性格上有三項對得上，兩項可以先了解',
       say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
       match:[['ok','好奇心強','喜歡弄懂顧客為什麼這樣做'],['ok','擅長協調','能在不同立場之間找到共識'],['ok','重視成果','做事會回頭看數字']],
       need:[['gap','耐得住反覆驗證','這些工作要一再測試、推翻、重來，你的測評顯示你偏好一次到位'],['gap','在資訊不足時做決定','你習慣準備周全才行動，這類職務的節奏會更快']]
     },
     how:{
-      title:'想去，照這三步走',
-      say:'你在目標職務還沒有認識的人，所以第一步先補上人脈。',
-      steps:[['挑一個有興趣的工作，問前輩','有 318 位成長行銷前輩願意回答問題。先問清楚日常在做什麼，再決定要不要去。','找前輩聊聊'],['打聽公司','看在職與離職員工怎麼評價薪資、主管與加班狀況，避開地雷。','看公司評價'],['履歷健檢','請顧問依目標職務幫你改寫履歷，把零售經驗翻譯成對方看得懂的成果。','預約履歷健檢']]
+      title:'想去的話，可以從這三步開始',
+      say:'你在目標職務還沒有認識的人，可以先從找前輩聊聊開始。',
+      steps:[['挑一個有興趣的工作，問前輩','有 318 位成長行銷前輩願意回答問題。先問清楚日常在做什麼，再決定要不要去。','找前輩聊聊'],['打聽公司','看在職與離職員工怎麼評價薪資、主管與加班狀況，心裡先有個底。','看公司評價'],['履歷健檢','請顧問依目標職務幫你改寫履歷，把零售經驗翻譯成對方看得懂的成果。','預約履歷健檢']]
     },
     when:{
-      title:'現在開始準備，年後 2 到 3 月出手',
+      title:'想換的話，年後 2 到 3 月職缺最多',
       say:'大數據顯示，行銷類職缺每年在農曆年後最多，競爭者也還沒完全進場。',
       months:[['12月',62,'prep','準備'],['1月',70,'prep','準備'],['2月',100,'go','投遞'],['3月',96,'go','面試'],['4月',81,'land','到職'],['5月',74,'','']],
-      verdict:'<strong>建議時程：</strong>12 月到 1 月補能力、改履歷，2 月到 3 月投遞面試，4 月到職。'
+      verdict:'<strong>可以參考的時程：</strong>12 月到 1 月補能力、改履歷，2 月到 3 月投遞面試，4 月到職。'
     },
-    finale:['兩個紅燈，都有解法','從最簡單的一步開始：挑一個有興趣的工作，找一位前輩問問看。','開始第一步，找前輩聊聊']
+    finale:['兩個紅燈，都有可以開始的地方','可以從最簡單的一步開始：挑一個有興趣的工作，找一位前輩聊聊。','找前輩聊聊']
   },
   b: {
     name:'柏宇', profile:['後端工程師','雲端軟體服務業','年資 6 年','上次更新履歷：2 年前'],
-    h1:'柏宇，兩年沒見，<em>你走在一條好路上。</em>',
-    lead:'我們用這兩年的市場大數據，替你把現在的工作重新檢查了一遍。薪資與未來都是綠燈，往下看看你的優勢在哪，以及還能怎麼更好。',
+    h1:'柏宇，好久不見，<em>你的薪水行情我查好了。</em>',
+    lead:'我幫你查了這兩年的薪水行情統計資料，把現在的工作重新看了一遍。薪資與未來都是綠燈，往下可以看到你手上有什麼，還有幾個可以參考的下一步。',
     lights:{
       salary:{s:'green',note:'高於行情，成長穩定'},
       future:{s:'green',note:'不急著動，選項很多'},
@@ -343,22 +343,22 @@ const DATA = {
       label:'雲端軟體服務業・後端類職缺數（近 12 季）',
       series:[5210,5340,5380,5520,5690,5740,5900,6050,6120,6260,6390,6460],
       kpi:[['+24%','近三年職缺數變化'],['+2%','產業平均調薪幅度與全體相比']],
-      verdict:'<strong>蓬勃發展。</strong>你待在對的產業，不需要為了產業因素換跑道。'
+      verdict:'<strong>近三年職缺多了 24%。</strong>以產業來看，職缺和調薪都在成長。'
     },
     salary:{
-      title:'你的年薪比同資歷的人多了 13 萬',
+      title:'你的年薪 118 萬，市場中位數大概是 105 萬',
       say:'比較對象是全台年資 5 到 7 年的後端工程師。',
       you:118, p25:92, p50:105, p75:126, min:80, max:140,
-      verdict:'<strong>高於市場行情。</strong>你落在前 35%，目前的薪資是合理而且有競爭力的。'
+      verdict:'<strong>大約贏過 65% 的同行。</strong>你的薪資很有競爭力。'
     },
     growth:{
-      title:'留在原職務，五年後還能再多 33 萬',
+      title:'留在原職務，五年後大概是 151 萬',
       say:'依相同職務、相同產業的前輩薪資軌跡推估。',
-      bars:[['你現在的年薪',118,'muted'],['留在現職務，5 年後',151,'c'],['同資歷市場平均，5 年後',132,'muted'],['往推薦職務發展，5 年後',185,'accent']],
-      verdict:'<strong>成長潛力高。</strong>五年預估成長 28%，高於市場平均的 26%。不必急著轉職，但往上一階的空間更大。'
+      bars:[['你現在的年薪',118,'muted'],['留在現職務，5 年後',151,'c'],['市場平均，5 年後',132,'muted'],['往推薦職務發展，5 年後',185,'accent']],
+      verdict:'<strong>五年預估成長 28%，市場平均是 26%。</strong>留在原職務和往上一階，下面都有數字可以參考。'
     },
     jobsTitle:'三個適合你的下一步，而且正在開缺',
-    jobsSay:'你不需要換跑道。這三個是現有能力往上延伸、薪資更高的職務。',
+    jobsSay:'這三個是用你現有能力往上延伸的職務，開缺年薪也比較高。',
     jobs:[
       {t:'資深後端工程師',pay:'140–190',why:'你的年資與系統經驗已經到位，許多公司直接以資深職等開缺。',open:'1,980',match:'88%'},
       {t:'雲端架構師',pay:'160–230',why:'你熟悉雲端服務的實作，補上架構設計與成本規劃就能銜接。',open:'640',match:'74%'},
@@ -371,23 +371,23 @@ const DATA = {
       rare:[['key','高流量系統的容量規劃','具備者僅 9%，有這項能力的人年薪中位數多 32 萬'],['key','模型服務部署（MLOps）','AI 平台工程師的必備條件，市場上很缺']]
     },
     trait:{
-      title:'性格上你很合，往上走要多練一件事',
+      title:'性格上有三項對得上，兩項可以先了解',
       say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
       match:[['ok','邏輯嚴謹','習慣把問題拆開，一步步找出原因'],['ok','自主學習','新技術會自己動手試'],['ok','穩定可靠','交付的東西很少需要返工']],
       need:[['gap','主動說服別人','資深與架構職務要推動技術決策，你的測評顯示你偏好把事情做好勝過說出來'],['gap','帶領他人','往上一階需要指導後輩，這是你目前較少的經驗']]
     },
     how:{
-      title:'不急著走，但先把路打聽好',
-      say:'你認識的人大多在現公司，先把人脈伸到外面，機會來時才看得見。',
-      steps:[['挑一個有興趣的工作，問前輩','有 204 位雲端架構師前輩願意回答問題。問問他們是怎麼從後端走上去的。','找前輩聊聊'],['打聽公司','先收藏幾家你欣賞的公司，看在職員工怎麼評價技術文化與薪資。','看公司評價'],['履歷健檢','兩年沒更新的履歷少了你最有價值的經歷，先更新好，機會來時不必臨時趕工。','預約履歷健檢']]
+      title:'想多了解的話，可以從這三步開始',
+      say:'你認識的人大多在現公司，可以先認識幾位外面的前輩。',
+      steps:[['挑一個有興趣的工作，問前輩','有 204 位雲端架構師前輩願意回答問題。問問他們是怎麼從後端走上去的。','找前輩聊聊'],['打聽公司','先收藏幾家你欣賞的公司，看在職員工怎麼評價技術文化與薪資。','看公司評價'],['履歷健檢','履歷兩年沒更新了，這兩年的經歷可以先補上。','預約履歷健檢']]
     },
     when:{
       title:'現在先累積，年後 2 到 3 月可以試水溫',
-      say:'大數據顯示，工程類職缺每年在農曆年後最多。你不必急著換，但這段時間最適合了解自己的市場價值。',
+      say:'大數據顯示，工程類職缺每年在農曆年後最多。想了解自己的行情，這段時間的職缺最多。',
       months:[['12月',58,'prep','累積'],['1月',66,'prep','累積'],['2月',100,'go','試水溫'],['3月',94,'go','試水溫'],['4月',83,'',''],['5月',77,'','']],
-      verdict:'<strong>建議時程：</strong>12 月到 1 月更新履歷、補架構能力，2 月到 3 月接幾場面談了解行情，再決定要不要動。'
+      verdict:'<strong>可以參考的時程：</strong>12 月到 1 月更新履歷、補架構能力，2 月到 3 月接幾場面談了解行情，再決定要不要動。'
     },
-    finale:['你的現況很好，可以更好','從最簡單的一步開始：把兩年沒動的履歷更新，讓好機會找得到你。','開始第一步，更新履歷']
+    finale:['你手上的條件，現在看得更清楚了','可以從最簡單的一步開始：把這兩年的經歷補進履歷。','更新履歷']
   }
 };
 
@@ -403,7 +403,7 @@ const PATHS = {
     hard:[['ok','會員活動企劃','你已具備'],['gap','會員分群與資料分析','需要補強'],['gap','行銷自動化工具','需要補強'],['ai','用 AI 做顧客分群與個人化推薦','AI 時代必備，這個職務最看重的一項']],
     domain:[['ok','實體通路的顧客購買行為','5 年經驗，是你的強項'],['ok','零售會員制度','你辦過會員活動，已有基礎'],['gap','顧客終身價值的計算與運用','判斷 AI 分群結果有沒有商業意義，需要這塊知識']],
     soft:[['ok','對同事：跨部門協調','你的強項'],['gap','對主管：用數據說服','這個職務靠數字爭取資源'],['ok','凝聚力：串起門市與總部','你已有經驗']],
-    learn:[['會員分群與資料分析','這是轉進去的入場券，沒有它履歷過不了','課程先，再用現職資料練習','已有 40% 基礎'],['用 AI 做顧客分群','有了分析基礎才學得動','工作實戰先','已有 20% 基礎'],['行銷自動化工具','可考取工具原廠認證，履歷加分','證照先','已有 30% 基礎']],
+    learn:[['會員分群與資料分析','這條路的職缺幾乎都列為必備','課程先，再用現職資料練習','已有 40% 基礎'],['用 AI 做顧客分群','有了分析基礎才學得動','工作實戰先','已有 20% 基礎'],['行銷自動化工具','可考取工具原廠認證，履歷加分','證照先','已有 30% 基礎']],
     edge:'CRM 求職者多半是數據背景，只有 22% 親手辦過會員活動。',use:'面試時強調你知道會員在門市實際怎麼反應，數據分析才不會脫離現場。',seniors:'142'},
   ind:{kind:'換產業・職務不變',name:'帶著行銷專長去成長中的產業',job:'行銷企劃（電商平台、軟體服務）',pay:'80–110',open:'1,480',match:'84%',rec:true,
     hard:[['ok','行銷企劃與專案管理','你已具備'],['ok','成效追蹤與檢討','你已具備'],['gap','數位廣告投放與分析','需要補強'],['ai','用 AI 做市場研究與內容產製','AI 時代必備，電商與軟體業已視為基本能力']],
@@ -425,64 +425,64 @@ const LNAME={salary:'薪資',future:'未來',work:'工作',skill:'能力',networ
 /* 第一版資料：困頓者、良好者沿用原稿，薪資落點者為新增 */
 const V1={stuck:DATA.a,good:DATA.b,pay:{
   name:'子晴',profile:['數位行銷專員','電商平台業','年資 3 年','上次登入：8 個月前'],
-  h1:'子晴，<em>你的薪水落在哪裡，我們算好了。</em>',
-  lead:'你想知道自己領的符不符合行情。我們用最新的市場大數據，把你和同資歷的人放在一起比，再告訴你怎麼讓數字往上走。',
+  h1:'子晴，想了解薪水落在哪裡，<em>我幫你查好了。</em>',
+  lead:'我幫你查了薪水行情統計資料，把你和同行放在一起看。往下可以看到你的位置，還有幾個能讓數字往上的方向。',
   lights:{salary:{s:'yellow',note:'略低於行情'},future:{s:'green',note:'產業成長，選項多'},skill:{s:'yellow',note:'缺 2 項加薪關鍵能力'},network:{s:'yellow',note:'認識的人集中在現公司'}},
   industry:{title:'你所在的電商平台業，職缺穩定成長',say:'產業在成長時，加薪、升遷和跳槽的機會都會跟著變多。',label:'電商平台業・行銷類職缺數（近 12 季）',
     series:[3820,3860,3910,3930,3990,4040,4080,4110,4170,4210,4250,4290],kpi:[['+12%','近三年職缺數變化'],['+1%','產業平均調薪幅度與全體相比']],
-    verdict:'<strong>穩定成長。</strong>產業不是你薪資的阻力，差距來自職等與能力。'},
-  salary:{title:'你的年薪比同資歷中位數少 2 萬',say:'比較對象是全台年資 2 到 4 年的數位行銷專員。',you:58,p25:52,p50:60,p75:72,min:45,max:80,
-    verdict:'<strong>略低於市場行情。</strong>你落在後 45%，差距不大，一次調薪或一次轉職就能追上。'},
-  growth:{title:'留在原職務，五年後大約多 20 萬',say:'依相同職務、相同產業的前輩薪資軌跡推估。',
-    bars:[['你現在的年薪',58,'muted'],['留在現職務，5 年後',78,'c'],['同資歷市場平均，5 年後',76,'muted'],['轉往推薦職務，5 年後',105,'accent']],
-    verdict:'<strong>成長潛力中等。</strong>五年預估成長 34%，略高於市場平均的 27%。留下來不吃虧，轉職則有機會更快。'},
-  jobsTitle:'三個能讓你薪水往上的工作',jobsSay:'依你的經歷與技能比對，從你最容易跨過去的排起。',
+    verdict:'<strong>近三年職缺多了 12%。</strong>以產業來看，職缺和調薪都在成長。'},
+  salary:{title:'你的年薪 58 萬，市場中位數大概是 60 萬',say:'比較對象是全台年資 2 到 4 年的數位行銷專員。',you:58,p25:52,p50:60,p75:72,min:45,max:80,
+    verdict:'<strong>大約贏過 45% 的同行。</strong>你的薪資落在市場的中間範圍，還有可以成長的空間。'},
+  growth:{title:'留在原職務，五年後大概是 78 萬',say:'依相同職務、相同產業的前輩薪資軌跡推估。',
+    bars:[['你現在的年薪',58,'muted'],['留在現職務，5 年後',78,'c'],['市場平均，5 年後',76,'muted'],['轉往推薦職務，5 年後',105,'accent']],
+    verdict:'<strong>五年預估成長 34%，市場平均是 27%。</strong>留在原職務和換一個方向，下面都有數字可以參考。'},
+  jobsTitle:'三個開缺年薪比較高的工作',jobsSay:'依你的經歷與技能比對，從你最容易跨過去的排起。',
   jobs:[{t:'資深數位行銷專員',pay:'70–90',why:'你的投放經驗已接近資深門檻，補上預算規劃就能爭取。',open:'980',match:'88%'},
     {t:'電商產品營運',pay:'75–110',why:'你懂流量與轉換，轉做營運能把這些經驗用在功能規劃上。',open:'760',match:'70%'},
     {t:'成長行銷專員',pay:'90–140',why:'薪資最高。你已經每天看數據，需要補上 SQL 與實驗設計。',open:'2,050',match:'68%'}],
   skill:{title:'這三份工作都要的能力，你已經有大半',say:'把三個職務的職缺條件疊在一起，找出共同要求，以及企業最難找到人的能力。',
     common:[['ok','廣告投放與優化','你已具備'],['ok','成效報表分析','你已具備'],['ok','跨部門協作','你已具備'],['gap','行銷預算規劃','需要補強']],
     rare:[['key','SQL 資料查詢','具備者僅 14%，有這項能力的人年薪中位數多 12 萬'],['key','A/B 測試設計','三個職務中有兩個列為必備，市場上很缺']]},
-  trait:{title:'性格上你很合，有一項會影響你的薪水',say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
+  trait:{title:'性格上有三項對得上，兩項可以先了解',say:'依你先前填寫的職涯性格測評，對照這些職務在職者的性格分布。',
     match:[['ok','對數字敏感','看到成效下滑會想找出原因'],['ok','動手快','習慣先試再調整'],['ok','樂於嘗試','新工具會自己摸索']],
-    need:[['gap','把成果說給別人聽','你的測評顯示你習慣埋頭做。調薪與升等要靠你主動講出貢獻'],['gap','長期規劃','資深職務要看一季以上的目標，你目前較習慣看當週成效']]},
-  how:{title:'想讓薪水往上，照這三步走',say:'先弄清楚外面的行情，再決定是談調薪還是換工作。',
+    need:[['gap','把成果說給別人聽','你的測評顯示你習慣埋頭做。談調薪與升等時，通常需要把貢獻講出來'],['gap','長期規劃','資深職務要看一季以上的目標，你目前較習慣看當週成效']]},
+  how:{title:'想讓薪水往上，可以從這三步開始',say:'先弄清楚外面的行情，再決定是談調薪還是換工作。',
     steps:[['挑一個有興趣的工作，問前輩','有 210 位資深數位行銷前輩願意回答問題。問問他們升資深前後薪水差多少。','找前輩聊聊'],['打聽公司','看同職務在不同公司的薪資與評價，知道自己能談到多少。','看公司評價'],['履歷健檢','請顧問幫你把投放成效寫成數字，談薪水時才有依據。','預約履歷健檢']]},
-  when:{title:'想動的話，年後 2 到 3 月出手',say:'大數據顯示，行銷類職缺每年在農曆年後最多。年終考核前後也是談調薪的時機。',
+  when:{title:'想換的話，年後 2 到 3 月職缺最多',say:'大數據顯示，行銷類職缺每年在農曆年後最多。年終考核前後也是談調薪的時機。',
     months:[['12月',62,'prep','準備'],['1月',70,'prep','談調薪'],['2月',100,'go','投遞'],['3月',96,'go','面試'],['4月',81,'',''],['5月',74,'','']],
-    verdict:'<strong>建議時程：</strong>12 月整理成效數字，1 月考核時先談調薪；談不到合理數字，2 月到 3 月再投遞。'},
-  finale:['薪水落在哪，你現在知道了','下一步：看看同職務在別家公司開多少，心裡有個底。','看我的職務薪資行情']
+    verdict:'<strong>可以參考的時程：</strong>12 月整理成效數字，1 月考核時先談調薪；談不到合理數字，2 月到 3 月再投遞。'},
+  finale:['薪水落在哪，你現在知道了','下一步可以看看同職務在別家公司開多少，心裡有個底。','看我的職務薪資行情']
 }};
 
 /* 第二版各對象的補充資料 */
 const V2={
-  pay:{h1:'子晴，<em>你的薪水落在哪裡，我們算好了。</em>',lead:'你想知道自己領的符不符合行情。我們先給你答案，再往下看有哪些路能讓數字往上走，然後由你決定。',
-    peers:'後 45%',work:{s:'yellow',note:'可以升，但要等 2 年'},
+  pay:{h1:'子晴，想了解薪水落在哪裡，<em>我幫你查好了。</em>',lead:'想了解自己領的符不符合行情，我幫你查了薪水行情統計資料。往下可以看到你的位置，還有幾條能讓數字往上的路，怎麼走由你決定。',
+    peers:'45%',work:{s:'yellow',note:'可以升，但要等 2 年'},
     ladder:{title:'留在現職往上升，2 年後可到 74 萬',rungs:[['數位行銷專員',58,'你現在'],['資深專員',74,'平均再 2 年'],['行銷主任',92,'平均再 3 年'],['行銷經理',120,'平均再 4 年']],
-      cap:'在電商平台業，數位行銷專員升上主任的比例是 29%，接近全產業平均的 31%。',verdict:'<strong>有晉升空間。</strong>升一階可多 16 萬，但平均要再等 2 年。往下看看有沒有更快的路。'},
+      cap:'在電商平台業，數位行銷專員升上主任的比例是 29%，接近全產業平均的 31%。',verdict:'<strong>升一階大概多 16 萬，平均要 2 年。</strong>其他路徑的數字，下面也可以參考。'},
     core:{talent:'對數字敏感、動手快',exp:'3 年電商廣告投放與成效優化',title:'每天看數據做決定的行銷人'},
-    yes:[['能主導預算的職務','你的下一階能力要靠管預算練出來'],['年薪 65 萬以上的職缺','以你的資歷，這是高於中位數的合理要求'],['有資深同事可以學的團隊','你目前缺的是有人帶你看長期規劃']],
-    no:[['年薪低於 60 萬的同職務','那只是換一個地方繼續低於中位數'],['只負責上稿、不碰成效的工作','你最有價值的能力會用不到'],['只因薪水高一點就換的工作','沒有成長空間，兩年後又會回到同樣的問題']],
-    yearVerdict:'<strong>建議時程：</strong>12 月整理成效數字，1 月考核時先談調薪；談不到合理數字，2 月趕上年後職缺高峰。',
-    finale:['薪水落在哪，你現在知道了','今天先做一件事就好：選定一條路徑，下個月回來看看它的薪資變化。']},
-  stuck:{h1:'怡君，卡住的時候，<em>先弄清楚卡在哪。</em>',lead:'你可能不確定自己為什麼還在這裡，也不知道下一步往哪走。我們先陪你把狀況看清楚，再把能走的路攤開來，然後由你決定。',
-    peers:'後 30%',work:{s:'red',note:'晉升空間有限'},
-    ladder:{title:'留在現職往上升，要 5 年半才到 85 萬',rungs:[['行銷企劃',62,'你現在'],['資深行銷企劃',72,'平均再 2.5 年'],['行銷主任',85,'平均再 3 年'],['行銷經理',105,'平均再 4 年']],
-      cap:'在實體零售業，行銷企劃最後升上主任的比例是 18%，全產業平均是 31%。',verdict:'<strong>晉升空間有限。</strong>升得慢，位子也少。看看其他路徑。'},
+    yes:[['能主導預算的職務','資深職缺最常要求預算規劃的經驗'],['年薪 65 萬以上的職缺','這個數字高於市場中位數'],['有資深同事可以學的團隊','長期規劃是你目前比較少的經驗']],
+    no:[['年薪低於 60 萬的同職務','這個數字低於市場中位數'],['只負責上稿、不碰成效的工作','用不到你的成效分析經驗'],['薪水只高一點的工作','可以一起看看有沒有成長空間']],
+    yearVerdict:'<strong>可以參考的時程：</strong>12 月整理成效數字，1 月考核時先談調薪；談不到合理數字，2 月趕上年後職缺高峰。',
+    finale:['薪水落在哪，你現在知道了','今天可以先做一件事：選定一條路徑，下個月回來看看它的薪資變化。']},
+  stuck:{h1:'怡君，好久不見，<em>我陪你把現在的狀況看清楚。</em>',lead:'我幫你查了這兩年的薪水行情統計資料，把現在的工作重新看了一遍。往下可以看到你手上有什麼、有哪幾條路，怎麼走由你決定。',
+    peers:'30%',work:{s:'red',note:'晉升空間有限'},
+    ladder:{title:'留在現職往上升，大概 5 年半到 85 萬',rungs:[['行銷企劃',62,'你現在'],['資深行銷企劃',72,'平均再 2.5 年'],['行銷主任',85,'平均再 3 年'],['行銷經理',105,'平均再 4 年']],
+      cap:'在實體零售業，行銷企劃最後升上主任的比例是 18%，全產業平均是 31%。',verdict:'<strong>升上主任的比例是 18%，全產業平均是 31%。</strong>其他路徑的數字，下面也可以參考。'},
     core:{talent:'好奇心強、擅長協調',exp:'5 年實體零售檔期與會員活動',title:'看過顧客在賣場裡真實反應的行銷人'},
-    yes:[['能直接接觸顧客數據的工作','你的顧客洞察需要數據才能放大'],['職缺仍在成長的產業','產業成長時，加薪與升遷才有空間'],['年薪 80 萬以上的職缺','以你的資歷，這是市場中位數以上的合理要求']],
-    no:[['只做執行、碰不到成效數字的職務','兩年後你的能力缺口會和現在一樣'],['年薪低於 72 萬的同職務','那只是換一個地方繼續落後行情'],['只因為想離開現在而接受的工作','一時之選，容易變成下一個卡住的地方']],
-    yearVerdict:'<strong>建議時程：</strong>12 月選定路徑、開始補第一項能力，1 月改好履歷，2 月趕上年後職缺高峰。',
-    finale:['路有四條，選擇權在你手上','今天先做一件事就好：選定一條路徑，下個月回來看看它的變化。']},
-  good:{h1:'柏宇，<em>你走在一條好路上，看看還能多好。</em>',lead:'你的薪資與晉升都在水準之上。這份報告幫你確認優勢在哪、下一階怎麼走，以及什麼樣的機會才值得你動。',
-    peers:'前 35%',work:{s:'green',note:'晉升順利'},
+    yes:[['能直接接觸顧客數據的工作','你的顧客經驗可以和數據搭配'],['職缺仍在成長的產業','加薪與升遷的機會通常比較多'],['年薪 80 萬以上的職缺','這個數字高於市場中位數']],
+    no:[['只做執行、碰不到成效數字的職務','比較難補上數據分析的經驗'],['年薪低於 72 萬的同職務','這個數字低於市場中位數'],['為了盡快離開而接受的工作','可以先確認它是不是你想做的事']],
+    yearVerdict:'<strong>可以參考的時程：</strong>12 月選定路徑、開始補第一項能力，1 月改好履歷，2 月趕上年後職缺高峰。',
+    finale:['路有四條，怎麼走由你決定','今天可以先做一件事：選定一條路徑，下個月回來看看它的變化。']},
+  good:{h1:'柏宇，好久不見，<em>你的薪水行情我查好了。</em>',lead:'我幫你查了這兩年的薪水行情統計資料。你的薪資大約贏過 65% 的同行，往下可以看到你手上有什麼，還有下一階的數字。',
+    peers:'65%',work:{s:'green',note:'晉升順利'},
     ladder:{title:'留在現職往上升，1 年半後可到 150 萬',rungs:[['後端工程師',118,'你現在'],['資深後端工程師',150,'平均再 1.5 年'],['技術主管',190,'平均再 3 年'],['架構師／技術總監',240,'平均再 4 年']],
-      cap:'在雲端軟體業，後端工程師升上資深的比例是 46%，高於全產業平均的 34%。',verdict:'<strong>晉升順利。</strong>你已接近資深職等的門檻，留在現職就有明確的下一步。'},
+      cap:'在雲端軟體業，後端工程師升上資深的比例是 46%，高於全產業平均的 34%。',verdict:'<strong>升上資深的比例是 46%，全產業平均是 34%。</strong>你已接近資深職等的門檻。'},
     core:{talent:'邏輯嚴謹、自主學習',exp:'6 年雲端後端開發與高流量系統維運',title:'設計了系統、也親手顧過它的工程師'},
-    yes:[['能主導架構決策的職務','你的下一階能力要靠做決定練出來'],['年薪 140 萬以上的職缺','以你的資歷與位置，低於這個數字不值得動'],['技術深度夠的團隊','你靠自主學習成長，需要身邊有更強的人']],
-    no:[['只因頭銜好聽而接的管理職','你的測評顯示你更享受把事情做好'],['年薪低於 126 萬的同職務','那會讓你從前段掉回中段'],['技術債多到沒時間成長的團隊','薪水再高，兩年後你的市場價值會下降']],
-    yearVerdict:'<strong>建議時程：</strong>不必急著動。12 月到 1 月更新履歷、爭取一次架構主導經驗，2 月到 3 月接幾場面談了解行情。',
-    finale:['你的現況很好，可以更好','今天先做一件事就好：把履歷更新，下個月回來看看你的市場價值有沒有變。']}
+    yes:[['能主導架構決策的職務','資深職缺最常要求架構設計的經驗'],['年薪 140 萬以上的職缺','這是資深職缺開缺年薪的起點'],['技術深度夠的團隊','你習慣自主學習，身邊有人可以討論會更快']],
+    no:[['以頭銜為主的管理職','你的測評顯示你更享受把事情做好'],['年薪低於 126 萬的同職務','這個數字低於你目前的年薪範圍上緣'],['維運工作佔滿時間的團隊','可以先了解有沒有時間做新的東西']],
+    yearVerdict:'<strong>可以參考的時程：</strong>12 月到 1 月更新履歷、爭取一次架構主導經驗，2 月到 3 月接幾場面談了解行情。',
+    finale:['你手上的條件，現在看得更清楚了','今天可以先做一件事：把履歷更新，下個月回來看看行情有沒有變。']}
 };
 const P2={stuck:PATHS,
 pay:{
@@ -496,7 +496,7 @@ pay:{
     hard:[['ok','成效數據分析','你已具備'],['gap','需求規劃與文件撰寫','需要補強'],['gap','SQL 資料查詢','需要補強'],['ai','用 AI 分析用戶行為','AI 時代必備，營運職缺最常見的新條件']],
     domain:[['ok','電商顧客旅程','你已具備'],['gap','平台營運指標','判斷 AI 找出的問題哪個該先解，需要這塊知識']],
     soft:[['ok','對同事：跨部門協作','你已具備'],['gap','對主管：用數據說服','功能排序要靠數字爭取'],['gap','領導力：推動工程與設計','需要能主導一個功能從頭到尾']],
-    learn:[['需求規劃與文件撰寫','這是轉進去的入場券','工作實戰先，可先在現職提一個功能需求','已有 30% 基礎'],['SQL 資料查詢','自己拿得到數據，提案才有說服力','課程先','已有 20% 基礎']],
+    learn:[['需求規劃與文件撰寫','這條路的職缺幾乎都列為必備','工作實戰先，可先在現職提一個功能需求','已有 30% 基礎'],['SQL 資料查詢','自己拿得到數據，提案才有說服力','課程先','已有 20% 基礎']],
     edge:'產品營運求職者中，只有 28% 有親手投放廣告、看過流量成本的經驗。',use:'強調你懂流量從哪來、要花多少錢，規劃功能時算得出效益。',seniors:'133'},
   ind:{kind:'換產業・職務不變',name:'帶著數位行銷去軟體服務業',job:'數位行銷專員（軟體服務、金融科技）',pay:'72–100',open:'1,120',match:'80%',
     hard:[['ok','廣告投放與優化','你已具備'],['gap','企業客戶名單開發與培養','需要補強'],['gap','行銷自動化工具','需要補強'],['ai','用 AI 做內容行銷','AI 時代必備，軟體業行銷的日常工作']],
@@ -588,9 +588,9 @@ function mindState(){
   if(!ids.length) return {s:'off',note:'只有你自己知道',msg:'<strong>尚未自評。</strong>勾選下面符合你的狀況，身心燈號會依你的回答亮起。'};
   const W={'q-why':1,'q-next':1,'q-where':1,'q-how':1,'q-temp':1,'q-boss':1,'q-peer':1};
   const score=ids.reduce((a,k)=>a+(W[k]||0),0);
-  if(state.checks['q-bully']) return {s:'red',note:'需要有人支持你',msg:'<strong>身心燈號：紅燈。</strong>被排擠、羞辱或霸凌不是你的問題，也不該自己扛。建議先和信任的人或職涯諮詢師談談，再決定去留。'};
-  if(score>=4) return {s:'red',note:'卡住的地方不少',msg:'<strong>身心燈號：紅燈。</strong>你同時卡在好幾個地方。先不用急著選路，建議找一位前輩或諮詢師，把想法說出來整理一次。'};
-  if(score>=1) return {s:'yellow',note:'有些地方卡住了',msg:'<strong>身心燈號：黃燈。</strong>有卡住的地方很正常。選一條路徑試看看，有方向之後，困惑通常會少一半。'};
+  if(state.checks['q-bully']) return {s:'red',note:'需要有人支持你',msg:'<strong>身心燈號：紅燈。</strong>遇到被排擠、羞辱或霸凌，真的很不好受。建議先找信任的人或職涯諮詢師談談。'};
+  if(score>=4) return {s:'red',note:'卡住的地方不少',msg:'<strong>身心燈號：紅燈。</strong>同時卡在好幾個地方，真的不容易。建議找一位前輩或諮詢師，把想法說出來整理一次。'};
+  if(score>=1) return {s:'yellow',note:'有些地方卡住了',msg:'<strong>身心燈號：黃燈。</strong>有卡住的地方很正常。可以選一條路徑看看，心裡會比較有方向。'};
   return {s:'green',note:'狀態穩定',msg:'<strong>身心燈號：綠燈。</strong>你的狀態穩定，可以把心力放在選路徑和補能力上。'};
 }
 function lineChart(series){
@@ -632,30 +632,30 @@ function render(){
     resume:`<div class="box step"><h3>履歷健檢</h3><p>請顧問依「${p.job}」幫你檢查履歷，把成果寫成數字。</p><button type="button" class="btn">預約履歷健檢</button></div>`};
   const S={
     salary:{l:'salary',t:d.salary.title,say:d.salary.say,v:d.salary.verdict,body:`<div class="box">
-      <div class="kv"><div><div class="big">${d.salary.you}<small>萬</small></div><span>你的年薪</span></div><div><div class="big">${d.salary.p50}<small>萬</small></div><span>市場中位數</span></div>${isV2?`<div><div class="big">${x.peers}</div><span>你在同儕中的位置</span></div>`:''}</div>
-      <div class="range" role="img" aria-label="你的年薪 ${d.salary.you} 萬，後 25% 為 ${d.salary.p25} 萬、中位數 ${d.salary.p50} 萬、前 25% 為 ${d.salary.p75} 萬">
+      <div class="kv"><div><div class="big">${d.salary.you}<small>萬</small></div><span>你的年薪</span></div><div><div class="big">${d.salary.p50}<small>萬</small></div><span>市場中位數</span></div>${isV2?`<div><div class="big">${x.peers}</div><span>贏過的同行</span></div>`:''}</div>
+      <div class="range" role="img" aria-label="你的年薪 ${d.salary.you} 萬，一般年薪落在 ${d.salary.p25}～${d.salary.p75} 萬之間，市場中位數大概是 ${d.salary.p50} 萬">
         <div class="track"></div><div class="band" style="left:${pct(d.salary.p25)};width:calc(${pct(d.salary.p75)} - ${pct(d.salary.p25)})"></div>
-        <div class="tick" style="left:${pct(d.salary.p25)}">${d.salary.p25} 萬<br>後 25%</div><div class="tick" style="left:${pct(d.salary.p50)}">${d.salary.p50} 萬<br>中位數</div><div class="tick" style="left:${pct(d.salary.p75)}">${d.salary.p75} 萬<br>前 25%</div>
-        <div class="you" style="left:${pct(d.salary.you)}">你</div></div></div>`},
+        <div class="tick" style="left:${pct(d.salary.p25)}">${d.salary.p25} 萬</div><div class="tick" style="left:${pct(d.salary.p50)}">${d.salary.p50} 萬<br>中位數</div><div class="tick" style="left:${pct(d.salary.p75)}">${d.salary.p75} 萬</div>
+        <div class="you" style="left:${pct(d.salary.you)}">你</div></div><p class="cap">橘色這一段是一般年薪落在的範圍</p></div>`},
     industry:{l:isV2?'future':'salary',t:d.industry.title,say:d.industry.say,v:d.industry.verdict,body:`<div class="box"><div class="kv">${d.industry.kpi.map(k=>`<div><div class="big">${k[0]}</div><span>${k[1]}</span></div>`).join('')}</div><div class="chart">${lineChart(d.industry.series)}</div><p class="cap">${d.industry.label}</p></div>`},
     growth:{l:'salary',t:d.growth.title,say:d.growth.say,v:d.growth.verdict,body:`<div class="box"><div class="bars">${d.growth.bars.map(b=>`<div class="bar"><span>${b[0]}</span><div class="fill"><i style="width:${(b[1]/bmax*100).toFixed(1)}%;--b:var(--${b[2]})"></i></div><b>${b[1]} 萬</b></div>`).join('')}</div></div>`},
     jobs:{l:'future',t:d.jobsTitle,say:d.jobsSay,body:`<div class="jobs">${d.jobs.map((j,i)=>`<article class="box job"><div class="rank">推薦 ${i+1}</div><h3>${j.t}</h3><div class="pay">${j.pay}<small> 萬・開缺年薪</small></div><p>${j.why}</p><div class="meta"><span>開缺 <b class="num">${j.open}</b> 個</span><span>適配度 <b class="num">${j.match}</b></span></div></article>`).join('')}</div>`},
     skills:{l:'skill',t:d.skill.title,say:d.skill.say,body:`<div class="two"><div class="box"><h3>共同能力</h3><p class="sub">三個職務都要求</p>${ul(d.skill.common)}</div><div class="box"><h3>稀缺能力</h3><p class="sub">會的人少，有了就非你不可</p>${ul(d.skill.rare)}</div></div>`},
     traits:{l:'skill',t:d.trait.title,say:d.trait.say,body:`<div class="two"><div class="box"><h3>你已經有的性格</h3><p class="sub">和這些職務的在職者相符</p>${ul(d.trait.match)}</div><div class="box"><h3>工作需要、你可能還沒有的</h3><p class="sub">不是缺點，是要提早知道的差距</p>${ul(d.trait.need)}</div></div>`},
     when:{l:'future',t:d.when.title,say:d.when.say,v:d.when.verdict,body:`<div class="box"><div class="months">${d.when.months.map(mm=>`<div class="month ${mm[2]==='go'?'hot':''}"><div class="vol"><i style="height:${mm[1]}%"></i></div><b>${mm[0]}</b><span class="ph ${mm[2]}">${mm[3]}</span></div>`).join('')}</div><p class="cap">長條高度為該月職缺量指數（全年最高月 = 100），橘色為建議出手的月份</p></div>`},
-    how:isV2?{l:'network',head:onpath,t:`想去，照這${(C.steps||[]).length===3?'三':'五'}步走`,say:C.steps?'先弄清楚外面的狀況，再準備好自己。':'從準備履歷和找前輩開始，一步一步靠近這條路。',body:`<div class="steps">${(C.steps||['tpl','senior','company','apply','prep']).map(k=>STEP[k]).join('')}</div>`}
+    how:isV2?{l:'network',head:onpath,t:`想去的話，可以從這${(C.steps||[]).length===3?'三':'五'}步開始`,say:C.steps?'先弄清楚外面的狀況，再準備好自己。':'從準備履歷和找前輩開始，一步一步靠近這條路。',body:`<div class="steps">${(C.steps||['tpl','senior','company','apply','prep']).map(k=>STEP[k]).join('')}</div>`}
       :{l:'network',t:d.how.title,say:d.how.say,body:`<div class="steps">${d.how.steps.map(s=>`<div class="box step"><h3>${s[0]}</h3><p>${s[1]}</p><button type="button" class="btn">${s[2]}</button></div>`).join('')}</div>`},
     ladder:{l:'work',t:x.ladder.title,say:'依同產業、同職務前輩的晉升紀錄推估每一階的年薪與所需時間。',v:x.ladder.verdict,body:`<div class="box"><div class="ladder">${x.ladder.rungs.map((r,i)=>`<div class="rung${i?'':' now'}"><div class="blkh" style="height:${Math.round(r[1]/x.ladder.rungs[3][1]*100)}px">${r[1]} 萬</div><b>${r[0]}</b><span>${r[2]}</span></div>`).join('')}</div><p class="cap">${x.ladder.cap}</p></div>`},
     paths:{l:'future',noFold:1,t:'你有四條路可以走，選一條看看',say:C.pathsSay||'產業換不換、職務換不換，組合起來是四條路。選定之後，能力、學習順序與行動步驟都會跟著換。',body:`<div class="matrix" role="group" aria-label="路徑選擇"><div></div><div class="ax">職務不變</div><div class="ax">換職務</div>
       <div class="ax row">產業不變</div>${pathBtn('stay')}${pathBtn('role')}<div class="ax row">換產業</div>${pathBtn('ind')}${pathBtn('both')}</div>`},
-    hard:{l:'skill',head:onpath,t:`這條路要的硬技能，你還差 ${p.hard.filter(r=>r[0]!=='ok').length} 項`,say:'把這條路徑的職缺條件疊在一起，對照你履歷上的技能。',body:`<div class="box">${ul(p.hard)}${legend}</div>`},
-    domain:{l:'skill',head:onpath,t:'領域知識決定你用 AI 的判斷力',say:'AI 能幫你產出內容與分析，但只有懂這個領域的人，才看得出哪個結果有商業價值。',body:`<div class="box">${ul(p.domain)}</div>`},
+    hard:{l:'skill',head:onpath,t:`這條路要的硬技能，有 ${p.hard.filter(r=>r[0]!=='ok').length} 項可以補`,say:'把這條路徑的職缺條件疊在一起，對照你履歷上的技能。',body:`<div class="box">${ul(p.hard)}${legend}</div>`},
+    domain:{l:'skill',head:onpath,t:'用 AI 的時候，領域知識幫你判斷結果',say:'AI 可以幫忙產出內容與分析。哪個結果有商業價值，要靠對這個領域的了解來判斷。',body:`<div class="box">${ul(p.domain)}</div>`},
     soft:{l:'skill',head:onpath,t:'軟技能：對上、對平行、對下',say:'依你先前填寫的職涯性格測評，對照這條路徑在職者的狀況。',body:`<div class="box">${ul(p.soft)}</div>`},
-    learn:{l:'skill',head:onpath,t:`能力缺口，先學「${p.learn[0][0]}」`,say:'依職缺條件出現率與你的現有基礎排序，先學效益最高的。',body:`<div class="box"><ol class="learn">${p.learn.map(l=>`<li><div><b>${l[0]}</b><p>為什麼先學：${l[1]}</p><div class="chips"><span class="chip">${l[2]}</span><span class="chip plain">${l[3]}</span></div></div></li>`).join('')}</ol></div>`},
-    core:{l:'skill',head:coreFirst?'':onpath,t:`你的核心價值：${x.core.title}`,say:'把你的天賦優勢和實戰經驗疊起來，找出同儕沒有的那一塊。',body:`<div class="core"><div class="eq"><span>天賦優勢：${x.core.talent}</span>＋<span>實戰經驗：${x.core.exp}</span></div><h3>${x.core.title}</h3><p>${coreFirst?paths.stay.edge:p.edge}</p>${coreFirst?'':`<p class="use"><strong>在這條路上怎麼發揮：</strong>${p.use}</p>`}</div>`},
+    learn:{l:'skill',head:onpath,t:`想補能力的話，可以先從「${p.learn[0][0]}」開始`,say:'依職缺條件出現率與你的現有基礎排序，先學效益最高的。',body:`<div class="box"><ol class="learn">${p.learn.map(l=>`<li><div><b>${l[0]}</b><p>為什麼先學：${l[1]}</p><div class="chips"><span class="chip">${l[2]}</span><span class="chip plain">${l[3]}</span></div></div></li>`).join('')}</ol></div>`},
+    core:{l:'skill',head:coreFirst?'':onpath,t:`你的核心價值：${x.core.title}`,say:'把你的天賦優勢和實戰經驗放在一起看，這是同行比較少有的一塊。',body:`<div class="core"><div class="eq"><span>天賦優勢：${x.core.talent}</span>＋<span>實戰經驗：${x.core.exp}</span></div><h3>${x.core.title}</h3><p>${coreFirst?paths.stay.edge:p.edge}</p>${coreFirst?'':`<p class="use"><strong>在這條路上怎麼發揮：</strong>${p.use}</p>`}</div>`},
     year:{l:'future',t:'一年有三個檢視期，你現在正在其中一個',say:'大數據顯示，多數人會在這三個時間點重新思考工作。現在是年終檢視期，下一個是年後轉職潮。',v:x.yearVerdict,body:`<div class="box"><div class="year" role="img" aria-label="全年十二個月，橘色為 1 到 2 月、7 到 8 月、11 到 12 月三個檢視期，現在是 12 月">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<div class="mo${[1,2,7,8,11,12].includes(n)?' win':''}${n===12?' now':''}"><i></i><b>${n}</b></div>`).join('')}</div>
       <div class="wins"><div><b>1–2 月</b>年後轉職潮。職缺最多，適合出手投遞。</div><div><b>7–8 月</b>畢業潮後、一年過半。適合檢查上半年進度。</div><div class="cur"><b>11–12 月</b>年終。適合回顧這一年，決定明年要不要動。</div></div></div>`},
-    mind:{l:'mind',noFold:1,t:'卡住的時候，先弄清楚卡在哪',say:'數據看不到你的感受。勾選符合你的狀況，身心燈號會依你的回答亮起。',v:m.msg,body:`<div class="box"><p class="private">這一區是自願填寫。你的回答只用來產生你自己的燈號。</p><div class="two" style="margin-top:12px">
+    mind:{l:'mind',noFold:1,t:'覺得卡住的時候，可以先看看卡在哪',say:'數據看不到你的感受。勾選符合你的狀況，身心燈號會依你的回答亮起。',v:m.msg,body:`<div class="box"><p class="private">這一區是自願填寫。你的回答只用來產生你自己的燈號。</p><div class="two" style="margin-top:12px">
       <fieldset><legend>我最近常想的是</legend><div class="check">
         <label><input type="checkbox" id="q-why"${ck('q-why')}><span>不知道自己為什麼在這裡</span></label><label><input type="checkbox" id="q-next"${ck('q-next')}><span>不知道下一步要選什麼</span></label>
         <label><input type="checkbox" id="q-where"${ck('q-where')}><span>不知道接下來要去哪裡</span></label><label><input type="checkbox" id="q-how"${ck('q-how')}><span>有選項，但不知道怎麼選</span></label></div></fieldset>
@@ -664,7 +664,7 @@ function render(){
       <fieldset><legend>職場上的人際狀況</legend><div class="check">
         <label><input type="checkbox" id="q-boss"${ck('q-boss')}><span>和主管溝通讓我有壓力</span></label><label><input type="checkbox" id="q-peer"${ck('q-peer')}><span>和同事相處不順</span></label>
         <label><input type="checkbox" id="q-bully"${ck('q-bully')}><span>我遇到被排擠、羞辱或霸凌的情況</span></label><label><input type="checkbox" id="q-none"${ck('q-none')}><span>以上都沒有</span></label></div></fieldset></div></div>`},
-    choose:{l:'mind',t:'下一份工作，該選什麼、不該將就什麼',say:'依你的能力與市場匹配整理。選擇權在你手上，這份清單幫你守住底線。',body:`<div class="two"><div class="box"><h3>該選的</h3><p class="sub">和你的能力、市場需求都對得上</p>${ul(x.yes.map(r=>['ok',...r]))}</div><div class="box"><h3>不該將就的</h3><p class="sub">看到這些條件，寧可再等一等</p>${ul(x.no.map(r=>['no',...r]))}</div></div>`},
+    choose:{l:'mind',t:'下一份工作，可以優先看什麼、留意什麼',say:'依你的能力和行情整理，給你做決定時參考。',body:`<div class="two"><div class="box"><h3>可以優先看的</h3><p class="sub">和你的能力、市場需求都對得上</p>${ul(x.yes.map(r=>['ok',...r]))}</div><div class="box"><h3>可以多留意的</h3><p class="sub">遇到這些條件，可以多想一下</p>${ul(x.no.map(r=>['no',...r]))}</div></div>`},
     monthly:{l:null,t:'下個月回來，看看燈號變了沒',say:'市場每個月都在變，你也是。這份報告每月更新一次，讓你重新檢視、重新選擇。',body:`<div class="two"><div class="box"><h3>下次更新</h3><div class="big">1 / 10</div><p class="cap">2027 年 1 月 10 日，剛好在年後轉職潮之前</p></div><div class="box"><h3>回來時你會看到</h3><p class="sub">和這個月相比的變化</p><div class="change"><i></i>六個燈號各自變好、變差或持平</div><div class="change"><i></i>你選的路徑新增了多少職缺</div><div class="change"><i></i>你的能力缺口補上了幾項</div></div></div>`}
   };
   function pathBtn(k){const q=paths[k],on=k===pk;return `<button type="button" class="path" data-p="${k}" id="path-${k}" aria-pressed="${on}"><span class="kind">${q.kind}${q.rec?'<span class="rec">適配度最高</span>':''}</span><b>${q.name}</b><span class="m">代表工作：${q.job}</span><span class="pay">${q.pay}<small> 萬・開缺年薪</small></span><span class="m">開缺 ${q.open} 個・適配度 ${q.match}</span><span class="pick">${on?'✓ 已選這條路':'選這條路'}</span></button>`;}
