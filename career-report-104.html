@@ -44,16 +44,26 @@ a{color:var(--link)}
 .review .tgl{border:1px solid rgba(255,255,255,.4)}
 .review .tgl[aria-pressed="true"]{background:#fff;color:#292929;font-weight:700}
 
-/* 104 風格頁首 */
-.gnb{background:var(--surface);border-bottom:1px solid var(--line)}
-.gnb .wrap{display:flex;align-items:center;gap:24px;height:56px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;white-space:nowrap}
-.logo i{font-style:normal;background:var(--accent);color:#fff;font-weight:900;border-radius:6px;padding:0 8px;font-size:20px;line-height:30px}
-.gnb nav{display:flex;gap:20px;font-size:17px;overflow:hidden;white-space:nowrap}
-.gnb nav span.on{color:var(--accent-ink);font-weight:700;box-shadow:0 18px 0 -15px var(--accent)}
-.gnb .me{margin-left:auto;font-size:16px;color:var(--muted);white-space:nowrap}
-@media (max-width:640px){.gnb nav{display:none}}
-
+/* 104 風格頁首：上列左選單、中央標誌、右側工具；下列置中分頁 */
+.gnb{background:var(--surface)}
+.gnb i{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px;opacity:.7}
+.g1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 24px;height:64px;border-bottom:1px solid var(--line)}
+.g-left{display:flex;gap:22px;font-size:18px;white-space:nowrap;overflow:hidden}
+.logo{font-size:26px;letter-spacing:.14em;color:#6E6E6E;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.logo b{font-size:32px;font-weight:900;letter-spacing:-.04em;color:#6E6E6E}
+.logo em{font-style:normal;color:var(--accent)}
+.g-right{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:18px;white-space:nowrap;min-width:0}
+.g-right svg{width:26px;height:26px;fill:none;stroke:#6E6E6E;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.promo,.biz{color:#00A3A3;font-weight:500}
+.me{color:#6E6E6E}
+.g2{position:relative;display:flex;justify-content:center;align-items:center;height:76px;max-width:1680px;margin:0 auto;padding:0 24px}
+.tabs{display:flex;gap:84px;font-size:21px;font-weight:700}
+.tabs span{position:relative;padding:0 2px}
+.tabs .on{color:var(--accent)}
+.tabs .on::after{content:"";position:absolute;left:50%;bottom:-27px;width:16px;height:16px;background:var(--accent-soft);transform:translateX(-50%) rotate(45deg)}
+.biz{position:absolute;right:max(24px,calc(50% - 480px + 20px));font-size:20px;font-weight:700}
+@media (max-width:900px){.g-left span:nth-child(n+4),.promo,.g-right svg{display:none}}
+@media (max-width:640px){.g1{grid-template-columns:auto 1fr;height:56px;padding:0 16px}.g-left{display:none}.logo{font-size:19px}.logo b{font-size:24px}.g2{height:60px;justify-content:flex-start;padding:0 16px}.tabs{gap:36px;font-size:19px}.biz{right:16px;font-size:17px}}
 /* Hero */
 .hero{background:var(--accent-soft);padding:40px 0 28px}
 .hero .wrap{display:grid;gap:18px}
@@ -256,11 +266,23 @@ footer{background:#E9E9E9;margin-top:20px;padding:24px 0 40px;font-size:15px;col
     <a class="tgl" href="#anno-summary" id="lnk-sum">看註記總覽</a>
   </div>
 </div>
-<div class="gnb"><div class="wrap">
-  <div class="logo"><i>104</i>人力銀行</div>
-  <nav aria-label="主選單示意"><span>找工作</span><span>找公司</span><span>薪資情報</span><span class="on">職涯健檢</span><span>學習</span></nav>
-  <div class="me" id="me"></div>
-</div></div>
+<header class="gnb">
+  <div class="g1">
+    <nav class="g-left" aria-label="主選單示意"><span>工作<i></i></span><span>公司<i></i></span><span>工具<i></i></span><span>職涯<i></i></span><span>APP<i></i></span><span>所有服務</span></nav>
+    <div class="logo" aria-label="104 人力銀行（文字佔位）"><b>1<em>0</em>4</b>人力銀行</div>
+    <div class="g-right">
+      <span class="promo">行銷文案放八個字</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-5 0-9 3.3-9 7.4 0 2.300 1.300 4.400 3.300 5.700L5.500 21l4.200-2.400c.7.100 1.500.200 2.300.200 5 0 9-3.300 9-7.400S17 4 12 4z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15L6 17z"/><path d="M10 21h4"/></svg>
+      <span class="me"><span id="me"></span><i></i></span>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="tabs"><span>求職</span><span class="on">職涯</span></div>
+    <span class="biz">企業徵才<i></i></span>
+  </div>
+</header>
 <div id="app"></div>
 <footer><div class="wrap">本頁為內部討論用設計稿，非 104 正式頁面。104 標誌以文字佔位，配色與元件依印象製作，未對照正式設計規範。所有姓名、產業、薪資、職缺與比例數字皆為示意資料，身心燈號的判定規則也是示意。按鈕尚未連結實際服務。</div></footer>
 
@@ -689,7 +711,7 @@ function render(){
   const why=ORDER_WHY[aud]; const whyText=typeof why==='string'?why:why[ver];
   const fin=C.finale||(isV2?[x.finale[0],x.finale[1],'訂閱每月更新']:d.finale);
 
-  $('me').textContent=d.name+' 您好';
+  $('me').textContent=d.name;
   $('app').innerHTML=`
   ${(!state.mode&&A('hero').del)?'':`<header class="hero${A('hero').del?' is-del':''}"><div class="wrap">${anno('hero')}<div class="body" style="display:grid;gap:18px">
     <div class="eyebrow">你的職涯健檢報告・2026 年 12 月</div>
